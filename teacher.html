@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher view · Road to 100 · EGE</title>
+<style>
+:root{--green:#7bc043;--green2:#3f8a2a;--red:#d1343b;--gold:#ffc83d;--cream:#fff7e0;--ink:#2b2540}
+*{box-sizing:border-box}body{margin:0;font-family:"Fredoka",system-ui,"Trebuchet MS",sans-serif;background:#eaf2e1;color:var(--ink)}
+header{background:linear-gradient(90deg,var(--red),#e85a4f);color:#fff;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header h1{margin:0;font-size:22px;flex:1}
+.wrap{padding:14px;max-width:1400px;margin:auto}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input,select,button{font:inherit;padding:8px 12px;border-radius:12px;border:3px solid #c9d8b8;background:#fff}button{cursor:pointer;font-weight:700;background:var(--green);border-color:var(--green2);color:#143a0c}button.alt{background:#fff;color:var(--ink);border-color:#c9d8b8}
+.cards{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.cardx{background:#fff;border-radius:16px;padding:10px 16px;border:3px solid #d5e4c4;min-width:140px}.cardx b{font-size:28px;display:block;color:var(--red)}
+.scroll{overflow:auto;background:#fff;border-radius:16px;border:3px solid #d5e4c4}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:5px 6px;text-align:center;border-bottom:1px solid #eef3e6;white-space:nowrap}th{position:sticky;top:0;background:#f3f9ea;z-index:1}td.name{text-align:left;font-weight:700;position:sticky;left:0;background:#fff;cursor:pointer}tr:hover td{background:#f9fcf4}
+.c{display:inline-block;width:20px;height:20px;border-radius:5px;background:#eee;line-height:20px;font-size:11px;color:#555}.c.p{background:#ffe9a8}.c.d{background:var(--green);color:#143a0c}.c.s{background:var(--gold);color:#6b4b00;font-weight:800}
+#det{margin-top:14px;background:#fff;border-radius:16px;border:3px solid #d5e4c4;padding:12px}#det h3{margin:0 0 8px;color:var(--red)}.dr{display:grid;grid-template-columns:150px repeat(4,1fr);gap:4px;padding:4px 0;border-bottom:1px dotted #d5e4c4;font-size:14px;text-align:left}.ans{grid-column:1/-1;background:#fff4c6;border-radius:10px;padding:6px 10px;white-space:pre-wrap}
+.note{background:#fff4c6;border-radius:12px;padding:10px 14px;margin-bottom:12px}.good{color:var(--green2);font-weight:700}.bad{color:var(--red);font-weight:700}
+</style></head><body><header><h1>🎄 Teacher view · Road to 100 · EGE</h1><span id="status"></span></header><div class="wrap">
+<div class="note" id="info"></div>
+<div class="bar"><input id="key" type="password" placeholder="Teacher key"><button id="load">Load results</button><button class="alt" id="demo">Demo data</button><select id="cls"><option value="">All classes</option></select><input id="q" placeholder="Search nickname"><button class="alt" id="csv">⬇ CSV</button></div>
+<div class="cards" id="cards"></div><div class="scroll"><table id="tb"></table></div><div id="det" hidden></div></div>
+<script src="config.js"></script><script src="data.js"></script>
+<script>
+const CFG=window.CONFIG||{};let ROWS=[];const $=i=>document.getElementById(i);
+const TASKS=['1.2','2.1','3.1','3.1⚡'];
+$('info').innerHTML=CFG.SYNC_URL?'Connected to your Google Sheet. Enter the teacher key and press <b>Load results</b>.':'⚠️ SYNC_URL is empty in <b>config.js</b>. Follow the README to connect Google Sheets, or press <b>Demo data</b> to see how this page works.';
+$('key').value=localStorage.getItem('adv_tkey')||'';
+async function load(){const k=$('key').value.trim();localStorage.setItem('adv_tkey',k);$('status').textContent='Loading…';
+ try{const r=await fetch(CFG.SYNC_URL+'?mode=all&key='+encodeURIComponent(k));const j=await r.json();if(j.error){$('status').textContent='❌ '+j.error;return}ROWS=j.rows||[];$('status').textContent='✔ '+ROWS.length+' records · '+new Date().toLocaleTimeString();draw()}catch(e){$('status').textContent='❌ Cannot load: '+e.message}}
+function demo(){const names=['snowy_fox','Mia','Alex_77','Kolya','Sveta','Dan','Olga_R'];ROWS=[];names.forEach((u,ui)=>{const maxd=3+ui*3;for(let d=1;d<=maxd;d++)TASKS.forEach((t,ti)=>{if(ti===3&&Math.random()<.5)return;const tot=t==='2.1'?8:12;const sc=Math.max(2,Math.round(tot*(.55+Math.random()*.45)));ROWS.push({user:u,cls:ui<4?'A1':'A1-evening',door:d,task:t==='3.1'&&d<4?'3.1':t,score:sc,total:tot,att:1+Math.floor(Math.random()*3),star:sc/tot>=.75?1:0,text:d<4&&t==='3.1'?'I am at home. My home is warm. We are happy.':'',ts:new Date(Date.now()-Math.random()*86400000*maxd).toISOString()})})});$('status').textContent='🧪 demo data';draw()}
+function agg(){const m={};ROWS.forEach(r=>{const k=r.cls+'|'+r.user;const u=m[k]=m[k]||{user:r.user,cls:r.cls,doors:{},last:0};const d=u.doors[r.door]=u.doors[r.door]||{};d[r.task]=r;const t=Date.parse(r.ts)||0;if(t>u.last)u.last=t});
+ return Object.values(m).map(u=>{let stars=0,done=0;for(let n=1;n<=24;n++){const d=u.doors[n];if(!d)continue;if(['1.2','2.1','3.1'].every(t=>d[t]))done++;TASKS.forEach(t=>{if(d[t]&&+d[t].star)stars++})}u.stars=stars;u.done=done;return u})}
+function draw(){const cs=[...new Set(ROWS.map(r=>r.cls))].sort();const cur=$('cls').value;$('cls').innerHTML='<option value="">All classes</option>'+cs.map(c=>`<option ${c===cur?'selected':''}>${c}</option>`).join('');
+ let us=agg().filter(u=>(!$('cls').value||u.cls===$('cls').value)&&(!$('q').value||u.user.toLowerCase().includes($('q').value.toLowerCase())));us.sort((a,b)=>b.last-a.last);
+ const avg=us.length?(us.reduce((s,u)=>s+u.stars,0)/us.length).toFixed(1):0;$('cards').innerHTML=`<div class="cardx"><b>${us.length}</b>students</div><div class="cardx"><b>${us.length?Math.round(us.reduce((s,u)=>s+u.done,0)/us.length*10)/10:0}</b>avg. doors done</div><div class="cardx"><b>${avg}</b>avg. ⭐ (of 96)</div><div class="cardx"><b>${us.filter(u=>Date.now()-u.last<86400000*2).length}</b>active in 48 h</div>`;
+ let h='<tr><th>Student</th><th>Class</th><th>Doors</th><th>⭐</th><th>Last</th>'+Array.from({length:24},(_,i)=>`<th>${i+1}</th>`).join('')+'</tr>';
+ us.forEach(u=>{h+=`<tr><td class="name" data-k="${u.cls}|${u.user}">${u.user}</td><td>${u.cls}</td><td>${u.done}/24</td><td>${u.stars}</td><td>${u.last?new Date(u.last).toLocaleDateString():'–'}</td>`;for(let n=1;n<=24;n++){const d=u.doors[n];let c='',t='';if(d){const s=TASKS.filter(x=>d[x]&&+d[x].star).length;const dn=['1.2','2.1','3.1'].every(x=>d[x]);c=s>=4?'s':dn?'d':'p';t=s}h+=`<td><span class="c ${c}">${t}</span></td>`}h+='</tr>'});
+ $('tb').innerHTML=h;document.querySelectorAll('td.name').forEach(td=>td.onclick=()=>detail(td.dataset.k))}
+function detail(k){const [c,u]=k.split('|');const rows=ROWS.filter(r=>r.cls===c&&r.user===u);const by={};rows.forEach(r=>{(by[r.door]=by[r.door]||{})[r.task]=r});
+ let h=`<h3>${u} · ${c}</h3>`+'<div class="dr"><b>Door</b>'+TASKS.map(t=>`<b>${t}</b>`).join('')+'</div>';
+ Object.keys(by).sort((a,b)=>a-b).forEach(n=>{const d=by[n];h+=`<div class="dr"><span>Door ${n}</span>`+TASKS.map(t=>{const r=d[t];if(!r)return'<span>–</span>';const p=Math.round(r.score/r.total*100);return`<span class="${p>=75?'good':'bad'}">${p}% <small>(${r.att}×)</small></span>`}).join('');const tx=TASKS.map(t=>d[t]&&d[t].text?d[t].text:'').filter(Boolean);if(tx.length)h+=`<div class="ans">✍️ ${tx.join('\n')}</div>`;h+='</div>'});
+ $('det').innerHTML=h;$('det').hidden=false;$('det').scrollIntoView({behavior:'smooth'})}
+function csv(){const l=['class,user,door,task,score,total,attempts,star,text,time'];ROWS.forEach(r=>l.push([r.cls,r.user,r.door,r.task,r.score,r.total,r.att,r.star,'"'+String(r.text||'').replace(/"/g,'""')+'"',r.ts].join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([l.join('\n')],{type:'text/csv'}));a.download='advent_results.csv';a.click()}
+$('load').onclick=load;$('demo').onclick=demo;$('cls').onchange=draw;$('q').oninput=draw;$('csv').onclick=csv;if(location.search.includes('demo'))demo();
+</script></body></html>
