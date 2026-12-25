@@ -1,0 +1,956 @@
+{
+ "updated": "25 December 2026",
+ "goal": 85,
+ "skills": [
+  [
+   "Listening",
+   18,
+   4
+  ],
+  [
+   "Reading",
+   32,
+   10
+  ],
+  [
+   "Grammar",
+   104,
+   24
+  ],
+  [
+   "Vocabulary",
+   168,
+   33
+  ]
+ ],
+ "mocks": [],
+ "lessons": [
+  {
+   "n": 1,
+   "b": 1,
+   "t": "An ordinary day",
+   "f": "Listening",
+   "task": "Task 1",
+   "g": "Present Simple / Present Continuous, stative and dynamic verbs",
+   "s": "Completed",
+   "c": 51,
+   "w": 14,
+   "hw": "Submitted · awaiting review"
+  },
+  {
+   "n": 2,
+   "b": 1,
+   "t": "A great place for living",
+   "f": "Reading",
+   "task": "Task 10",
+   "g": "House and home",
+   "s": "Completed",
+   "c": 42,
+   "w": 3,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 3,
+   "b": 1,
+   "t": "Where is it better to live in?",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 19–24",
+   "g": "Present Perfect / Present Perfect Continuous",
+   "s": "Completed",
+   "c": 84,
+   "w": 22,
+   "hw": "Started · not submitted"
+  },
+  {
+   "n": 4,
+   "b": 1,
+   "t": "The world of shopping",
+   "f": "Writing",
+   "task": "Task 37 · email",
+   "g": "Email to a friend",
+   "s": "Completed",
+   "c": 25,
+   "w": 4,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 5,
+   "b": 1,
+   "t": "Saving money",
+   "f": "Speaking",
+   "task": "Oral 1 · reading aloud",
+   "g": "Vowel and consonant sounds",
+   "s": "Completed",
+   "c": 30,
+   "w": 6,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 6,
+   "b": 1,
+   "t": "Revision 1",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Present Simple / Continuous, Present Perfect (Continuous)",
+   "s": "To revisit"
+  },
+  {
+   "n": 8,
+   "b": 2,
+   "t": "Family relationships",
+   "f": "Listening",
+   "task": "Task 2",
+   "g": "Past Simple, Past Continuous, Past Perfect (Continuous)",
+   "s": "Completed",
+   "c": 62,
+   "w": 15,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 9,
+   "b": 2,
+   "t": "Family traditions",
+   "f": "Reading",
+   "task": "Task 11",
+   "g": "Types of clauses",
+   "s": "Completed",
+   "c": 76,
+   "w": 22,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 10,
+   "b": 2,
+   "t": "Schoolmates",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 25–29",
+   "g": "Plural nouns · school and friends",
+   "s": "Completed",
+   "c": 73,
+   "w": 8,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 11,
+   "b": 2,
+   "t": "Becoming a perfect friend",
+   "f": "Writing",
+   "task": "Task 37 · email",
+   "g": "Pronouns for cohesion",
+   "s": "To revisit"
+  },
+  {
+   "n": 12,
+   "b": 2,
+   "t": "First impression",
+   "f": "Speaking",
+   "task": "Oral 2 · questions",
+   "g": "Types of questions",
+   "s": "Completed",
+   "c": 69,
+   "w": 22
+  },
+  {
+   "n": 13,
+   "b": 2,
+   "t": "Revision 2",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Past tenses, clauses, plural nouns, pronouns",
+   "s": "To revisit"
+  },
+  {
+   "n": 14,
+   "b": 2,
+   "t": "Test 2",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "To revisit"
+  },
+  {
+   "n": 15,
+   "b": 3,
+   "t": "Ways of communication",
+   "f": "Listening",
+   "task": "Tasks 3–9",
+   "g": "Communication",
+   "s": "Completed",
+   "c": 47,
+   "w": 12,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 16,
+   "b": 3,
+   "t": "Resolving conflicts",
+   "f": "Reading",
+   "task": "Tasks 12–18",
+   "g": "Conflicts and communication",
+   "s": "Completed",
+   "c": 33,
+   "w": 3,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 17,
+   "b": 3,
+   "t": "Being a part of society",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 30–36",
+   "g": "Used to / be used to / get used to / would",
+   "s": "Completed",
+   "c": 83,
+   "w": 23,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 18,
+   "b": 3,
+   "t": "Mass media",
+   "f": "Writing",
+   "task": "Task 37 · email",
+   "g": "Mass media",
+   "s": "In progress",
+   "c": 47,
+   "w": 5,
+   "hw": "Not submitted"
+  },
+  {
+   "n": 19,
+   "b": 3,
+   "t": "Becoming a great speaker",
+   "f": "Speaking",
+   "task": "Oral 3 · interview",
+   "g": "Interview",
+   "s": "Ahead"
+  },
+  {
+   "n": 20,
+   "b": 3,
+   "t": "Revision 3",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Used to, gerund and infinitive",
+   "s": "Ahead"
+  },
+  {
+   "n": 21,
+   "b": 3,
+   "t": "Test 3",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 22,
+   "b": 4,
+   "t": "Are leisure activities important?",
+   "f": "Listening",
+   "task": "Task 1",
+   "g": "Strong and weak adjectives",
+   "s": "Ahead"
+  },
+  {
+   "n": 23,
+   "b": 4,
+   "t": "Test 5",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 24,
+   "b": 4,
+   "t": "Sport changes lives",
+   "f": "Reading",
+   "task": "Task 10",
+   "g": "Sport",
+   "s": "Ahead"
+  },
+  {
+   "n": 25,
+   "b": 4,
+   "t": "Becoming an artist",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 19–24",
+   "g": "Art and painting",
+   "s": "Ahead"
+  },
+  {
+   "n": 26,
+   "b": 4,
+   "t": "Bookworms",
+   "f": "Writing",
+   "task": "Task 37 · email",
+   "g": "Books and reading",
+   "s": "Ahead"
+  },
+  {
+   "n": 27,
+   "b": 4,
+   "t": "Living a fascinating life",
+   "f": "Speaking",
+   "task": "Oral 4 · voice message",
+   "g": "Voice message",
+   "s": "Ahead"
+  },
+  {
+   "n": 28,
+   "b": 4,
+   "t": "Revision 4",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Adjectives, degrees of comparison",
+   "s": "Ahead"
+  },
+  {
+   "n": 29,
+   "b": 4,
+   "t": "Test 4",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 30,
+   "b": 5,
+   "t": "Best destinations",
+   "f": "Listening",
+   "task": "Task 2",
+   "g": "So / such · travelling",
+   "s": "Ahead"
+  },
+  {
+   "n": 31,
+   "b": 5,
+   "t": "Top countries to visit",
+   "f": "Reading",
+   "task": "Task 11",
+   "g": "Ways of talking about the future",
+   "s": "Ahead"
+  },
+  {
+   "n": 32,
+   "b": 5,
+   "t": "How can I get there?",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 25–29",
+   "g": "Word formation · travelling",
+   "s": "Ahead"
+  },
+  {
+   "n": 33,
+   "b": 5,
+   "t": "Travelling changes our lives",
+   "f": "Writing",
+   "task": "Task 38 · project",
+   "g": "Travelling",
+   "s": "Ahead"
+  },
+  {
+   "n": 34,
+   "b": 5,
+   "t": "Holidays and celebrations",
+   "f": "Speaking",
+   "task": "Oral 1 · reading aloud",
+   "g": "Celebrations",
+   "s": "Ahead"
+  },
+  {
+   "n": 35,
+   "b": 5,
+   "t": "Revision 5",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "So / such, ways to express the future",
+   "s": "Ahead"
+  },
+  {
+   "n": 36,
+   "b": 6,
+   "t": "Multicultural countries",
+   "f": "Listening",
+   "task": "Tasks 3–9",
+   "g": "Prepositions of time and place",
+   "s": "Ahead"
+  },
+  {
+   "n": 37,
+   "b": 6,
+   "t": "It's all about Russia",
+   "f": "Reading",
+   "task": "Tasks 12–18",
+   "g": "Russia and cultures",
+   "s": "Ahead"
+  },
+  {
+   "n": 38,
+   "b": 6,
+   "t": "Famous Russians",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 30–36",
+   "g": "Phrasal verbs, word formation",
+   "s": "Ahead"
+  },
+  {
+   "n": 39,
+   "b": 6,
+   "t": "Holidays in the UK",
+   "f": "Writing",
+   "task": "—",
+   "g": "UK holidays",
+   "s": "Ahead"
+  },
+  {
+   "n": 40,
+   "b": 6,
+   "t": "National stereotypes",
+   "f": "Speaking",
+   "task": "Oral 2 · questions",
+   "g": "Asking questions",
+   "s": "Ahead"
+  },
+  {
+   "n": 41,
+   "b": 6,
+   "t": "Revision 6",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Prepositions, phrasal verbs",
+   "s": "Ahead"
+  },
+  {
+   "n": 42,
+   "b": 6,
+   "t": "Test 6",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 43,
+   "b": 7,
+   "t": "Proper education",
+   "f": "Listening",
+   "task": "Task 1",
+   "g": "Passive voice",
+   "s": "Ahead"
+  },
+  {
+   "n": 44,
+   "b": 7,
+   "t": "Is higher education important?",
+   "f": "Reading",
+   "task": "Task 10",
+   "g": "The causative",
+   "s": "Ahead"
+  },
+  {
+   "n": 45,
+   "b": 7,
+   "t": "Technologies in education",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 19–24",
+   "g": "Finite and non-finite verb forms",
+   "s": "Ahead"
+  },
+  {
+   "n": 46,
+   "b": 7,
+   "t": "Practice or theory?",
+   "f": "Writing",
+   "task": "Task 38 · project",
+   "g": "Education",
+   "s": "Ahead"
+  },
+  {
+   "n": 47,
+   "b": 7,
+   "t": "Knowledge is power",
+   "f": "Speaking",
+   "task": "Oral 3 · interview",
+   "g": "Education",
+   "s": "Ahead"
+  },
+  {
+   "n": 48,
+   "b": 7,
+   "t": "Revision 7",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Passive, causative, verb forms",
+   "s": "Ahead"
+  },
+  {
+   "n": 49,
+   "b": 7,
+   "t": "Test 7",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 50,
+   "b": 8,
+   "t": "Cross-cultural communication",
+   "f": "Listening",
+   "task": "Task 2",
+   "g": "Reported speech",
+   "s": "Ahead"
+  },
+  {
+   "n": 51,
+   "b": 8,
+   "t": "Can language unite?",
+   "f": "Reading",
+   "task": "Task 11",
+   "g": "Reported questions, reporting verbs",
+   "s": "Ahead"
+  },
+  {
+   "n": 52,
+   "b": 8,
+   "t": "Body language",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 25–29",
+   "g": "Compound nouns, word families",
+   "s": "Ahead"
+  },
+  {
+   "n": 53,
+   "b": 8,
+   "t": "Learning new languages",
+   "f": "Writing",
+   "task": "Task 38 · project",
+   "g": "Languages",
+   "s": "Ahead"
+  },
+  {
+   "n": 54,
+   "b": 8,
+   "t": "Studying hard",
+   "f": "Speaking",
+   "task": "Oral 4 · voice message",
+   "g": "Studying",
+   "s": "Ahead"
+  },
+  {
+   "n": 55,
+   "b": 8,
+   "t": "Revision 8",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Reported speech, compound nouns",
+   "s": "Ahead"
+  },
+  {
+   "n": 56,
+   "b": 8,
+   "t": "Test 8",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 57,
+   "b": 9,
+   "t": "Smart houses",
+   "f": "Listening",
+   "task": "Tasks 3–9",
+   "g": "Elision · technology",
+   "s": "Ahead"
+  },
+  {
+   "n": 58,
+   "b": 9,
+   "t": "Stop cyberbullying",
+   "f": "Reading",
+   "task": "Tasks 12–18",
+   "g": "Technology",
+   "s": "Ahead"
+  },
+  {
+   "n": 59,
+   "b": 9,
+   "t": "Internet era",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 30–36",
+   "g": "Technology",
+   "s": "Ahead"
+  },
+  {
+   "n": 60,
+   "b": 9,
+   "t": "Space exploration",
+   "f": "Writing",
+   "task": "Task 38 · project",
+   "g": "Space",
+   "s": "Ahead"
+  },
+  {
+   "n": 61,
+   "b": 9,
+   "t": "Growing food in space",
+   "f": "Speaking",
+   "task": "Oral 1 · reading aloud",
+   "g": "Pronunciation · technology",
+   "s": "Ahead"
+  },
+  {
+   "n": 62,
+   "b": 9,
+   "t": "Revision 9",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Elision in connected speech",
+   "s": "Ahead"
+  },
+  {
+   "n": 63,
+   "b": 9,
+   "t": "Test 9",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 64,
+   "b": 10,
+   "t": "Jobs of the 21st century",
+   "f": "Listening",
+   "task": "Task 1",
+   "g": "Modal verbs",
+   "s": "Ahead"
+  },
+  {
+   "n": 65,
+   "b": 10,
+   "t": "A careers advisor",
+   "f": "Reading",
+   "task": "Task 10",
+   "g": "Modal verbs: degrees of certainty",
+   "s": "Ahead"
+  },
+  {
+   "n": 66,
+   "b": 10,
+   "t": "Models to follow",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 19–24",
+   "g": "Work and jobs",
+   "s": "Ahead"
+  },
+  {
+   "n": 67,
+   "b": 10,
+   "t": "Earning money as a teen",
+   "f": "Writing",
+   "task": "Task 38 · project",
+   "g": "Work and jobs",
+   "s": "Ahead"
+  },
+  {
+   "n": 68,
+   "b": 10,
+   "t": "Working part-time",
+   "f": "Speaking",
+   "task": "Oral 2 · questions",
+   "g": "Asking questions",
+   "s": "Ahead"
+  },
+  {
+   "n": 69,
+   "b": 10,
+   "t": "Revision 10",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Modal verbs",
+   "s": "Ahead"
+  },
+  {
+   "n": 70,
+   "b": 10,
+   "t": "Test 10",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 71,
+   "b": 11,
+   "t": "Global issues",
+   "f": "Listening",
+   "task": "Task 2",
+   "g": "Environment",
+   "s": "Ahead"
+  },
+  {
+   "n": 72,
+   "b": 11,
+   "t": "Save the environment",
+   "f": "Reading",
+   "task": "Task 11",
+   "g": "Unreal past (wish / if only)",
+   "s": "Ahead"
+  },
+  {
+   "n": 73,
+   "b": 11,
+   "t": "Natural world",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 25–29",
+   "g": "Articles · nature",
+   "s": "Ahead"
+  },
+  {
+   "n": 74,
+   "b": 11,
+   "t": "Endangered animals",
+   "f": "Writing",
+   "task": "Task 38 · project",
+   "g": "Animals",
+   "s": "Ahead"
+  },
+  {
+   "n": 75,
+   "b": 11,
+   "t": "Ecotourism",
+   "f": "Speaking",
+   "task": "Oral 3 · interview",
+   "g": "Ecotourism",
+   "s": "Ahead"
+  },
+  {
+   "n": 76,
+   "b": 11,
+   "t": "Revision 11",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "Conditionals, I wish / if only, articles",
+   "s": "Ahead"
+  },
+  {
+   "n": 77,
+   "b": 11,
+   "t": "Test 11",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 78,
+   "b": 12,
+   "t": "Health issues",
+   "f": "Listening",
+   "task": "Tasks 3–9",
+   "g": "Quantifiers, countable / uncountable",
+   "s": "Ahead"
+  },
+  {
+   "n": 79,
+   "b": 12,
+   "t": "Prevention is better than cure",
+   "f": "Reading",
+   "task": "Tasks 12–18",
+   "g": "Health",
+   "s": "Ahead"
+  },
+  {
+   "n": 80,
+   "b": 12,
+   "t": "A sound mind in a sound body",
+   "f": "Grammar & Vocabulary",
+   "task": "Tasks 30–36",
+   "g": "Health",
+   "s": "Ahead"
+  },
+  {
+   "n": 81,
+   "b": 12,
+   "t": "The power of crying",
+   "f": "Writing",
+   "task": "Task 38 · project",
+   "g": "Health",
+   "s": "Ahead"
+  },
+  {
+   "n": 82,
+   "b": 12,
+   "t": "Wellness",
+   "f": "Speaking",
+   "task": "Oral 4 · voice message",
+   "g": "Health",
+   "s": "Ahead"
+  },
+  {
+   "n": 83,
+   "b": 12,
+   "t": "Revision 12",
+   "f": "Revision",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  },
+  {
+   "n": 84,
+   "b": 12,
+   "t": "Test 12",
+   "f": "Test",
+   "task": "All sections",
+   "g": "",
+   "s": "Ahead"
+  }
+ ],
+ "forecast": {
+  "wr": 60,
+  "sp": 60,
+  "gp": 10,
+  "nerve": 8
+ },
+ "analysis": {
+  "summary": "In exam-format tasks the weak spots are listening for full understanding (tasks 3–9), choosing the right word (tasks 30–36) and catching the main idea. Reading for structure and for detail (tasks 11 and 12–18) is already strong. Most task numbers have been practised only once, so treat this as a first picture; a full mock exam will confirm it. Writing and Speaking (40 of 82 primary points) are not assessed yet.",
+  "exam": [
+   [
+    "Listening 1",
+    "main idea",
+    "0 of 3 speakers in homework 1; 3 more left blank",
+    "Work on"
+   ],
+   [
+    "Listening 2",
+    "specific information",
+    "no recorded answers yet",
+    "No data"
+   ],
+   [
+    "Listening 3–9",
+    "full understanding",
+    "4 of 7",
+    "Work on"
+   ],
+   [
+    "Reading 10",
+    "main idea",
+    "1 of 3 in a headings exercise (homework 1)",
+    "Watch"
+   ],
+   [
+    "Reading 11",
+    "text structure",
+    "6 of 6",
+    "Strong"
+   ],
+   [
+    "Reading 12–18",
+    "detailed understanding",
+    "6 of 7",
+    "Strong"
+   ],
+   [
+    "Grammar 19–24",
+    "verb and word forms",
+    "5 of 7; both misses were only an extra space",
+    "Strong"
+   ],
+   [
+    "Word formation 25–29",
+    "word building",
+    "4 of 5; the miss was a typo",
+    "Strong"
+   ],
+   [
+    "Vocabulary 30–36",
+    "word choice",
+    "4 of 7",
+    "Work on"
+   ],
+   [
+    "Writing and Speaking",
+    "tasks 37–42",
+    "not assessed yet",
+    "No data"
+   ]
+  ],
+  "strengths": [
+   "Reading for structure (task 11): 6 of 6 at the first attempt",
+   "Reading for detail (tasks 12–18): 6 of 7",
+   "Verb and word forms (tasks 19–29): the forms themselves are almost always right"
+  ],
+  "focus": [
+   [
+    "Listening 3–9: full understanding",
+    "Before listening, mark how the options differ. On the second play, find the phrase that proves one option and rules out the others."
+   ],
+   [
+    "Main idea: listening 1 and reading 10",
+    "Sum up each speaker or text in your own words first, then choose. A repeated word is not proof."
+   ],
+   [
+    "Vocabulary 30–36: close synonyms",
+    "For every new word, learn what it goes with: preposition, noun or verb."
+   ],
+   [
+    "Writing and Speaking",
+    "One exam email, one essay and one speaking task will give a first real score for 40 points."
+   ]
+  ],
+  "errorsNote": "Only patterns seen in two or more separate exercises, counted by first attempt. Typos and one-off slips are left out.",
+  "errors": [
+   {
+    "name": "Choosing between tenses",
+    "tip": "Ask: is it a state or an action, a result or a process, which moment does it come before?",
+    "where": [
+     "Homework 1: Present Simple or Continuous, 3 gaps missed",
+     "Homework 3: Present Perfect or Perfect Continuous, 5 of 10 missed",
+     "Lesson 3 check: 2 missed",
+     "Lesson 8 check (past tenses): 2 missed"
+    ],
+    "ex": []
+   },
+   {
+    "name": "Used to, be used to, would",
+    "tip": "Habit in the past: used to do. Accustomed to something now: be used to doing.",
+    "where": [
+     "Lesson 17: missed in two different exercises"
+    ],
+    "ex": [
+     [
+      "Did … used to",
+      "Did … use to"
+     ]
+    ]
+   },
+   {
+    "name": "Picking the word that fits",
+    "tip": "Check the words around the gap, not only the translation.",
+    "where": [
+     "Lesson 3, lesson 9 and lesson 17 (including exam task 30–36)"
+    ],
+    "ex": [
+     [
+      "valuable",
+      "invaluable"
+     ],
+     [
+      "commute",
+      "commuters"
+     ],
+     [
+      "service",
+      "help"
+     ]
+    ]
+   }
+  ]
+ }
+}
