@@ -1124,5 +1124,82 @@
     "Late May: timing and nerves"
    ]
   }
- }
+ },
+ "workouts": [
+  {
+   "id": "W1",
+   "t": "Listening 3–9 · full understanding",
+   "when": "Now · weak spot"
+  },
+  {
+   "id": "W2",
+   "t": "Listening 1 · main idea",
+   "when": "Now · weak spot"
+  },
+  {
+   "id": "W3",
+   "t": "Reading 10 · headings",
+   "when": "Now · weak spot"
+  },
+  {
+   "id": "W4",
+   "t": "Vocabulary 30–36 · word choice",
+   "when": "Now · weak spot"
+  },
+  {
+   "id": "W5",
+   "t": "Listening 2 · true / false / not stated",
+   "when": "After the mock, if points are lost"
+  },
+  {
+   "id": "W6",
+   "t": "Reading 11 · text structure",
+   "when": "After the mock, if points are lost"
+  },
+  {
+   "id": "W7",
+   "t": "Reading 12–18 · detail",
+   "when": "After the mock, if points are lost"
+  },
+  {
+   "id": "W8",
+   "t": "Grammar 19–24 · verb and word forms",
+   "when": "After the mock, if points are lost"
+  },
+  {
+   "id": "W9",
+   "t": "Word formation 25–29",
+   "when": "After the mock, if points are lost"
+  },
+  {
+   "id": "W10",
+   "t": "Writing 37 · email",
+   "when": "After the mock · not assessed yet"
+  },
+  {
+   "id": "W11",
+   "t": "Writing 38 · project report",
+   "when": "After the mock · not assessed yet"
+  },
+  {
+   "id": "W12",
+   "t": "Speaking 1 · reading aloud",
+   "when": "After the mock · not assessed yet"
+  },
+  {
+   "id": "W13",
+   "t": "Speaking 2 · four questions",
+   "when": "After the mock · not assessed yet"
+  },
+  {
+   "id": "W14",
+   "t": "Speaking 3 · interview",
+   "when": "After the mock · not assessed yet"
+  },
+  {
+   "id": "W15",
+   "t": "Speaking 4 · voice message",
+   "when": "After the mock · not assessed yet"
+  }
+ ]
 }
