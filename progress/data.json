@@ -1,5 +1,5 @@
 {
- "updated": "25 December 2026",
+ "updated": "26 December 2026",
  "goal": 85,
  "skills": [
   [
@@ -223,7 +223,9 @@
    "f": "Speaking",
    "task": "Oral 3 · interview",
    "g": "Interview",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Speaking interview is not assessed yet: 5 points"
   },
   {
    "n": 20,
@@ -232,7 +234,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "Used to, gerund and infinitive",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Revision with used to / would: a repeated mistake"
   },
   {
    "n": 21,
@@ -241,7 +245,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Checkpoint before the mock exam"
   },
   {
    "n": 22,
@@ -250,7 +256,9 @@
    "f": "Listening",
    "task": "Task 1",
    "g": "Strong and weak adjectives",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Listening 1, main idea: weak (0 of 3)"
   },
   {
    "n": 23,
@@ -259,7 +267,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   },
   {
    "n": 24,
@@ -268,7 +278,9 @@
    "f": "Reading",
    "task": "Task 10",
    "g": "Sport",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Reading 10, main idea: needs work (1 of 3)"
   },
   {
    "n": 25,
@@ -277,7 +289,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 19–24",
    "g": "Art and painting",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "home",
+   "why": "Tense review inside grammar tasks"
   },
   {
    "n": 26,
@@ -286,7 +300,9 @@
    "f": "Writing",
    "task": "Task 37 · email",
    "g": "Books and reading",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Email, task 37: not assessed yet"
   },
   {
    "n": 27,
@@ -295,7 +311,9 @@
    "f": "Speaking",
    "task": "Oral 4 · voice message",
    "g": "Voice message",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Voice message: 10 points, not assessed yet"
   },
   {
    "n": 28,
@@ -304,7 +322,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "Adjectives, degrees of comparison",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the mock exams and error review"
   },
   {
    "n": 29,
@@ -313,7 +333,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   },
   {
    "n": 30,
@@ -322,7 +344,9 @@
    "f": "Listening",
    "task": "Task 2",
    "g": "So / such · travelling",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Listening 2: no data yet"
   },
   {
    "n": 31,
@@ -331,7 +355,9 @@
    "f": "Reading",
    "task": "Task 11",
    "g": "Ways of talking about the future",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Already strong: text structure 6 of 6, detail 6 of 7"
   },
   {
    "n": 32,
@@ -340,7 +366,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 25–29",
    "g": "Word formation · travelling",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Verb and word forms are already strong"
   },
   {
    "n": 33,
@@ -349,7 +377,9 @@
    "f": "Writing",
    "task": "Task 38 · project",
    "g": "Travelling",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Project essay, task 38: 14 points"
   },
   {
    "n": 34,
@@ -358,7 +388,9 @@
    "f": "Speaking",
    "task": "Oral 1 · reading aloud",
    "g": "Celebrations",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "home",
+   "why": "Read aloud: 1 point"
   },
   {
    "n": 35,
@@ -367,7 +399,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "So / such, ways to express the future",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the mock exams and error review"
   },
   {
    "n": 36,
@@ -376,7 +410,9 @@
    "f": "Listening",
    "task": "Tasks 3–9",
    "g": "Prepositions of time and place",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Listening 3–9: weak (4 of 7)"
   },
   {
    "n": 37,
@@ -385,7 +421,9 @@
    "f": "Reading",
    "task": "Tasks 12–18",
    "g": "Russia and cultures",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Already strong: text structure 6 of 6, detail 6 of 7"
   },
   {
    "n": 38,
@@ -394,7 +432,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 30–36",
    "g": "Phrasal verbs, word formation",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Vocabulary, phrasal verbs: word choice is weak"
   },
   {
    "n": 39,
@@ -403,7 +443,9 @@
    "f": "Writing",
    "task": "—",
    "g": "UK holidays",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Extra topic for task 38: use for writing homework if needed"
   },
   {
    "n": 40,
@@ -412,7 +454,9 @@
    "f": "Speaking",
    "task": "Oral 2 · questions",
    "g": "Asking questions",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Speaking questions: 4 points"
   },
   {
    "n": 41,
@@ -421,7 +465,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "Prepositions, phrasal verbs",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "home",
+   "why": "Phrasal verbs review"
   },
   {
    "n": 42,
@@ -430,7 +476,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   },
   {
    "n": 43,
@@ -439,7 +487,9 @@
    "f": "Listening",
    "task": "Task 1",
    "g": "Passive voice",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Listening 1, main idea"
   },
   {
    "n": 44,
@@ -448,7 +498,9 @@
    "f": "Reading",
    "task": "Task 10",
    "g": "The causative",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Reading 10, main idea"
   },
   {
    "n": 45,
@@ -457,7 +509,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 19–24",
    "g": "Finite and non-finite verb forms",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "home",
+   "why": "Verb forms review"
   },
   {
    "n": 46,
@@ -466,7 +520,9 @@
    "f": "Writing",
    "task": "Task 38 · project",
    "g": "Education",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Project essay, task 38: second practice"
   },
   {
    "n": 47,
@@ -475,7 +531,9 @@
    "f": "Speaking",
    "task": "Oral 3 · interview",
    "g": "Education",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Speaking interview: second practice"
   },
   {
    "n": 48,
@@ -484,7 +542,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "Passive, causative, verb forms",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the mock exams and error review"
   },
   {
    "n": 49,
@@ -493,7 +553,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   },
   {
    "n": 50,
@@ -502,7 +564,9 @@
    "f": "Listening",
    "task": "Task 2",
    "g": "Reported speech",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Extra listening topic: use if a mock shows a gap"
   },
   {
    "n": 51,
@@ -511,7 +575,9 @@
    "f": "Reading",
    "task": "Task 11",
    "g": "Reported questions, reporting verbs",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Already strong: text structure 6 of 6, detail 6 of 7"
   },
   {
    "n": 52,
@@ -520,7 +586,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 25–29",
    "g": "Compound nouns, word families",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Verb and word forms are already strong"
   },
   {
    "n": 53,
@@ -529,7 +597,9 @@
    "f": "Writing",
    "task": "Task 38 · project",
    "g": "Languages",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Extra topic for task 38: use for writing homework if needed"
   },
   {
    "n": 54,
@@ -538,7 +608,9 @@
    "f": "Speaking",
    "task": "Oral 4 · voice message",
    "g": "Studying",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "home",
+   "why": "Voice message, extra practice"
   },
   {
    "n": 55,
@@ -547,7 +619,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "Reported speech, compound nouns",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the mock exams and error review"
   },
   {
    "n": 56,
@@ -556,7 +630,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   },
   {
    "n": 57,
@@ -565,7 +641,9 @@
    "f": "Listening",
    "task": "Tasks 3–9",
    "g": "Elision · technology",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Listening 3–9: second practice"
   },
   {
    "n": 58,
@@ -574,7 +652,9 @@
    "f": "Reading",
    "task": "Tasks 12–18",
    "g": "Technology",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Already strong: text structure 6 of 6, detail 6 of 7"
   },
   {
    "n": 59,
@@ -583,7 +663,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 30–36",
    "g": "Technology",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Vocabulary 30–36: second practice"
   },
   {
    "n": 60,
@@ -592,7 +674,9 @@
    "f": "Writing",
    "task": "Task 38 · project",
    "g": "Space",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Project essay, task 38: third practice"
   },
   {
    "n": 61,
@@ -601,7 +685,9 @@
    "f": "Speaking",
    "task": "Oral 1 · reading aloud",
    "g": "Pronunciation · technology",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Same speaking task practised in another lesson"
   },
   {
    "n": 62,
@@ -610,7 +696,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "Elision in connected speech",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the mock exams and error review"
   },
   {
    "n": 63,
@@ -619,7 +707,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   },
   {
    "n": 64,
@@ -628,7 +718,9 @@
    "f": "Listening",
    "task": "Task 1",
    "g": "Modal verbs",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Extra listening topic: use if a mock shows a gap"
   },
   {
    "n": 65,
@@ -637,7 +729,9 @@
    "f": "Reading",
    "task": "Task 10",
    "g": "Modal verbs: degrees of certainty",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Already strong: text structure 6 of 6, detail 6 of 7"
   },
   {
    "n": 66,
@@ -646,7 +740,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 19–24",
    "g": "Work and jobs",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Verb and word forms are already strong"
   },
   {
    "n": 67,
@@ -655,7 +751,9 @@
    "f": "Writing",
    "task": "Task 38 · project",
    "g": "Work and jobs",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Extra topic for task 38: use for writing homework if needed"
   },
   {
    "n": 68,
@@ -664,7 +762,9 @@
    "f": "Speaking",
    "task": "Oral 2 · questions",
    "g": "Asking questions",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Same speaking task practised in another lesson"
   },
   {
    "n": 69,
@@ -673,7 +773,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "Modal verbs",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the mock exams and error review"
   },
   {
    "n": 70,
@@ -682,7 +784,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   },
   {
    "n": 71,
@@ -691,7 +795,9 @@
    "f": "Listening",
    "task": "Task 2",
    "g": "Environment",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Extra listening topic: use if a mock shows a gap"
   },
   {
    "n": 72,
@@ -700,7 +806,9 @@
    "f": "Reading",
    "task": "Task 11",
    "g": "Unreal past (wish / if only)",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "home",
+   "why": "Wish / if only review"
   },
   {
    "n": 73,
@@ -709,7 +817,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 25–29",
    "g": "Articles · nature",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Verb and word forms are already strong"
   },
   {
    "n": 74,
@@ -718,7 +828,9 @@
    "f": "Writing",
    "task": "Task 38 · project",
    "g": "Animals",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Extra topic for task 38: use for writing homework if needed"
   },
   {
    "n": 75,
@@ -727,7 +839,9 @@
    "f": "Speaking",
    "task": "Oral 3 · interview",
    "g": "Ecotourism",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "home",
+   "why": "Interview, extra practice"
   },
   {
    "n": 76,
@@ -736,7 +850,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "Conditionals, I wish / if only, articles",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the mock exams and error review"
   },
   {
    "n": 77,
@@ -745,7 +861,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   },
   {
    "n": 78,
@@ -754,7 +872,9 @@
    "f": "Listening",
    "task": "Tasks 3–9",
    "g": "Quantifiers, countable / uncountable",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Listening 3–9: third practice"
   },
   {
    "n": 79,
@@ -763,7 +883,9 @@
    "f": "Reading",
    "task": "Tasks 12–18",
    "g": "Health",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Already strong: text structure 6 of 6, detail 6 of 7"
   },
   {
    "n": 80,
@@ -772,7 +894,9 @@
    "f": "Grammar & Vocabulary",
    "task": "Tasks 30–36",
    "g": "Health",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "lesson",
+   "why": "Vocabulary 30–36: third practice"
   },
   {
    "n": 81,
@@ -781,7 +905,9 @@
    "f": "Writing",
    "task": "Task 38 · project",
    "g": "Health",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Extra topic for task 38: use for writing homework if needed"
   },
   {
    "n": 82,
@@ -790,7 +916,9 @@
    "f": "Speaking",
    "task": "Oral 4 · voice message",
    "g": "Health",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Same speaking task practised in another lesson"
   },
   {
    "n": 83,
@@ -799,7 +927,9 @@
    "f": "Revision",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the mock exams and error review"
   },
   {
    "n": 84,
@@ -808,7 +938,9 @@
    "f": "Test",
    "task": "All sections",
    "g": "",
-   "s": "Ahead"
+   "s": "Ahead",
+   "p": "skip",
+   "why": "Replaced by the two mock exams"
   }
  ],
  "forecast": {
@@ -952,5 +1084,45 @@
     ]
    }
   ]
+ },
+ "plan": {
+  "note": "About 23 weekly lessons are left before the June exam, and the course has more units than that. Lessons go where points are still being lost. Re-checked after each mock exam.",
+  "order": [
+   19,
+   20,
+   21,
+   "M1",
+   22,
+   24,
+   26,
+   27,
+   30,
+   33,
+   36,
+   38,
+   40,
+   43,
+   44,
+   46,
+   47,
+   57,
+   59,
+   60,
+   78,
+   80,
+   "M2"
+  ],
+  "mock": {
+   "M1": [
+    "Mock exam · EGE 2027 demo",
+    "Full exam · tasks 1–42",
+    "First real score for all five parts; the plan is re-checked after it"
+   ],
+   "M2": [
+    "Mock exam 2 · final rehearsal",
+    "Full exam",
+    "Late May: timing and nerves"
+   ]
+  }
  }
 }
