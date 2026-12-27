@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Teacher view · EGE 2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
+<link rel="stylesheet" href="app.css">
+</head><body><main>
+<div class="top"><nav><a class="on" href="teacher.html">Teacher view</a><a href="./">Student page</a></nav><span id="msg" role="status"></span></div>
+<h1 style="font-size:clamp(28px,5vw,46px)">Your <span>students</span></h1>
+<div class="card note" id="local" hidden><b>Class storage is not connected yet.</b> This page shows only what was saved in this browser. Once the storage is connected, results from every student's phone appear here.</div>
+<div class="card login" id="gate" hidden><form id="gf"><label for="key">Teacher key</label><input id="key" type="password" autocomplete="current-password"><button class="go">Open</button></form></div>
+<div id="page" hidden>
+ <div class="card" style="overflow-x:auto;margin-top:14px"><table id="tb"></table></div>
+ <div class="card" style="margin-top:14px"><b>Add a student</b><div class="row"><input id="a-name" placeholder="Name"><input id="a-login" placeholder="Login you will give"><button class="go" id="a-add">Add</button><button id="csv">Download the table (CSV)</button></div><small>A login is 2–30 letters or digits. Add a number so that it is hard to guess, for example masha47.</small></div>
+ <div id="det" hidden>
+  <h2 id="d-name"></h2><p class="sub"><a id="d-open" target="_blank">Open this student's page →</a></p>
+  <div class="types" id="d-types"></div>
+  <div class="an" style="margin-top:14px">
+   <div class="card"><b style="color:var(--Speaking)">Most missed in practice</b><ul id="d-miss"></ul><small>Writing self-checks</small><ul id="d-wr"></ul></div>
+   <div class="card"><b style="color:var(--Grammar)">Add a mistake to the warm-up</b><p class="sub">Write the sentence with the right answer in square brackets. Typos do not go in.</p><input class="f" id="o-text" placeholder="She [has lived] here since May. (LIVE)"><div class="row"><button id="o-add">Add</button></div><ul id="d-own"></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px"><b>Lesson result</b><div class="row"><select id="l-n" style="max-width:100%"></select><select id="l-s"><option>Completed</option><option>In progress</option><option>To revisit</option><option>Ahead</option></select><input id="l-c" type="number" min="0" placeholder="Correct" style="width:110px"><input id="l-w" type="number" min="0" placeholder="Mistakes" style="width:110px"><input id="l-note" placeholder="Teacher's note"><button id="l-save">Save</button></div>
+   <b>Mock exam or test</b><div class="row"><input id="m-name" placeholder="Name"><input id="m-date" type="date"><input id="m-L" type="number" min="0" max="12" placeholder="List /12" style="width:100px"><input id="m-R" type="number" min="0" max="12" placeholder="Read /12" style="width:100px"><input id="m-G" type="number" min="0" max="18" placeholder="G&amp;V /18" style="width:100px"><input id="m-W" type="number" min="0" max="20" placeholder="Writ /20" style="width:100px"><input id="m-S" type="number" min="0" max="20" placeholder="Speak /20" style="width:110px"><button id="m-add">Add</button></div></div>
+  <div class="card" style="margin-top:14px"><b>Monthly report for the family</b><label for="pm">Month</label><input class="f" id="pm"><label for="pg">What has grown</label><textarea id="pg" rows="4"></textarea><label for="pb">What is holding points back</label><textarea id="pb" rows="4"></textarea><label for="pn">What we do next month</label><textarea id="pn" rows="4"></textarea><div class="row"><button class="go" id="print">Print or save the report</button></div></div>
+ </div>
+</div>
+</main>
+<script src="config.js"></script><script src="app.js"></script><script src="bank.js"></script>
+<script type="module">
+let list=[],sel=null,key=sessionStorage.getItem('tkey')||'';
+const texts=new Map(WARM.concat(DAILY).map(q=>[hash(q[1]),q[1]]));
+const show=q=>q.replace(/\[([^\]|]+)[^\]]*\]/,'«$1»').replace(/\{([^}]+)\}/,(_,o)=>'«'+o.split('/').find(x=>x.endsWith('*')).slice(0,-1)+'»');
+const say=t=>{$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',5000)};
+async function load(){
+ if(CFG.API){const r=await api('list',{key});if(r.error)return false;list=r.students;
+  if(!list.some(s=>s.login==='student1')){const profile=await getJSON('data.json');const x=await api('put',{key,login:'student1',name:'Student 1',profile});if(!x.error)list.unshift({login:'student1',name:'Student 1',profile,state:null})}}
+ else{const all=store.get('students',{});list=await Promise.all([...new Set(['student1',...Object.keys(all)])].map(localStudent))}
+ const course=await getJSON('course.json');list.forEach(s=>s.profile=s.profile||structuredClone(course));
+ $('gate').hidden=true;$('page').hidden=false;table();if(sel)detail(sel);return true}
+async function put(s){
+ if(CFG.API){const r=await api('put',{key,login:s.login,name:s.name,profile:s.profile});if(r.error)throw new Error(r.error)}
+ else{const all=store.get('students',{});all[s.login]={name:s.name,profile:s.profile};store.set('students',all)}}
+const rows=()=>list.map(s=>{const p=practiceStats(s.state),w=weakest(p);return {s,p,w,cells:[s.name,s.login,p.last||'–',p.streak,p.days,p.answered,...['vf','wf','wc'].map(k=>{const t=p.types[k];return t.n?pct(t.c,t.n)+'%':'–'}),w?`${w[0]} ${w[1]}%`:'–']}});
+const HEAD=['Student','Login','Last practice','Streak','Days','Tasks','Verbs','Word form.','Word choice','Weakest'];
+function table(){$('tb').innerHTML='<tr>'+HEAD.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows().map(r=>`<tr class="st" data-l="${esc(r.s.login)}" tabindex="0">${r.cells.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}
+function detail(login){
+ const s=list.find(x=>x.login===login);if(!s)return;sel=login;const p=practiceStats(s.state),D=s.profile,st=s.state||newState();
+ $('det').hidden=false;$('d-name').textContent=s.name;$('d-open').href='./?as='+encodeURIComponent(login);
+ $('d-types').innerHTML=TYPES.map(([k,n,task,col])=>{const o=p.types[k],[tt,tc]=trendTag(o);return `<div class="card"><b style="color:${col}">${n}</b><div class="num" style="color:${col}">${k==='sp'?o.n:o.n?pct(o.c,o.n)+'%':'–'}</div><small>${k==='sp'?'timed attempts':o.c+' of '+o.n+' · task '+task}</small>${k==='sp'?'':`<br><span class="tag" style="color:${tc}">${tt}</span>`}</div>`}).join('');
+ const miss=Object.entries(st.mem||{}).filter(([h,m])=>m[2]&&texts.has(h)).sort((a,b)=>b[1][2]-a[1][2]).slice(0,8);
+ $('d-miss').innerHTML=miss.map(([h,m])=>`<li>${esc(show(texts.get(h)))} <small>· missed ${m[2]}×</small></li>`).join('')||'<li><small>Nothing yet.</small></li>';
+ $('d-wr').innerHTML=(st.writing||[]).slice(-6).reverse().map(w=>`<li>${esc(w.d)} · task ${esc(w.t)} · ${esc(w.got)} of ${esc(w.max)} · ${esc(w.words)} words</li>`).join('')||'<li><small>Nothing yet.</small></li>';
+ $('d-own').innerHTML=(D.own||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+ $('l-n').innerHTML=D.lessons.map(x=>`<option value="${x.n}">L${x.n} · ${esc(x.t)}</option>`).join('');
+ $('l-n').value=(D.lessons.find(x=>x.s==='In progress')||D.lessons[0]).n;pick();
+ $('pm').value=new Date().toLocaleString('en-GB',{month:'long',year:'numeric'});
+ const a=D.analysis,w=weakest(p);
+ $('pg').value=[...(a?.strengths||[]),`Practised on ${p.days} day(s), ${p.answered} tasks answered.`].map(x=>'• '+x).join('\n');
+ $('pb').value=[...(a?.focus||[]).map(x=>x[0]),...(w?[`${w[0]}: ${w[1]}% in practice`]:[])].map(x=>'• '+x).join('\n');
+ $('pn').value=(a?.focus||[]).map(x=>'• '+x[1]).join('\n')}
+const cur=()=>list.find(x=>x.login===sel);
+function pick(){const x=cur().profile.lessons.find(l=>l.n==$('l-n').value);$('l-s').value=x.s;$('l-c').value=x.c||'';$('l-w').value=x.w||'';$('l-note').value=x.note||''}
+$('l-n').onchange=pick;
+async function change(fn){const s=cur(),before=structuredClone(s.profile);fn(s.profile);s.profile.updated=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ try{await put(s);say('Saved.');detail(sel);table()}catch(e){s.profile=before;say('Not saved. Check the connection and try again.')}}
+$('l-save').onclick=()=>change(D=>{const x=D.lessons.find(l=>l.n==$('l-n').value);x.s=$('l-s').value;x.c=+$('l-c').value||0;x.w=+$('l-w').value||0;x.note=$('l-note').value});
+$('m-add').onclick=()=>{if(!$('m-name').value)return say('Give the test a name first.');change(D=>{const m={name:$('m-name').value,date:$('m-date').value};for(const k of 'LRGWS')if($('m-'+k).value!=='')m[k]=+$('m-'+k).value;D.mocks.push(m)})};
+$('o-add').onclick=()=>{const v=$('o-text').value.trim();if(!/\[[^\]]+\]/.test(v))return say('Put the answer in [square brackets].');change(D=>{D.own=[...(D.own||[]),v]});$('o-text').value=''};
+$('a-add').onclick=async()=>{const name=$('a-name').value.trim(),login=clean($('a-login').value);
+ if(!name||!/^[a-z0-9а-яё._-]{2,30}$/.test(login))return say('Enter a name and a login of 2–30 letters or digits.');
+ if(list.some(s=>s.login===login))return say('This login is already taken.');
+ const s={login,name,profile:await getJSON('course.json'),state:null};
+ try{await put(s);list.push(s);table();$('a-name').value=$('a-login').value='';say(`Added. Login: ${login}`)}catch(e){say('Not added. Check the connection.')}};
+$('tb').onclick=e=>{const r=e.target.closest('tr[data-l]');if(r){detail(r.dataset.l);$('det').scrollIntoView({behavior:'smooth'})}};
+$('tb').onkeydown=e=>{if(e.key==='Enter')$('tb').onclick(e)};
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[HEAD,...rows().map(r=>r.cells)].map(r=>r.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n')]));a.download='students.csv';a.click()};
+$('print').onclick=()=>{const w=open('','_blank');if(!w)return say('Allow pop-ups to print the report.');w.document.write(`<title>Report · ${esc(cur().name)}</title><body style="font:15px/1.6 system-ui;max-width:700px;margin:40px auto"><h1>${esc(cur().name)} · ${esc($('pm').value)}</h1>`+[['What has grown','pg'],['What is holding points back','pb'],['What we do next month','pn']].map(([h,i])=>`<h3>${h}</h3><p style="white-space:pre-wrap">${esc($(i).value)}</p>`).join(''));w.document.close();w.print()};
+if(!CFG.API){$('local').hidden=false;load()}
+else{if(!key||!(await load().catch(()=>false)))$('gate').hidden=false}
+$('gf').onsubmit=async e=>{e.preventDefault();key=$('key').value.trim();if(await load().catch(()=>false))sessionStorage.setItem('tkey',key);else say('Wrong key or no connection.')};
+</script></body></html>

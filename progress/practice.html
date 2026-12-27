@@ -1,49 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EGE 2027 · Practice Room</title>
-<style>
-:root{--bg:#fbf7f0;--card:#fff;--ink:#1d2340;--mute:#6b7191;--blue:#2756c5;--coral:#f0705f;--mint:#2f9e74;--line:#e8e2d6}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
-h1{font-size:28px;margin:0 0 2px}h2{font-size:20px;margin:0 0 6px}
-p.sub{color:var(--mute);margin:0 0 14px}
-a{color:var(--blue)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
-button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-button.go{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:600}
-button:disabled{opacity:.5;cursor:default}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
-.q{padding:12px 0;border-top:1px solid var(--line)}
-.q input,.q select{font:inherit;border:1px solid #cfc8b8;border-radius:8px;padding:4px 8px;margin:0 4px;max-width:100%}.q input{width:12em}
-.tag{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.ok{color:var(--mint);font-weight:600}.no{color:#c23b2b;font-weight:600}
-textarea,input.f,select.f{font:inherit;width:100%;border:1px solid #cfc8b8;border-radius:10px;padding:10px;background:#fff}
-label{display:block;margin:10px 0 4px;font-weight:600}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-.clock{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0}
-.task{white-space:pre-line}
-table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
-[hidden]{display:none!important}
-@media print{nav,.noprint,header{display:none!important}body{background:#fff}.card{border:0}textarea{border:0;resize:none}}
-</style>
-</head>
-<body>
-<main>
+<meta name="robots" content="noindex,nofollow">
+<title>Practice room · EGE 2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
+<link rel="stylesheet" href="app.css">
+</head><body><main class="narrow">
+<div class="top"><nav><a href="./">My progress</a><a class="on" href="practice.html">Practice room</a></nav><span class="chip" id="me"></span></div>
 <header>
-<h1>Practice Room</h1>
-<p class="sub">EGE English 2027 · your progress is saved in this browser · <a href="./">progress page</a></p>
+<h1>Practice <span style="background:linear-gradient(90deg,#22d3ee,#8b6cff,#ff5ca8);-webkit-background-clip:text;background-clip:text;color:transparent">room</span></h1>
+<p class="sub" id="sync">Every answer here updates your progress page.</p>
 </header>
 <nav id="tabs">
 <button data-t="warm" class="on">5-minute warm-up</button>
 <button data-t="daily">10 minutes a day</button>
 <button data-t="speak">Speaking trainer</button>
 <button data-t="write">Writing check</button>
-<button data-t="parent">Parent report</button>
 </nav>
 
 <section id="warm">
@@ -52,10 +26,6 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-top:1px soli
 <div id="warm-q"></div>
 <div class="row noprint"><button class="go" data-check="warm">Check</button><button data-new="warm">Next set</button><span id="warm-s" role="status"></span></div>
 </div>
-<div class="card noprint"><h2>Add a new mistake</h2>
-<p class="sub">Write the sentence and put the right answer in square brackets. Typos do not go in.</p>
-<input class="f" id="own" placeholder="She [has lived] here since May. (LIVE)">
-<div class="row"><button id="addown">Add to the bank</button><span id="own-s" role="status"></span></div></div>
 </section>
 
 <section id="daily" hidden>
@@ -73,7 +43,7 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-top:1px soli
 <option value="2">Task 3 · interview</option><option value="3">Task 4 · voice message</option></select>
 <select class="f" id="svar" style="max-width:150px"><option value="0">Variant 1</option><option value="1">Variant 2</option></select></div>
 <p class="task" id="sprompt"></p>
-<div class="tag" id="sphase">Ready</div><div class="clock" id="sclock">0:00</div>
+<div class="tg" id="sphase">Ready</div><div class="clock" id="sclock">0:00</div>
 <div class="row"><button class="go" id="sstart">Start</button><button id="sstop" disabled>Stop the attempt</button></div>
 <div id="srec"></div></div>
 </section>
@@ -87,879 +57,43 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-top:1px soli
 <table id="wcrit"></table>
 <p><b id="wsum"></b></p>
 <label for="wfix">Two or three changes for the rewrite</label><textarea id="wfix" rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
-<div class="row noprint"><button class="go" onclick="print()">Print or save as PDF</button></div></div>
+<div class="row noprint"><button class="go" id="wsave">Save my score</button><button onclick="print()">Print or save as PDF</button><span id="wsaved" role="status"></span></div></div>
 </section>
 
-<section id="parent" hidden>
-<div class="card"><h2>Monthly report</h2>
-<p class="sub">One page for the family. The first draft comes from the progress data; edit anything, then save as PDF.</p>
-<label for="pm">Month</label><input class="f" id="pm">
-<label for="pg">What has grown</label><textarea id="pg" rows="5"></textarea>
-<label for="pb">What is holding points back</label><textarea id="pb" rows="5"></textarea>
-<label for="pn">What we do next month</label><textarea id="pn" rows="4"></textarea>
-<div class="row noprint"><button class="go" onclick="print()">Print or save as PDF</button></div></div>
-</section>
 </main>
-<script>
-const $=id=>document.getElementById(id);
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-// [group, sentence with a typed [answer] or a choice where the starred option is right, why]
-const WARM=[
-["Tenses","Water [boils] at 100 degrees. (BOIL)","A fact: Present Simple."],
-["Tenses","Be quiet, please. The baby [is sleeping|'s sleeping]. (SLEEP)","Happening now."],
-["Tenses","I [don't understand|do not understand] this rule. Can you explain? (NOT UNDERSTAND)","A state verb has no continuous form."],
-["Tenses","She usually walks to school, but this week she [is taking|'s taking] the bus. (TAKE)","A temporary situation."],
-["Tenses","This soup [tastes] a bit salty. (TASTE)","Taste as a quality is a state."],
-["Tenses","I [have read|'ve read] three chapters so far. (READ)","A number of results up to now."],
-["Tenses","Your eyes are red. [Have you been crying]? (YOU / CRY)","A process with a visible effect."],
-["Tenses","We [have known|'ve known] each other since primary school. (KNOW)","Know is a state: Present Perfect."],
-["Tenses","He [has been waiting|'s been waiting] for the bus for half an hour. (WAIT)","How long an action has lasted."],
-["Tenses","They [have just opened|'ve just opened] a new library in our district. (JUST / OPEN)","A fresh result."],
-["Tenses","When I got to the station, the train [had already left]. (ALREADY / LEAVE)","Earlier than another past moment."],
-["Tenses","I [was doing] my homework when the lights went out. (DO)","A long action interrupted by a short one."],
-["Tenses","She was tired because she [had been running|had run] all morning. (RUN)","It lasted up to a moment in the past."],
-["Tenses","Columbus [reached] America in 1492. (REACH)","A finished time in the past."],
-["Used to","My grandfather {used to*/was used to/is used to} smoke, but he stopped years ago.","A past habit: used to + verb."],
-["Used to","I am {used to getting*/used to get/use to getting} up early, so it is not a problem.","Accustomed to: be used to + -ing."],
-["Used to","Did you {use to*/used to/using to} play an instrument as a child?","After did: use to."],
-["Used to","It took her a month to {get used to*/used to/be use to} the new timetable.","The process: get used to."],
-["Used to","Every summer we {would*/used/were used to} swim in the river before breakfast.","A repeated past action: would."],
-["Used to","There {used to*/would/was used to} be a cinema on this corner.","A past state: used to, never would."],
-["Used to","He isn't used to {living*/live/lived} alone yet.","After be used to: -ing."],
-["Word choice","Thank you for your advice. It was {invaluable*/valueless/worthless}.","Invaluable means extremely useful."],
-["Word choice","The trains are full of {commuters*/commutes/travels} at eight in the morning.","A commuter is a person; a commute is the journey."],
-["Word choice","My daily {commute*/commuter/travel} takes forty minutes.","The journey to work or school."],
-["Word choice","The hotel offers a free laundry {service*/help/aid}.","A business offers a service."],
-["Word choice","Could you give me some {help*/service/favour} with these boxes?","Help from a person."],
-["Word choice","The museum is well {worth*/cost/price} a visit.","Be worth a visit."],
-["Word choice","The film {made*/did/gave} a deep impression on me.","Make an impression."],
-["Word choice","She {raised*/rose/grew} an interesting question.","Raise a question; rise takes no object."],
-["Word choice","The weather can {affect*/effect/influence on} your mood.","Affect is the verb, with no preposition."],
-["Word choice","He {succeeded*/managed/achieved} in passing the exam.","Succeed in + -ing."],
-["Word choice","I'd like to {take part*/take place/participate} in the project.","Take part in; take place means happen."]
-];
-const DAILY=[
-["Word formation","The city has a long and [interesting] history. (INTEREST)",""],
-["Word choice","Can you {lend*/borrow/rent} me your dictionary?",""],
-["Verb forms","If I [knew] the answer, I would tell you. (KNOW)","Second conditional."],
-["Word formation","It was an [unforgettable] journey. (FORGET)",""],
-["Word choice","I {missed*/lost/passed} the bus this morning.",""],
-["Verb forms","The bridge [was built] in 1890. (BUILD)","Passive, past."],
-["Word formation","Good [communication] is the key to teamwork. (COMMUNICATE)",""],
-["Word choice","She is very {keen*/fond/interested} on photography.",""],
-["Verb forms","This is the [most exciting] book I have read. (EXCITING)","Superlative."],
-["Word formation","She answered the question with great [confidence]. (CONFIDENT)",""],
-["Word choice","The price {includes*/contains/consists} breakfast.",""],
-["Word formation","The instructions were [unclear], so we asked again. (CLEAR)",""],
-["Verb forms","There are three [children] in the family. (CHILD)","Irregular plural."],
-["Word choice","We had a great {view*/sight/look} from the window.",""],
-["Word formation","[Unfortunately], the match was cancelled. (FORTUNATE)",""],
-["Verb forms","My [feet] hurt after the long walk. (FOOT)","Irregular plural."],
-["Word choice","He gave me a {piece*/part/item} of advice.",""],
-["Word formation","He is a talented [musician]. (MUSIC)",""],
-["Word formation","The [preparation] of the meeting took an hour. (PREPARE)",""],
-["Verb forms","She finished [second] in the race. (TWO)","Ordinal number."],
-["Word formation","The new phone is very [powerful]. (POWER)",""],
-["Word choice","Please {remind*/remember/recall} me to buy milk.",""],
-["Word formation","Scientists made an important [discovery]. (DISCOVER)",""],
-["Verb forms","I promise I [will call|'ll call] you tomorrow. (CALL)","A promise."],
-["Word choice","The {journey*/travel/way} to the coast took five hours.",""],
-["Word formation","Cycling is an [environmentally] friendly way to travel. (ENVIRONMENT)",""],
-["Word choice","I can't {afford*/allow/effort} a new laptop.",""],
-["Verb forms","This house is [older] than ours. (OLD)","Comparative."],
-["Word formation","Her [kindness] surprised everyone. (KIND)",""],
-["Word choice","She {made*/did/took} a mistake in the date.",""],
-["Verb forms","The results [will be announced] next week. (ANNOUNCE)","Passive, future."],
-["Word formation","It is [impossible] to learn everything in one night. (POSSIBLE)",""],
-["Word choice","He {does*/makes/takes} his homework after dinner.",""],
-["Word formation","The team celebrated their [victory]. (WIN)",""],
-["Verb forms","He asked me where I [had been|was]. (BE)","Reported speech."],
-["Word choice","Could you {tell*/say/speak} me the way to the station?",""],
-["Word formation","She is a very [creative] designer. (CREATE)",""],
-["Word formation","This road is very [dangerous] in winter. (DANGER)",""],
-["Verb forms","If it rains, we [will stay|'ll stay] at home. (STAY)","First conditional."],
-["Word formation","There was a [noticeable] change in his behaviour. (NOTICE)",""],
-["Word choice","What did she {say*/tell/talk} about the trip?",""],
-["Verb forms","These photos [were taken] by my sister. (TAKE)","Passive."],
-["Word formation","We were amazed by the [beauty] of the mountains. (BEAUTIFUL)",""],
-["Word choice","This jacket really {suits*/fits/matches} you: the colour is perfect.",""],
-["Word formation","He made a quick [decision]. (DECIDE)",""],
-["Verb forms","She [has lived|has been living] in Kazan since 2020. (LIVE)",""],
-["Word choice","The shoes don't {fit*/suit/match} me; they are too small.",""],
-["Word formation","The museum has a large [collection] of coins. (COLLECT)",""],
-["Verb forms","When we arrived, the film [had already started]. (ALREADY / START)",""],
-["Word choice","We {spent*/passed/wasted} a lovely weekend in the country.",""],
-["Word formation","It is [dangerous] to swim here. (DANGER)",""],
-["Verb forms","This time tomorrow I [will be flying|'ll be flying] to Sochi. (FLY)",""],
-["Word choice","He {earns*/wins/gains} a good salary.",""],
-["Word formation","The doctor gave me some useful [advice]. (ADVISE)",""],
-["Word choice","Our team {won*/earned/beat} the match.",""],
-["Word formation","[Luckily], nobody was hurt. (LUCK)",""],
-["Word formation","His [admission] to the club was accepted. (ADMIT)",""],
-["Verb forms","The letter [was sent] yesterday. (SEND)",""],
-["Word formation","Her [performance] was excellent. (PERFORM)",""],
-["Word choice","They {beat*/won/gained} the other team easily.",""],
-["Verb forms","He is the [best] player in our team. (GOOD)",""],
-["Word formation","The exam was [surprisingly] easy. (SURPRISE)",""],
-["Word choice","She {borrowed*/lent/loaned} a book from the library.",""],
-["Verb forms","My sister is [taller] than me now. (TALL)",""],
-["Word formation","Online learning is very [convenient] for many people. (CONVENIENCE)",""],
-["Word choice","The {damage*/harm/injury} to the building was serious.",""],
-["Verb forms","These [women] work at our school. (WOMAN)",""],
-["Word formation","He is [responsible] for the school website. (RESPONSIBILITY)",""],
-["Word choice","The footballer has a knee {injury*/damage/harm}.",""],
-["Word formation","Regular exercise improves your [strength]. (STRONG)",""],
-["Verb forms","I wish I [had] more free time. (HAVE)",""],
-["Word choice","I'm looking forward to {hearing*/hear/listen} from you.",""],
-["Word formation","The hotel staff were friendly and [helpful]. (HELP)",""],
-["Verb forms","If I had studied harder, I [would have passed] the test. (PASS)",""],
-["Word choice","He {apologised*/excused/sorry} for being late.",""],
-["Word formation","She is a [defender] of animal rights. (DEFEND)",""],
-["Word formation","[Pollution] is a serious problem in big cities. (POLLUTE)",""],
-["Verb forms","The new school [is being built] at the moment. (BUILD)",""],
-["Word formation","They received an [invitation] to the party. (INVITE)",""],
-["Word choice","The teacher {explained*/described/told} the rule to us.",""],
-["Word formation","Teenagers want more [independence]. (INDEPENDENT)",""],
-["Verb forms","Brush your [teeth] twice a day. (TOOTH)",""],
-["Word choice","There is not much {room*/place/space of} for a sofa here.",""],
-["Word formation","The story sounds [unbelievable]. (BELIEVE)",""],
-["Word choice","It's {typical*/usual/ordinary} of him to forget.",""],
-["Verb forms","He lives on the [third] floor. (THREE)",""],
-["Word formation","We had a [wonderful] holiday. (WONDER)",""],
-["Word choice","She has a part-time {job*/work/profession}.",""],
-["Verb forms","She said she [would help] me the next day. (HELP)",""],
-["Word formation","The [government] has announced a new plan. (GOVERN)",""],
-["Word choice","The {scenery*/scene/view of} in the Altai is breathtaking.",""],
-["Word formation","She spoke very [politely] to the old man. (POLITE)",""],
-["Verb forms","English [is spoken] all over the world. (SPEAK)",""],
-["Word choice","I {suggested*/offered/proposed me} going by train.",""],
-["Word formation","The [similarity] between the two photos is striking. (SIMILAR)",""],
-["Word formation","His [knowledge] of history is impressive. (KNOW)",""],
-["Verb forms","By next June we [will have finished] the course. (FINISH)",""],
-["Word formation","This method is more [effective] than the old one. (EFFECT)",""],
-["Word choice","He {offered*/suggested/advised} to carry my suitcase.",""],
-["Verb forms","It was the [worst] day of the week. (BAD)",""],
-["Word formation","The [arrival] of the train was delayed. (ARRIVE)",""],
-["Word choice","The film was so {boring*/bored/bore} that we left.",""],
-["Word formation","Don't be so [impatient]; wait your turn. (PATIENT)",""],
-["Verb forms","Listen! Somebody [is playing|'s playing] the violin. (PLAY)",""],
-["Word choice","I was {interested*/interesting/interest} in the lecture.",""],
-["Word formation","The city centre has many [historical] buildings. (HISTORY)",""],
-["Verb forms","I [saw] that film last weekend. (SEE)",""],
-["Word choice","We {reached*/arrived/got} the village at noon.",""],
-["Word formation","Their [friendship] began at school. (FRIEND)",""],
-["Verb forms","The keys [have been found]; here they are. (FIND)",""],
-["Word choice","Exercise has a good {effect*/affect/influence in} on health.",""],
-["Word formation","We need a [solution] to this problem. (SOLVE)",""],
-["Word choice","He didn't {mention*/remind/notice to} the price.",""],
-["Word formation","We were [terrified] by the size of the waves. (TERROR)",""],
-["Word formation","The child watched with great [curiosity]. (CURIOUS)",""],
-["Verb forms","If you heat ice, it [melts]. (MELT)",""],
-["Word formation","Music and art play an important part in [cultural] life. (CULTURE)",""],
-["Word choice","Please {raise*/rise/arise} your hand.",""],
-["Verb forms","We [were having] dinner when he called. (HAVE)",""],
-["Word formation","The guide gave us a very [informative] talk about the castle. (INFORM)",""],
-["Word choice","The sun {rises*/raises/grows} in the east.",""],
-["Verb forms","This book is [more interesting] than that one. (INTERESTING)",""],
-["Word formation","It was a real [pleasure] to meet my favourite writer. (PLEASE)",""],
-["Word choice","The exam was {quite*/quiet/quit} difficult.",""],
-["Word formation","The [construction] of the new bridge took two years. (CONSTRUCT)",""],
-["Verb forms","They [have never been] to Japan. (NEVER / BE)",""],
-["Word choice","Please be {quiet*/quite/silent about} in the library.",""],
-["Word formation","She has always been a very [imaginative] child. (IMAGINE)",""],
-["Verb forms","The window [was broken] by the storm. (BREAK)",""],
-["Word choice","I can't {stand*/bear with/suffer from} loud music: it annoys me.",""],
-["Word formation","The company offers free [training] to all new workers. (TRAIN)",""],
-["Verb forms","The [mice] ran under the table. (MOUSE)",""],
-["Word formation","The baby is sleeping [peacefully]. (PEACE)",""],
-["Word choice","We {have*/do/eat to} breakfast at eight.",""],
-["Word formation","His [refusal] to help us surprised everyone. (REFUSE)",""],
-["Verb forms","Please give [them] these tickets; they are waiting. (THEY)",""],
-["Word formation","We were [satisfied] with the results of the test. (SATISFY)",""],
-["Word choice","Let's {take*/make/do} a photo of the bridge.",""],
-["Word formation","Smoking is extremely [harmful] to your health. (HARM)",""],
-["Verb forms","Is this bag [yours]? I have mine. (YOU)",""],
-["Word choice","She {gave*/made/did} a speech at the ceremony.",""],
-["Word formation","The [invention] of the internet changed the world. (INVENT)",""],
-["Word choice","The children {made*/did/had} a lot of noise.",""],
-["Verb forms","She taught [herself] to cook. (SHE)",""],
-["Word formation","It's [illegal] to drive without a licence. (LEGAL)",""],
-["Word choice","Can you {do*/make/take} me a favour?",""],
-["Verb forms","[Fewer] people read paper newspapers today. (FEW)",""],
-["Word formation","The old man lived a very [peaceful] life in the village. (PEACE)",""],
-["Word choice","He {caught*/took/got up} a cold last week.",""],
-["Word formation","Our [acquaintance] lasted only three days. (ACQUAINT)",""],
-["Verb forms","He [doesn't like|does not like] getting up early. (NOT LIKE)",""],
-["Word formation","The [prosperity] of the town depends on tourism. (PROSPER)",""],
-["Word choice","I {paid*/spent/gave} attention to every word.",""],
-["Word formation","She is one of the most famous [scientists] of our time. (SCIENCE)",""],
-["Verb forms","I [have never tried] sushi before. (NEVER / TRY)",""],
-["Word formation","There is a great [variety] of dishes on the menu. (VARY)",""],
-["Word choice","The shop is {open*/opened/opening} until nine.",""],
-["Verb forms","My parents [got] married in 2005. (GET)",""],
-["Word formation","He showed great [bravery] during the fire. (BRAVE)",""],
-["Word choice","I have {lost*/missed/failed} my keys again.",""],
-["Word formation","The film was so [boring] that I fell asleep. (BORE)",""],
-["Verb forms","Look at those clouds! It [is going to rain]. (GO / RAIN)",""],
-["Word choice","She {failed*/lost/missed} her driving test.",""],
-["Word formation","You need a lot of [patience] to learn a language. (PATIENT)",""],
-["Verb forms","She [has been studying|has studied] French for two years. (STUDY)",""],
-["Word choice","The train was {delayed*/late of/behind} by an hour.",""],
-["Word formation","The [depth] of the lake is about thirty metres. (DEEP)",""],
-["Word choice","What's the {weather*/climate/season} like today?",""],
-["Verb forms","While I [was walking] home, I met an old friend. (WALK)",""],
-["Word formation","This chair is very [comfortable]; I could sit in it all day. (COMFORT)",""],
-["Word formation","He made a [remarkable] recovery after the operation. (REMARK)",""],
-["Word choice","The {climate*/weather/temper} of this region is very dry.",""],
-["Word formation","Many animals are in [danger] of disappearing. (DANGER)",""],
-["Verb forms","The museum [was opened] by the mayor last May. (OPEN)",""],
-["Word formation","The new law will [strengthen] small businesses. (STRONG)",""],
-["Word choice","Thank you for the {opportunity*/possibility/capability} to work with you.",""],
-["Verb forms","If you [had told] me, I would have helped you. (TELL)",""],
-["Word formation","The road is too narrow; they are going to [widen] it. (WIDE)",""],
-["Word choice","It's a great {pity*/sorry/regret} that you can't come.",""],
-["Verb forms","We [haven't finished|have not finished] our project yet. (NOT FINISH)",""],
-["Word formation","Fast food is cheap but often [unhealthy]. (HEALTHY)",""],
-["Word choice","The {number*/amount/quantity of the} students has risen.",""],
-["Word formation","We had to wait because of a [technical] problem. (TECHNIQUE)",""],
-["Verb forms","He [will be] eighteen next month. (BE)",""],
-["Word choice","A large {amount*/number/count} of water is wasted every day.",""],
-["Word formation","The ending of the book was completely [unexpected]. (EXPECT)",""],
-["Verb forms","This is the [farthest|furthest] I have ever run. (FAR)",""],
-["Word choice","We need more {information*/informations/knowledges} about the course.",""],
-["Word formation","He works as an [engineer] at a large factory. (ENGINE)",""],
-["Word formation","The [capacity] of the concert hall is two thousand. (CAPABLE)",""],
-["Verb forms","Cats can see [better] than people in the dark. (WELL)",""],
-["Word choice","He gave a {brief*/short time/little} account of the accident.",""],
-["Word formation","The city is a popular tourist [attraction]. (ATTRACT)",""],
-["Word formation","[Hopefully], the weather improved in the afternoon. (HOPE)",""],
-["Verb forms","The shelves were full of old [knives] and forks. (KNIFE)",""],
-["Word choice","The {audience*/public's/spectator} clapped for several minutes.",""],
-["Word formation","Her explanation was short and [clear]. (CLEAR)",""],
-["Word choice","I {wonder*/surprise/ask myself about} why he left.",""],
-["Verb forms","They moved to the [fifth] flat on our list. (FIVE)",""],
-["Word formation","Reading helps to [enrich] your vocabulary. (RICH)",""],
-["Word choice","The news {surprised*/wondered/amazed at} everybody.",""],
-["Verb forms","The boys did the work [themselves]. (THEY)",""],
-["Word formation","They were accused of treating workers [unfairly]. (FAIR)",""],
-["Word choice","Don't {forget*/leave/lose} to lock the door.",""],
-["Verb forms","I wish it [were|was] summer now. (BE)",""],
-["Word formation","The [opening] of the festival attracted thousands of people. (OPEN)",""],
-["Word choice","I {left*/forgot/let} my umbrella on the bus.",""],
-["Word formation","I have no [intention] of becoming an actor. (INTEND)",""],
-["Word formation","Her [eagerness] to learn impressed the coach. (EAGER)",""],
-["Verb forms","The dog [has eaten] my sandwich; the plate is empty. (EAT)",""],
-["Word choice","My parents won't {let*/allow/permit} me go out late.",""],
-["Word formation","His behaviour at dinner was rather [childish]. (CHILD)",""],
-["Verb forms","When I was five, I [could] already read. (CAN)",""],
-["Word formation","The athlete broke the world record with [unbelievable] ease. (BELIEVE)",""],
-["Word choice","The school doesn't {allow*/let/leave} students to use phones.",""],
-["Verb forms","The new stadium [will be completed] next year. (COMPLETE)",""],
-["Word formation","She thanked us for our [generosity]. (GENEROUS)",""],
-["Word choice","He {made*/forced/caused} me wait for an hour.",""],
-["Word formation","The village is [accessible] only by boat. (ACCESS)",""],
-["Verb forms","I [am meeting|'m meeting] the dentist at five; I have an appointment. (MEET)",""],
-["Word choice","She {complained*/complaint/blamed} about the noise.",""],
-["Word formation","There is a strong [similarity] between the two brothers. (SIMILAR)",""],
-["Verb forms","He asked if I [had ever been] to London. (EVER / BE)",""],
-["Word choice","They {blamed*/accused/complained} the driver for the accident.",""],
-["Word formation","We must take care of our natural [surroundings]. (SURROUND)",""],
-["Word choice","He was {accused*/blamed/charged for} of stealing.",""],
-["Verb forms","She felt sick because she [had eaten] too much. (EAT)",""],
-["Word formation","The climbers were in an [unenviable] position. (ENVY)",""],
-["Word formation","The match was cancelled because of the [heavy] rain. (HEAVY)",""],
-["Word choice","I {prefer*/like more/would rather} tea to coffee.",""],
-["Word formation","He is too [shy] to ask a stranger for help. (SHY)",""],
-["Verb forms","The Earth [goes] round the Sun. (GO)",""],
-["Word formation","Winning the prize was her greatest [achievement]. (ACHIEVE)",""],
-["Word choice","I'd {rather*/prefer/like} stay at home tonight.",""],
-["Verb forms","How long [have you had] that bicycle? (YOU / HAVE)",""],
-["Word formation","The doctor told him to lose some [weight]. (WEIGH)",""],
-["Word choice","You'd {better*/rather to/prefer} take an umbrella.",""],
-["Verb forms","The thieves [were arrested] two days later. (ARREST)",""],
-["Word formation","It was [careless] of you to leave the door open. (CARE)",""],
-["Word choice","We {look*/see/watch} at the stars through a telescope.",""],
-["Word formation","The [disagreement] between the two countries lasted a century. (AGREE)",""],
-["Verb forms","If I [were|was] you, I would apologise. (BE)",""],
-["Word choice","Do you often {watch*/look/see} documentaries?",""],
-["Word formation","My neighbour is a retired [librarian]. (LIBRARY)",""],
-["Verb forms","Don't call at seven; we [will be having|'ll be having] dinner. (HAVE)",""],
-["Word choice","Can you {see*/look/watch} the island from here?",""],
-["Word formation","It was an [unbelievably] long queue. (BELIEVE)",""],
-["Word formation","The museum is closed for [repairs] until June. (REPAIR)",""],
-["Verb forms","My brother is the [youngest] person in his class. (YOUNG)",""],
-["Word choice","I {heard*/listened/hearing} a strange noise in the night.",""],
-["Word formation","Mobile phones have become [indispensable] in modern life. (DISPENSE)",""],
-["Word formation","The team played [brilliantly] and won easily. (BRILLIANT)",""],
-["Verb forms","The [geese] flew south in October. (GOOSE)",""],
-["Word choice","Please {listen*/hear/obey to} to the instructions.",""],
-["Word formation","The soup needs a little more salt: it's [tasteless]. (TASTE)",""],
-["Word choice","The company {employs*/hires out/works} over two hundred people.",""],
-["Verb forms","We [had been walking] for hours before we saw a house. (WALK)",""],
-["Word formation","We were impressed by his [knowledge] of English. (KNOW)",""],
-["Word choice","She {applied*/asked/appealed} for a job at the airport.",""],
-["Verb forms","The room [is cleaned] every morning. (CLEAN)",""],
-["Word formation","All [visitors] must show their tickets at the gate. (VISIT)",""],
-["Word choice","The doctor {treated*/cured up/healed of} him for a month.",""],
-["Word formation","The [organisation] of the party was a great success. (ORGANISE)",""],
-["Verb forms","I [will phone|'ll phone] you as soon as I get home. (PHONE)",""],
-["Word choice","This medicine will {cure*/treat of/care} your cough.",""],
-["Word formation","The [merger] of the two companies was announced today. (MERGE)",""],
-["Word formation","It is [impolite] to arrive late for an interview. (POLITE)",""],
-["Verb forms","Before he [left], he locked the door. (LEAVE)",""],
-["Word choice","He {recovered*/recover/healed up} from the illness quickly.",""],
-["Word formation","She looked at me in [astonishment] when she heard the news. (ASTONISH)",""],
-["Verb forms","Our results were much [worse] than theirs. (BAD)",""],
-["Word formation","The lecture was too long and [uninteresting]. (INTEREST)",""],
-["Word choice","The house {belongs*/owns/is belonging} to my uncle.",""],
-["Verb forms","She [has just gone] out; you can't speak to her. (JUST / GO)",""],
-["Word formation","The population has [steadily] grown over the last decade. (STEADY)",""],
-["Word choice","I {agree*/am agree/accept} with you.",""],
-["Word formation","He hopes to become a professional [photographer]. (PHOTOGRAPH)",""],
-["Verb forms","The pyramids [were built] thousands of years ago. (BUILD)",""],
-["Word choice","She {refused*/denied/rejected to} to answer.",""],
-["Word formation","Please keep your answers as [specific] as possible. (SPECIFY)",""],
-["Verb forms","They [were not invited|weren't invited] to the wedding, so they stayed at home. (NOT INVITE)",""],
-["Word choice","He {denied*/refused/rejected} taking the money.",""],
-["Word formation","The road is very [slippery] after the snow. (SLIP)",""],
-["Word choice","We {avoided*/escaped from doing/evaded to} driving in the rush hour.",""],
-["Word formation","My [conscience] did not let me stay silent. (CONSCIOUS)",""],
-["Verb forms","I [had not seen|hadn't seen] the sea until I was ten. (NOT SEE)",""],
-["Word formation","The twins are [identical] in appearance but not in character. (IDENTITY)",""],
-["Word choice","Would you {mind*/matter/care of} opening the window?",""],
-["Word formation","Her [contribution] to the team is greatly valued. (CONTRIBUTE)",""],
-["Verb forms","Who [broke] this cup yesterday? (BREAK)",""],
-["Word formation","This information is completely [unreliable]; don't trust it. (RELY)",""],
-["Word choice","It doesn't {matter*/mind/care} what he says.",""],
-["Verb forms","The homework must [be done] by Friday. (DO)",""],
-["Word formation","The [length] of the meeting surprised us all. (LONG)",""],
-["Word choice","The bus fare has {risen*/raised/arisen} again.",""],
-["Verb forms","He is used to [getting] up early. (GET)",""],
-["Word formation","Our hosts gave us a warm and [friendly] welcome. (FRIEND)",""],
-["Word choice","He {lay*/laid/lied} on the sofa and fell asleep.",""],
-["Word formation","The problem is more [complicated] than it seems. (COMPLICATE)",""],
-["Verb forms","[Sheep] are kept on many farms here. (SHEEP)",""],
-["Word choice","The hen {laid*/lay/lied} an egg.",""],
-["Word formation","He made a [heroic] effort to finish on time. (HERO)",""],
-["Verb forms","We are proud of [our] school. (WE)",""],
-["Word formation","The museum is open to the public [daily]. (DAY)",""],
-["Word choice","I'm not {used*/use/accustomed with} to spicy food.",""],
-["Word formation","We need your [permission] before the trip. (PERMIT)",""],
-["Verb forms","The baby can stand up by [itself] now. (IT)",""],
-["Word choice","The film is {based*/basing/founded} on a true story.",""],
-["Word formation","I find his jokes rather [offensive]. (OFFEND)",""],
-["Word formation","The new shop is a great [addition] to our street. (ADD)",""],
-["Verb forms","The [first] day of the holiday was rainy. (ONE)",""],
-["Word choice","She is good {at*/in/on} solving problems.",""],
-["Word formation","The company's main [objective] is to reduce waste. (OBJECT)",""],
-["Word choice","He is afraid {of*/from/by} spiders.",""],
-["Verb forms","If it [doesn't stop|does not stop] raining, we will stay in. (NOT STOP)",""],
-["Word formation","You can rely on her: she is completely [honest]. (HONESTY)",""],
-["Word choice","The city is famous {for*/by/with} its churches.",""],
-["Verb forms","The cake [smells] delicious. (SMELL)",""],
-["Word formation","The [acquisition] of languages takes time. (ACQUIRE)",""],
-["Word choice","I'm proud {of*/for/by} my sister.",""],
-["Word formation","They discussed the problem [seriously] and calmly. (SERIOUS)",""],
-["Verb forms","I [am thinking|'m thinking] about changing my phone these days. (THINK)",""],
-["Verb forms","We [will have been living|will have lived] here for ten years next May. (LIVE)",""],
-["Word choice","It depends {on*/from/of} the weather.",""],
-["Word formation","The athlete suffered from extreme [exhaustion]. (EXHAUST)",""],
-["Verb forms","She [believes] that everything will be fine. (BELIEVE)",""],
-["Word choice","We arrived {at*/to/in} the airport early.",""],
-["Word formation","It was a [sunny] day with no clouds at all. (SUN)",""],
-["Verb forms","The road [has been repaired]; it is smooth now. (REPAIR)",""],
-["Word formation","The hotel is [conveniently] located near the station. (CONVENIENT)",""],
-["Word choice","She married {a doctor*/with a doctor/to a doctor}.",""],
-["Verb forms","He [was chosen] captain of the team last week. (CHOOSE)",""],
-["Word formation","His speech made a strong [impression] on the audience. (IMPRESS)",""],
-["Word choice","He is responsible {for*/of/on} the accounts.",""],
-["Word formation","She is studying to become a [mathematician]. (MATHEMATICS)",""],
-["Verb forms","By the time we got there, the shop [had closed]. (CLOSE)",""],
-["Word choice","Are you interested {in*/on/about} photography?",""],
-["Word formation","The children were full of [excitement] before the holiday. (EXCITE)",""],
-["Word choice","I apologise {for*/about of/of} the delay.",""],
-["Verb forms","I [have known] him since we were children. (KNOW)",""],
-["Word formation","The task seemed [impossible] at first. (POSSIBLE)",""],
-["Verb forms","I wish I [knew] his address. (KNOW)",""],
-["Word choice","We are looking {forward*/ahead/front} to the trip.",""],
-["Verb forms","This is the [happiest] day of my life. (HAPPY)",""],
-["Word formation","Every [competitor] in the race received a medal. (COMPETE)",""],
-["Word choice","The meeting was put {off*/out/away} until Monday.",""],
-["Word formation","We had an [interesting] discussion about the future. (INTEREST)",""],
-["Verb forms","The weather is getting [hotter] every year. (HOT)",""],
-["Word formation","The price of the tickets is quite [reasonable]. (REASON)",""],
-["Word choice","Can you look {after*/over to/up} my cat while I'm away?",""],
-["Verb forms","The [lives] of many people changed after the war. (LIFE)",""],
-["Word formation","He acted [courageously] and saved the boy. (COURAGE)",""],
-["Word choice","I came {across*/along with/over to} an old photo yesterday.",""],
-["Verb forms","I promise I [won't tell|will not tell] anyone. (NOT TELL)",""],
-["Word formation","The [entrance] of the exhibition is free. (ENTER)",""],
-["Word choice","They have run {out*/off/away} of milk.",""],
-["Word formation","Her [involvement] in the project grew every day. (INVOLVE)",""],
-["Verb forms","When [did you buy] this coat? (YOU / BUY)",""],
-["Word choice","He gave {up*/out/off} smoking a year ago.",""],
-["Word formation","There has been a sharp [growth] in prices. (GROW)",""],
-["Verb forms","If only she [had listened] to me yesterday! (LISTEN)",""],
-["Verb forms","The plane [takes off] at 6.15 according to the timetable. (TAKE OFF)",""],
-["Word choice","She takes {after*/over/to} her mother: they are very alike.",""],
-["Word formation","The scientist received international [recognition]. (RECOGNISE)",""],
-["Verb forms","She [was reading] when the phone rang. (READ)",""],
-["Word choice","I can't make {out*/up/off} what he is saying.",""],
-["Word formation","It is a [scientific] fact that exercise helps you sleep. (SCIENCE)",""],
-["Word formation","The [director] of our school is a kind woman. (DIRECT)",""],
-["Word choice","We had to call {off*/out/over} the match.",""],
-["Verb forms","The letters [have not been sent|haven't been sent] yet. (NOT SEND)",""],
-["Word formation","I was [shocked] by his rude answer. (SHOCK)",""],
-["Word choice","The plane took {off*/up/out} on time.",""],
-["Verb forms","We [used] to live near the river. (USE)",""],
-["Word formation","The garden looks [marvellous] in spring. (MARVEL)",""],
-["Word choice","He turned {down*/off/back to} the job offer.",""],
-["Verb forms","My [grandchildren] visit me every summer. (GRANDCHILD)",""],
-["Word formation","The new system will [enable] us to work faster. (ABLE)",""],
-["Word choice","How do you get {on*/in/off} with your neighbours?",""],
-["Word formation","He left the company after a serious [argument]. (ARGUE)",""],
-["Verb forms","He said that he [would come] the next day. (COME)",""],
-["Verb forms","He drives more [carefully] than he used to. (CAREFULLY)",""],
-["Word choice","The {plot*/subject/theme} of the film was hard to follow.",""],
-["Word formation","Travelling alone can be a [valuable] experience. (VALUE)",""],
-["Verb forms","If we had left earlier, we [would not have missed|wouldn't have missed] the bus. (NOT MISS)",""],
-["Word choice","Admission is free, but there is a {charge*/price/cost of} for the guidebook.",""],
-["Word formation","The room was in complete [darkness]. (DARK)",""],
-["Verb forms","The song [was written] by a young student. (WRITE)",""],
-["Word formation","She has a natural [ability] to make people laugh. (ABLE)",""],
-["Word choice","The bus {fare*/fee/ticket price of} is thirty roubles.",""],
-["Word formation","The forecast was wrong, which is not [unusual]. (USUAL)",""],
-["Verb forms","I [am going to study|'m going to study] medicine; I decided last week. (STUDY)",""],
-["Word choice","The course {fee*/fare/salary} must be paid in advance.",""],
-["Word formation","The fans waited [anxiously] for the concert to begin. (ANXIOUS)",""],
-["Verb forms","It [has been raining] all day and the streets are flooded. (RAIN)",""],
-["Word choice","He gets a monthly {salary*/fee/fare} from the firm.",""],
-["Word formation","Good [nourishment] is essential for a healthy life. (NOURISH)",""],
-["Word choice","We stayed in a hotel with a {view*/sight/seeing} of the sea.",""],
-["Verb forms","They [built] this school in 1960. (BUILD)",""],
-["Verb forms","She asked me where I [had bought] the bag the week before. (BUY)",""],
-["Word formation","The writer is known for his [original] style. (ORIGIN)",""],
-["Word choice","The Kremlin is one of the main {sights*/views/looks} of the city.",""],
-["Verb forms","You can borrow my pen; [mine] is in the bag too. (I)",""],
-["Word formation","You should not [underestimate] the importance of sleep. (ESTIMATE)",""],
-["Word choice","I need to find a {job*/work/employment of} for the summer.",""],
-["Word formation","The waiter was [inattentive] and forgot our order. (ATTENTION)",""],
-["Verb forms","The [twelfth] month of the year is December. (TWELVE)",""],
-["Word formation","The two sisters are very [supportive] to each other. (SUPPORT)",""],
-["Word choice","She has a lot of {work*/job/jobs} to do today.",""],
-["Verb forms","The [shelves] in the library are very high. (SHELF)",""],
-["Word formation","It took him years to gain financial [security]. (SECURE)",""],
-["Word choice","My {journey*/travel/travelling} to school is short.",""],
-["Verb forms","Our team [has not won|hasn't won] a single match this season. (NOT WIN)",""],
-["Word formation","The [population] of the city grew quickly in the 1990s. (POPULATE)",""],
-["Word choice","The {trip*/travel/voyage by bus} to the museum was fun.",""],
-["Word formation","He is a very [reliable] worker and never misses a deadline. (RELY)",""],
-["Verb forms","The novel [was translated] into twenty languages. (TRANSLATE)",""],
-["Word choice","Could I have a {receipt*/recipe/check-up} for this purchase?",""],
-["Verb forms","The bridge [has been under repair|has been being repaired] since April. (BE UNDER REPAIR)",""],
-["Word formation","The [distance] between the villages is twelve kilometres. (DISTANT)",""],
-["Verb forms","I [will help|'ll help] you with the bags. (HELP)",""],
-["Word choice","This {recipe*/receipt/prescription} for pancakes is very easy.",""],
-["Word formation","She sang so [beautifully] that everyone stopped to listen. (BEAUTY)",""],
-["Verb forms","She [was born] in a small northern town. (BEAR)",""],
-["Word choice","The doctor wrote me a {prescription*/recipe/receipt}.",""],
-["Word formation","It was a [fateful] decision that changed his life. (FATE)",""],
-["Word formation","They made a [promise] to meet again next year. (PROMISE)",""],
-["Word choice","She is a regular {customer*/guest/spectator} at the bakery.",""],
-["Verb forms","He [has broken] his arm, so he can't write. (BREAK)",""],
-["Word formation","The museum guide was very [knowledgeable]. (KNOW)",""],
-["Word choice","The hotel {guests*/clients/visitors of} can use the gym.",""],
-["Verb forms","We [were watching] TV at eight o'clock last night. (WATCH)",""],
-["Word formation","His [disappearance] from the team surprised the fans. (APPEAR)",""],
-["Word choice","There is a lot of {traffic*/movement/transport jam} in the centre.",""],
-["Verb forms","If you mix blue and yellow, you [get] green. (GET)",""],
-["Word formation","The news was deeply [disappointing]. (DISAPPOINT)",""],
-["Word choice","He found a good {place*/room/space} to have a picnic.",""],
-["Verb forms","You will feel better when you [have had] some rest. (HAVE)",""],
-["Word formation","We need to find an [alternative] source of energy. (ALTERNATE)",""],
-["Verb forms","The children [are playing|'re playing] in the yard at the moment. (PLAY)",""],
-["Word choice","The {floor*/ground/earth} in the kitchen is wet.",""],
-["Word formation","The children behaved [perfectly] during the concert. (PERFECT)",""],
-["Verb forms","By the age of twelve she [had written] two plays. (WRITE)",""],
-["Word choice","The farmer works on the {land*/floor/soil of} all day.",""],
-["Word formation","The [operation] of this machine is very simple. (OPERATE)",""],
-["Verb forms","The road [will be closed] for repairs next week. (CLOSE)",""],
-["Word formation","The mountain air is wonderfully [refreshing]. (FRESH)",""],
-["Word choice","I'll meet you at the {entrance*/entry to/enter} of the park.",""],
-["Word formation","Her [explanation] of the facts was very clear. (EXPLAIN)",""],
-["Verb forms","They [have been married] for thirty years. (BE MARRIED)",""],
-["Word choice","The {access*/entrance/approach} to the internet is free here.",""],
-["Word formation","I have a slight [preference] for autumn over spring. (PREFER)",""],
-["Verb forms","I [did not hear|didn't hear] the alarm this morning. (NOT HEAR)",""],
-["Word choice","She has a good {sense*/feeling/sensation} of humour.",""],
-["Word formation","The old bridge is no longer [safe]. (SAFETY)",""],
-["Word choice","It makes no {difference*/distinction/different} to me.",""],
-["Verb forms","As soon as he [arrives], we will start. (ARRIVE)",""],
-["Verb forms","My aunt [works] at a bank; she has been there for years. (WORK)",""],
-["Word formation","They are proud of their [national] heritage. (NATION)",""],
-["Word choice","Please keep me {company*/society/fellowship}.",""],
-["Word formation","The [opening] of the new library is planned for May. (OPEN)",""],
-["Verb forms","The teacher made us [rewrite] the essay. (REWRITE)",""],
-["Word choice","He has {gained*/grown/risen} a lot of experience.",""],
-["Word formation","He is a man of great [intelligence]. (INTELLIGENT)",""],
-["Verb forms","I look forward to [seeing] you. (SEE)",""],
-["Word formation","The city offers excellent [employment] opportunities. (EMPLOY)",""],
-["Word choice","The city has {grown*/grown up/raised} enormously.",""],
-["Verb forms","He suggested [going] to the park. (GO)",""],
-["Word formation","More than a thousand [employees] work at the plant. (EMPLOY)",""],
-["Word choice","She {brought up*/grew/educated up} three children alone.",""],
-["Verb forms","We decided [to take] the night train. (TAKE)",""],
-["Word formation","The [owner] was forced to close the shop. (OWN)",""],
-["Word choice","He {grew up*/brought up/was growing} in a small village.",""],
-["Word formation","The instructions are easy to [understand]. (UNDERSTANDING)",""],
-["Verb forms","She enjoys [reading] detective stories. (READ)",""],
-["Verb forms","I [had not realised|hadn't realised] how late it was until I looked at the clock. (NOT REALISE)",""],
-["Word choice","I can't {tell*/say/speak} the difference between them.",""],
-["Word formation","Her story was so [touching] that I cried. (TOUCH)",""],
-["Verb forms","It's no use [crying] over spilt milk. (CRY)",""],
-["Word choice","Let's {discuss*/discuss about/speak} the plan.",""],
-["Word formation","The doctor's [recommendation] was to rest for a week. (RECOMMEND)",""],
-["Word choice","He {explained to me*/explained me/told to me} the problem.",""],
-["Verb forms","They agreed [to wait] for us. (WAIT)",""],
-["Word formation","There is an [uncountable] number of stars in the sky. (COUNT)",""],
-["Word formation","He gave an [dishonest] answer and changed the subject. (HONEST)",""],
-["Word choice","She {reminds*/remembers/recalls} me of my aunt.",""],
-["Verb forms","The box [contains] old family photos. (CONTAIN)",""],
-["Word formation","Dolphins are highly [social] animals. (SOCIETY)",""],
-["Word choice","I'll never {forget*/leave/lose} that day.",""],
-["Verb forms","This song [reminds] me of summer. (REMIND)",""],
-["Word formation","The weather here is very [changeable] in spring. (CHANGE)",""],
-["Word choice","We {share*/divide/separate} a room.",""],
-["Verb forms","The concert [has been cancelled], so we are free tonight. (CANCEL)",""],
-["Word formation","We enjoyed the [quietness] of the countryside. (QUIET)",""],
-["Verb forms","Her [feet] were cold after the walk. (FOOT)",""],
-["Word choice","The teacher {divided*/shared/separated into} the class into groups.",""],
-["Word formation","She works for a charity that helps the [homeless]. (HOME)",""],
-["Verb forms","If I [lived] near the sea, I would swim every day. (LIVE)",""],
-["Word choice","The two villages are {separated*/divided in/parted} by a river.",""],
-["Word formation","His [strength] in mathematics is obvious. (STRONG)",""],
-["Verb forms","He [was working] in Perm when he met his wife. (WORK)",""],
-["Word choice","He {joined*/entered to/joined to} the football team.",""],
-["Word formation","The two [governments] reached an agreement. (GOVERN)",""],
-["Verb forms","The museum [is visited] by thousands of people every year. (VISIT)",""],
-["Word formation","It is a [wonderful] place to raise children. (WONDER)",""],
-["Word choice","She {entered*/joined/entered into} the university last year.",""],
-["Word formation","The [restoration] of the old theatre began in June. (RESTORE)",""],
-["Verb forms","I [have just finished] my report. (JUST / FINISH)",""],
-["Word choice","The lesson {lasts*/continues for about/takes place} forty-five minutes.",""],
-["Word formation","Many young people dream of becoming [musicians]. (MUSIC)",""],
-["Word choice","It {takes*/lasts/needs} me ten minutes to get there.",""],
-["Verb forms","She [had never flown] before that trip. (NEVER / FLY)",""],
-["Word formation","The mistake was completely [avoidable]. (AVOID)",""],
-["Verb forms","This is the [farthest|furthest] point of the island. (FAR)",""],
-["Word choice","The accident {happened*/took part/occurred with} near our house.",""],
-["Verb forms","We [shall|will] see what happens tomorrow. (SEE)",""],
-["Word formation","He watched the game with growing [excitement]. (EXCITE)",""],
-["Word choice","The festival {takes place*/takes part/takes a place} every June.",""],
-["Word formation","The box was too heavy to carry [easily]. (EASY)",""],
-["Verb forms","Look out! You [are going to fall|'re going to fall]. (GO / FALL)",""],
-["Word choice","I {expect*/wait/hope for that} the parcel will arrive today.",""],
-["Word formation","Our class made a [donation] to the animal shelter. (DONATE)",""],
-["Verb forms","The price of coffee [has risen] sharply this year. (RISE)",""],
-["Word formation","The [production] of the company doubled in two years. (PRODUCE)",""],
-["Word choice","We are {waiting*/expecting/hoping} for the bus.",""],
-["Verb forms","He [rose] early and went for a run yesterday. (RISE)",""],
-["Word formation","This fridge uses a lot of [electricity]. (ELECTRIC)",""],
-["Word choice","I {hope*/wait/expect for} you will enjoy your stay.",""],
-["Word formation","The [difficulty] of the exam made everyone nervous. (DIFFICULT)",""],
-["Verb forms","I [have been] to Sochi twice. (BE)",""],
-["Word choice","She {persuaded*/suggested/insisted} me to join the club.",""],
-["Word formation","Please fill in the [application] form. (APPLY)",""],
-["Word choice","He {raised*/rose/arose} his hand to ask a question.",""],
-["Verb forms","The guests [had been] waiting for an hour when dinner was served. (BE)",""],
-["Word choice","He {insisted on*/insisted to/persisted} paying for the meal.",""],
-["Word formation","She has a very [attractive] personality. (ATTRACT)",""],
-["Verb forms","She [chose] the blue dress for the party last night. (CHOOSE)",""],
-["Word choice","They {succeeded*/managed/were able} in solving the puzzle.",""],
-["Word formation","I was [surprised] to see him at the door. (SURPRISE)",""],
-["Word choice","We {managed*/succeeded/could} to catch the last train.",""],
-["Verb forms","The ship [sank] in 1912. (SINK)",""],
-["Word formation","The hotel has a lovely [swimming] pool. (SWIM)",""],
-["Word formation","The [sale] of the tickets starts tomorrow. (SELL)",""],
-["Word choice","She is {capable*/able/possible} of doing much better.",""],
-["Verb forms","The water [froze] during the night. (FREEZE)",""],
-["Word formation","His parents were very [worried] about his future. (WORRY)",""],
-["Word choice","He was {unable*/incapable/impossible} to sleep.",""],
-["Verb forms","I [felt] much better after the walk. (FEEL)",""],
-["Word formation","The new teacher is strict but [fair]. (FAIRNESS)",""],
-["Word choice","This task is {likely*/probably/possibly} to take an hour.",""],
-["Verb forms","He [taught] physics for forty years before retiring last June. (TEACH)",""],
-["Word choice","The sun {rises*/raises/arouses} in the east.",""],
-["Word formation","We were delayed by heavy [snowfall]. (SNOW)",""],
-["Word choice","The museum is {worth*/worthy/worth of} visiting.",""],
-["Word formation","It's [unforgivable] that he forgot her birthday. (FORGIVE)",""],
-["Verb forms","They [sold] their car last month. (SELL)",""],
-["Word choice","I'm {tired*/bored/sick} of waiting; let's sit down and rest.",""],
-["Word formation","The river has [repeatedly] flooded the fields. (REPEAT)",""],
-["Verb forms","The thief [was caught] near the station. (CATCH)",""],
-["Word choice","The {whole*/all/entire of} family went to the party.",""],
-["Word formation","The [writer] of the novel was born in Siberia. (WRITE)",""],
-["Verb forms","This cheese [is made] from goat's milk. (MAKE)",""],
-["Word formation","The explorers faced many [difficulties]. (DIFFICULT)",""],
-["Word choice","{Every*/All/Each of} student has a locker.",""],
-["Word formation","She accepted the job without [hesitation]. (HESITATE)",""],
-["Verb forms","The results [have not been announced|haven't been announced] yet. (NOT ANNOUNCE)",""],
-["Word choice","I have {few*/little/a little of} friends in this town and feel lonely.",""],
-["Word formation","The painting is of great historical [importance]. (IMPORTANT)",""],
-["Word choice","There is {little*/few/a few} milk left; we must buy some.",""],
-["Verb forms","Her hair [was cut] by a famous stylist. (CUT)",""],
-["Word choice","She {lay*/laid/lied} on the sofa and fell asleep yesterday.",""],
-["Word formation","This phone is much more [expensive] than mine. (EXPENSE)",""],
-["Word choice","He speaks English {fluently*/fluent/freely of}.",""],
-["Verb forms","The new metro line [is being discussed] right now. (DISCUSS)",""],
-["Word formation","He is extremely [enthusiastic] about his hobby. (ENTHUSIASM)",""],
-["Word choice","She works very {hard*/hardly/heavy}.",""],
-["Word formation","The [highlight] of the trip was the visit to the volcano. (HIGH)",""],
-["Verb forms","We [will not be able|won't be able] to come on Friday. (NOT BE ABLE)",""],
-["Word choice","I could {hardly*/hard/scarcely not} hear him.",""],
-["Word formation","The rules apply to all [members] of the club. (MEMBERSHIP)",""],
-["Verb forms","He [couldn't|could not] swim until he was ten. (NOT CAN)",""],
-["Word formation","We had a very [helpful] conversation about careers. (HELP)",""],
-["Word choice","Have you seen him {lately*/late/latest}?",""],
-["Verb forms","You [must] wear a helmet: it is the law. (MUST)",""],
-["Word formation","The baby's [crying] woke everybody. (CRY)",""],
-["Word choice","They arrived {late*/lately/later than} and missed the start.",""],
-["Word formation","The player's [injury] was not serious. (INJURE)",""],
-["Verb forms","She is the [most talented] student in the group. (TALENTED)",""],
-["Word choice","He is {nearly*/near/nearby} six feet tall.",""],
-["Word choice","He {laid*/lay/lain} the table before the guests came.",""],
-["Word formation","There was an [uncomfortable] silence after his remark. (COMFORT)",""],
-["Verb forms","This exercise is [easier] than I expected. (EASY)",""],
-["Word choice","The shop is quite {near*/nearly/next} to my house.",""],
-["Word formation","The plant grows [rapidly] in warm weather. (RAPID)",""],
-["Verb forms","The [busiest] month for the hotel is July. (BUSY)",""],
-["Word choice","I {actually*/actual/currently} don't know him at all.",""],
-["Word formation","They have a close [relationship] with their neighbours. (RELATION)",""],
-["Word choice","She is {currently*/actually now of/lately} working on a new book.",""],
-["Verb forms","Which is [the longest] river in Russia? (LONG)",""],
-["Word formation","Her sudden [decision] to move abroad shocked us. (DECIDE)",""],
-["Word formation","The government wants to reduce [unemployment]. (EMPLOY)",""],
-["Word choice","The city is very {crowded*/populated of/full} in summer.",""],
-["Verb forms","The [children's] room is upstairs. (CHILD)",""],
-["Word formation","He is a [founder] of the local chess club. (FOUND)",""],
-["Word choice","His advice was very {sensible*/sensitive/sensational}: we followed it.",""],
-["Verb forms","Three [men] were waiting at the door. (MAN)",""],
-["Word formation","The view from the tower is truly [impressive]. (IMPRESS)",""],
-["Word choice","She is too {sensitive*/sensible/senseless} to criticism.",""],
-["Word choice","I {suppose*/offer/propose} you are right.",""],
-["Verb forms","The [leaves] turn yellow in September. (LEAF)",""],
-["Word formation","I appreciate your [assistance] in this matter. (ASSIST)",""],
-["Word choice","The {economic*/economical/economy} situation is improving.",""],
-["Word formation","The roads are less [crowded] at night. (CROWD)",""],
-["Verb forms","We picked [potatoes] all afternoon. (POTATO)",""],
-["Word choice","This small car is very {economical*/economic/economy}.",""],
-["Word formation","It is a [waste] of time to argue with him. (WASTEFUL)",""],
-["Verb forms","The [wolves] howled all night. (WOLF)",""],
-["Word choice","It was a {historic*/historical/history} moment for the country.",""],
-["Word formation","The dog is very [loyal] to its owner. (LOYALTY)",""],
-["Verb forms","There are many [cities] on the river. (CITY)",""],
-["Word formation","Nobody could explain the [disappearance] of the ship. (APPEAR)",""],
-["Word choice","He reads a lot of {historical*/historic/history of} novels.",""],
-["Word formation","The [solution] to the question is on page ten. (SOLVE)",""],
-["Verb forms","This is [her] favourite cup. (SHE)",""],
-["Word choice","We were {alone*/lonely/single} in the house when the lights went out.",""],
-["Word formation","She plays the violin like a true [professional]. (PROFESSION)",""],
-["Word choice","The {living*/alive/live} standards have improved.",""],
-["Word choice","The firm {offered*/suggested/proposed to} him a better position.",""],
-["Verb forms","The students organised the trip [themselves]. (THEY)",""],
-["Word formation","His [unkind] remarks hurt her feelings. (KIND)",""],
-["Word choice","The museum {displays*/exposes/demonstrates up} rare coins.",""],
-["Verb forms","Can you help [us] with the decorations? We are tired. (WE)",""],
-["Word formation","The school encourages [critical] thinking. (CRITIC)",""],
-["Word choice","Please {fill in*/fill up of/write in of} this form.",""],
-["Word formation","The festival is an [annual] event. (ANNUALLY)",""],
-["Verb forms","The [ninth] floor has a great view. (NINE)",""],
-["Word choice","I'd like to {book*/order/reserve for} a table for two.",""],
-["Word formation","We were grateful for their [hospitality]. (HOSPITABLE)",""],
-["Verb forms","It was their [twentieth] wedding anniversary. (TWENTY)",""],
-["Word formation","The match ended in a [convincing] victory. (CONVINCE)",""],
-["Word choice","He {ordered*/booked up of/commanded} a pizza.",""],
-["Verb forms","The more you practise, the [better] you play. (GOOD)",""],
-["Word formation","You must be [determined] to succeed in sport. (DETERMINE)",""],
-["Word choice","The shop {sells*/trades of/realises} fresh bread.",""],
-["Word formation","The house needs a new [heating] system. (HEAT)",""],
-["Verb forms","I [was born] in June. (BEAR)",""],
-["Word choice","We {missed*/lost/passed} the last bus home.",""],
-["Word choice","I {realised*/understood up/knew out} that I was lost.",""],
-["Word formation","The [purity] of water is essential for life. (PURE)",""],
-["Verb forms","The guests [will arrive] tomorrow evening. (ARRIVE)",""],
-["Word choice","They {arranged*/organised to/agreed on} to meet at six.",""],
-["Word formation","He was [seriously] injured in the accident. (SERIOUS)",""],
-["Word choice","The noise {prevented*/disturbed/bothered} me from sleeping.",""],
-["Verb forms","He [has not phoned|hasn't phoned] since Monday. (NOT PHONE)",""],
-["Word formation","Children learn through [imitation]. (IMITATE)",""],
-["Word choice","Don't {disturb*/trouble about/prevent} him: he is working.",""],
-["Word formation","The lake was [amazingly] calm that morning. (AMAZE)",""],
-["Verb forms","The baby [has been sleeping|has slept] for three hours. (SLEEP)",""],
-["Word formation","This is an [exceptional] opportunity to travel. (EXCEPTION)",""],
-["Word choice","She {recommended*/advised to/offered} this book.",""],
-["Verb forms","We [met] at a concert two years ago. (MEET)",""],
-["Word formation","Their [departure] was delayed by fog. (DEPART)",""],
-["Word choice","The guide {warned*/prevented/threatened} us about the ice.",""],
-["Verb forms","The sun [was shining] when we left the house. (SHINE)",""],
-["Word formation","The [development] of the old town is strictly limited. (DEVELOP)",""],
-["Word choice","Our team {lost*/missed/failed} the final match.",""],
-["Word choice","He {promised*/swore of/assured} to call.",""],
-["Verb forms","The windows [are washed] twice a year. (WASH)",""],
-["Word formation","I found the film [deeply] moving. (DEEP)",""],
-["Word choice","I {regret*/sorry/am regretting of} not going there.",""],
-["Word formation","His [persistence] was rewarded with a medal. (PERSIST)",""],
-["Verb forms","The exam [will be held] in June. (HOLD)",""],
-["Word choice","The pupils {behaved*/acted themselves/led} well.",""],
-["Word formation","The library keeps a large [selection] of old maps. (SELECT)",""],
-["Verb forms","She [had lost] her ticket, so she could not get in. (LOSE)",""],
-["Word choice","The prices {vary*/differ each/change between of} from shop to shop.",""],
-["Word formation","Robots can perform [repetitive] tasks all day. (REPEAT)",""],
-["Verb forms","If he [studies] hard, he will pass. (STUDY)",""],
-["Word formation","Her [interest] in chess began when she was five. (INTERESTED)",""],
-["Word choice","She {gained*/earned up/received in} admission to the university.",""],
-["Word formation","The [building] of the castle dates back to the 12th century. (BUILD)",""],
-["Word choice","We need to {reduce*/shorten/decline} pollution.",""],
-["Verb forms","I would buy a house if I [had] the money. (HAVE)",""],
-["Word formation","He is a talented [artist] and draws every day. (ART)",""],
-["Word choice","You can {rely*/believe/trust on} on me.",""],
-["Word choice","The number of cars has {increased*/raised/enlarged} sharply.",""],
-["Verb forms","They would have won if they [had played] better. (PLAY)",""],
-["Word formation","The [scientist] who works there is very kind. (SCIENCE)",""],
-["Word choice","The company {produces*/makes out/creates up} furniture.",""],
-["Verb forms","The road was closed because a tree [had fallen]. (FALL)",""],
-["Word formation","They had a serious [disagreement] about money. (DISAGREE)",""],
-["Word choice","He {invented*/discovered/found out} a new kind of lamp.",""],
-["Word formation","It was [kind] of her to share her lunch. (KINDNESS)",""],
-["Verb forms","Our house [is being painted] this week. (PAINT)",""],
-["Word choice","Columbus {discovered*/invented/opened} America.",""],
-["Word formation","The new worker proved to be very [efficient]. (EFFICIENCY)",""],
-["Verb forms","The first computer [was made] in the last century. (MAKE)",""],
-["Word formation","My grandmother tells the most [fascinating] stories. (FASCINATE)",""],
-["Word choice","She {achieved*/reached to/succeeded} her goal.",""],
-["Verb forms","He [doesn't know|does not know] the answer. (NOT KNOW)",""],
-["Word formation","The city has an [excellent] system of public transport. (EXCELLENCE)",""],
-["Word choice","I {doubt*/suspect of/hesitate} that he will come.",""],
-["Word formation","The [popularity] of smartphones is still rising. (POPULAR)",""],
-["Word choice","The film is {based*/grounded at/founded in} on a true story.",""],
-["Verb forms","How often [do you visit] your grandparents? (YOU / VISIT)",""],
-["Word choice","The job {requires*/demands for/asks} experience.",""],
-["Word formation","The two plans are completely [different]. (DIFFER)",""],
-["Verb forms","Where [were you] yesterday evening? (YOU / BE)",""],
-["Word choice","We {received*/accepted/admitted} your letter yesterday.",""],
-["Word formation","We had an [enjoyable] time at the camp. (ENJOY)",""],
-["Word choice","She {accepted*/received/took up to} the invitation with pleasure.",""],
-["Verb forms","I [have been reading] this book since morning, and I am only halfway. (READ)",""],
-["Word formation","The boy's [fear] of spiders is very strong. (FEARFUL)",""],
-["Word choice","The dog {attacked*/assaulted on/fought with to} the postman.",""],
-["Word formation","The [rotation] of the Moon takes about a month. (ROTATE)",""],
-["Verb forms","By 2030 scientists [will have found] new sources of energy. (FIND)",""],
-["Word formation","He [willingly] agreed to help us. (WILLING)",""],
-["Word choice","The city {attracts*/pulls/involves} many tourists.",""],
-["Verb forms","The film [began] ten minutes ago. (BEGIN)",""],
-["Word formation","The vase is very old and [priceless]. (PRICE)",""],
-["Word choice","The work {involves*/includes in/contains} a lot of travel.",""],
-["Verb forms","She [speaks] three languages fluently. (SPEAK)",""],
-["Word choice","She is {responsible*/guilty/in charge} for the school newspaper.",""],
-["Word formation","The [manager] of the hotel gave us a map. (MANAGE)",""],
-["Word choice","He {apologised*/asked sorry/excused} to his teacher.",""],
-["Word formation","You should be more [careful] when crossing the road. (CARE)",""],
-["Verb forms","Snow [covered] the ground last night. (COVER)",""],
-["Word choice","The library will {lend*/borrow/rent out to} you three books.",""],
-["Word formation","The medicine gave him instant [relief]. (RELIEVE)",""],
-["Verb forms","The bicycle [was stolen] while he was in the shop. (STEAL)",""],
-["Word choice","He is {popular*/famous of/known} with his classmates.",""],
-["Word formation","Her [happiness] was obvious from her smile. (HAPPY)",""],
-["Verb forms","We [have just been told] the good news by our teacher. (JUST / TELL)",""],
-["Word choice","The room was {full*/filled of/complete of} people.",""],
-["Word formation","The [difference] between town and country life is great. (DIFFERENT)",""],
-["Verb forms","This is the [most interesting] museum in the city. (INTERESTING)",""],
-["Word formation","We were amazed at the [height] of the pyramid. (HIGH)",""],
-["Word choice","Children under five travel {free*/freely/for nothing of}.",""],
-["Word formation","His [ignorance] of the rules caused the problem. (IGNORE)",""],
-["Word choice","She is {fond*/keen/interested} of gardening.",""],
-["Verb forms","My bag is [heavier] than yours. (HEAVY)",""],
-["Word choice","It {depends*/relies from/hangs} on the weather.",""],
-["Word formation","They are searching for a [cure] to the disease. (CURABLE)",""],
-["Word choice","I'm {keen*/fond/crazy} on rock climbing.",""],
-["Verb forms","The [heroes] of the story are two children. (HERO)",""],
-["Word formation","It's [unlikely] that it will snow in July. (LIKELY)",""],
-["Word choice","We were {impressed*/impressive/impression} by the show.",""],
-["Verb forms","The [wives] of the sailors waited on the shore. (WIFE)",""],
-["Word formation","The professor is an expert in [economics]. (ECONOMY)",""],
-["Word choice","It's {against*/opposite/contrary} the rules.",""],
-["Word formation","The sisters have a great [passion] for dancing. (PASSIONATE)",""],
-["Verb forms","He cut [himself] while cooking. (HE)",""],
-["Word choice","The bank is {opposite*/against/in front} the post office.",""],
-["Word formation","There was a lot of [confusion] at the airport. (CONFUSE)",""],
-["Verb forms","The fault is [ours], not theirs. (WE)",""],
-["Word formation","The new rules are [applicable] to all students. (APPLY)",""],
-["Word choice","He sat {beside*/besides/next} me.",""],
-["Verb forms","She won the [fourth] prize. (FOUR)",""],
-["Word formation","The [length] of the journey was tiring. (LONG)",""],
-["Word choice","{Besides*/Beside/Except of} English, she speaks Chinese.",""],
-["Word choice","He {succeeded*/managed/achieved} in winning the race.",""],
-["Word formation","Her [gentle] voice calmed the children. (GENTLENESS)",""],
-["Verb forms","The parcel [will be delivered] on Monday. (DELIVER)",""],
-["Word choice","Everyone came {except*/besides of/beside} Tom.",""],
-["Word formation","The box contained a [measurable] amount of sand. (MEASURE)",""],
-["Verb forms","She [has been a doctor] since 2015. (BE A DOCTOR)",""],
-["Word choice","He arrived {on time*/in the time/at time} for the lesson.",""],
-["Word formation","The [destruction] of the forest is a global problem. (DESTROY)",""],
-["Word choice","We got there just {in time*/on time to/at the time} to see the start.",""],
-["Verb forms","We [were told] to wait outside. (TELL)",""],
-["Word formation","The [details] of the plan was discussed for hours. (DETAIL)",""],
-["Word choice","I've lived here {for*/since/during} ten years.",""],
-["Word formation","He is an [optimistic] person who always sees the bright side. (OPTIMISM)",""],
-["Verb forms","I [am reading|'m reading] an interesting novel this week. (READ)",""],
-["Word formation","The government is trying to [simplify] the laws. (SIMPLE)",""],
-["Word choice","She fell asleep {during*/while/for} the film.",""],
-["Verb forms","He [was not|wasn't] at school yesterday. (NOT BE)",""],
-["Word formation","We saw a [magnificent] sunset over the bay. (MAGNIFY)",""],
-["Word choice","He called {while*/during/meanwhile} I was out.",""],
-["Word choice","They {congratulated*/praised/greeted} her on passing the exam.",""],
-["Verb forms","They [will not be|won't be] late, I am sure. (NOT BE)",""],
-["Word formation","The [strength] of the storm was enormous. (STRONG)",""],
-["Word choice","I'll wait {until*/by/to the time} you come.",""],
-["Word formation","Her [knowledge] of the city helped us a lot. (KNOW)",""],
-["Verb forms","This is the [shortest] way to the station. (SHORT)",""],
-["Word choice","You must finish the work {by*/until/to} Friday.",""],
-["Word formation","The [noise] in the hall was deafening. (NOISY)",""],
-["Verb forms","The [volcanoes] on the island are still active. (VOLCANO)",""],
-["Word choice","{Although*/Despite/In spite} it was raining, we went out.",""],
-["Word formation","It was a very [memorable] day for all of us. (MEMORY)",""],
-["Verb forms","The [roofs] were covered with snow. (ROOF)",""],
-["Word choice","{Despite*/Although/However} the rain, we went out.",""],
-["Word formation","The [consumption] of fresh fruit improves your health. (CONSUME)",""],
-["Word formation","They live in a [densely] populated area. (DENSE)",""],
-["Verb forms","The [deer] in the park are quite tame. (DEER)",""],
-["Word choice","He studied hard; {however*/although/despite}, he failed.",""]
-];
-
-const own=()=>store.get('pr-own',[]);
-const bank=n=>n==='warm'?WARM.concat(own().map(s=>["Your mistakes",s,""])):DAILY;
+<script src="config.js"></script><script src="app.js"></script><script src="bank.js"></script>
+<script type="module">
+const who=store.get('who','');
+if(!who)location.replace('./');
+const S=await loadStudent(who).catch(()=>null);
+if(!S){store.del('who');location.replace('./');await new Promise(()=>{})}
+$('me').textContent=S.name;
+const state=Object.assign(newState(),S.state||{});
+async function save(){const ok=await saveState(who,state);$('sync').textContent=ok?'Every answer here updates your progress page.':'No connection: saved on this device, it will be sent later.'}
+const bank=n=>n==='warm'?WARM.concat((S.profile.own||[]).map(s=>["Your mistakes",s,""])):DAILY;
+const K=q=>hash(q[1]);
+const typeOf=q=>q[0]==='Word formation'?'wf':q[1].includes('{')?'wc':'vf';
+const log=(t,c,n)=>{const d=state.log[today()]||(state.log[today()]={}),x=d[t]||[0,0];d[t]=[x[0]+c,x[1]+n]};
 const sets={},skip={warm:0,daily:0};
 const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const seeded=(a,seed)=>{let x=seed%2147483646+1;const r=()=>(x=x*48271%2147483647)/2147483647;a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function pick(n){
+  const mem=state.mem,now=Date.now();
   if(n==='daily'){
-    const mem=store.get('pr-mem',{}),now=Date.now(),today=dayNo(),byText=new Map(DAILY.map(q=>[q[1],q]));
-    let day=store.get('pr-day',null);
-    const fresh=()=>DAILY.filter(q=>!mem[q[1]]&&!(day&&day.ids.includes(q[1])));
-    if(!day||day.date!==today){
+    const byKey=new Map(DAILY.map(q=>[K(q),q]));
+    let day=state.day;
+    const fresh=()=>DAILY.filter(q=>!mem[K(q)]&&!(day&&day.ids.includes(K(q))));
+    if(!day||day.date!==today()){
       /* 5 new tasks plus up to 5 that are due again, mistakes first */
-      const due=DAILY.filter(q=>mem[q[1]]&&mem[q[1]].box<3&&mem[q[1]].due<=now).sort((a,b)=>mem[a[1]].box-mem[b[1]].box||mem[a[1]].due-mem[b[1]].due).slice(0,5);
-      day=null;day={date:today,ids:fresh().slice(0,5).concat(due).map(q=>q[1])};
-      store.set('pr-day',day);
+      const due=DAILY.filter(q=>{const m=mem[K(q)];return m&&m[0]<3&&m[1]<=dayNo()}).sort((a,b)=>mem[K(a)][0]-mem[K(b)][0]||mem[K(a)][1]-mem[K(b)][1]).slice(0,5);
+      day=null;day={date:today(),ids:fresh().slice(0,5).concat(due).map(K)};
+      state.day=day;store.set('st:'+who,state);
     }
-    sets[n]=(skip.daily?fresh().slice((skip.daily-1)*5,skip.daily*5):day.ids.map(t=>byText.get(t)).filter(Boolean));
-    $('left').textContent=DAILY.filter(q=>!mem[q[1]]).length;
+    sets[n]=(skip.daily?fresh().slice((skip.daily-1)*5,skip.daily*5):day.ids.map(k=>byKey.get(k)).filter(Boolean));
+    $('left').textContent=DAILY.filter(q=>!mem[K(q)]).length;
   }else{
-    const mem=store.get('pr-mem',{}),now=Date.now();
-    const all=seeded(bank(n),dayNo()*31+skip.warm).map(q=>({q,m:mem[q[1]]}));
-    const due=all.filter(x=>x.m&&x.m.due<=now&&x.m.box<3),fresh=all.filter(x=>!x.m),later=all.filter(x=>x.m&&x.m.due>now).sort((a,b)=>a.m.due-b.m.due);
+    const all=seeded(bank(n),dayNo()*31+skip.warm).map(q=>({q,m:mem[K(q)]}));
+    const due=all.filter(x=>x.m&&x.m[1]<=dayNo()&&x.m[0]<3),fresh=all.filter(x=>!x.m),later=all.filter(x=>x.m&&x.m[1]>dayNo()).sort((a,b)=>a.m[1]-b.m[1]);
     sets[n]=due.concat(fresh,later).slice(0,8).map(x=>x.q);
   }
   render(n);
@@ -970,25 +104,26 @@ function render(n){
     let h=esc(q[1]).replace(/\[([^\]]+)\]/,(_,a)=>`<input data-a="${a}" aria-label="answer ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`)
       .replace(/\{([^}]+)\}/,(_,o)=>{const p=o.split('/'),r=p.find(x=>x.endsWith('*')).slice(0,-1);
         return `<select data-a="${r}" aria-label="answer ${i+1}"><option value=""></option>${p.map(x=>x.replace('*','')).sort().map(x=>`<option>${x}</option>`).join('')}</select>`});
-    return `<div class="q"><div class="tag">${i+1} · ${esc(q[0])}</div>${h}<div class="fb"></div></div>`}).join('');
+    return `<div class="q"><div class="tg">${i+1} · ${esc(q[0])}</div>${h}<div class="fb"></div></div>`}).join('');
 }
 const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/won't/g,'will not').replace(/can't|cannot/g,'can not').replace(/n't/g,' not').replace(/'ll/g,' will').replace(/'ve/g,' have').replace(/'m\b/g,' am').replace(/'re/g,' are').replace(/\s+/g,' ').trim();
 function check(n){
-  const mem=store.get('pr-mem',{}),els=[...$(n+'-q').querySelectorAll('.q')];
+  const mem=state.mem,els=[...$(n+'-q').querySelectorAll('.q')];
+  if(!els.length||els[0].querySelector('[data-a]').disabled)return;
   if(els.some(e=>!e.querySelector('[data-a]').value.trim())){$(n+'-s').textContent='Answer every question first.';return}
   let good=0;
-  els.forEach((e,i)=>{const f=e.querySelector('[data-a]'),ans=f.dataset.a.split('|'),ok=ans.some(a=>norm(a)===norm(f.value)),q=sets[n][i];
+  els.forEach((e,i)=>{const f=e.querySelector('[data-a]'),ans=f.dataset.a.split('|'),ok=ans.some(a=>norm(a)===norm(f.value)),q=sets[n][i],k=K(q);
     if(ok)good++;
     e.querySelector('.fb').innerHTML=(ok?'<span class="ok">Correct.</span> ':`<span class="no">Answer: ${esc(ans[0])}.</span> `)+esc(q[2]);
-    if(!f.disabled){const box=ok?((mem[q[1]]?.box)||0)+1:0;
-      mem[q[1]]={box,due:Date.now()+[0,7,30,3650][Math.min(box,3)]*864e5};f.disabled=true}});
-  store.set('pr-mem',mem);$(n+'-s').textContent=`${good} of ${els.length}`;
+    /* memory: [box, day it is due, times missed] */
+    const old=mem[k]||[0,0,0],box=ok?old[0]+1:0;
+    mem[k]=[box,dayNo()+[0,7,30,3650][Math.min(box,3)],old[2]+(ok?0:1)];
+    log(typeOf(q),ok?1:0,1);f.disabled=true});
+  $(n+'-s').textContent=`${good} of ${els.length}`;save();
 }
 document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>check(b.dataset.check));
 document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{skip[b.dataset.new]++;pick(b.dataset.new)});
-$('addown').onclick=()=>{const v=$('own').value.trim();if(!/\[[^\]]+\]/.test(v)){$('own-s').textContent='Put the answer in [square brackets].';return}
-  store.set('pr-own',own().concat(v));$('own').value='';$('own-s').textContent='Added. It will appear in the next sets.'};
-$('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==t)};
 pick('warm');pick('daily');
 $('today').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'});
@@ -1010,19 +145,19 @@ let timer,rec,stream,stopped=true;
 function show(){$('sprompt').textContent=cur().t;$('sphase').textContent='Ready';$('sclock').textContent=fmt(cur().steps[0][1])}
 $('stask').onchange=$('svar').onchange=show;show();
 function lock(b){$('sstart').disabled=b;$('stask').disabled=b;$('svar').disabled=b;$('sstop').disabled=!b}
-function finish(){stopped=true;clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();if(rec&&rec.state!=='inactive')rec.stop();lock(false);$('sphase').textContent='Finished';$('sclock').textContent='0:00'}
-$('sstop').onclick=finish;
+function finish(done){if(done===true){log('sp',1,1);save()}stopped=true;clearInterval(timer);if(window.speechSynthesis)speechSynthesis.cancel();if(rec&&rec.state!=='inactive')rec.stop();lock(false);$('sphase').textContent='Finished';$('sclock').textContent='0:00'}
+$('sstop').onclick=()=>finish();
 $('sstart').onclick=async()=>{
   const task=cur(),num=+$('stask').value+1;lock(true);stopped=false;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){lock(false);stopped=true;$('sphase').textContent='Allow the microphone to record.';return}
   const chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:rec.mimeType});if(!blob.size)return;
     const url=URL.createObjectURL(blob),day=new Date().toISOString().slice(0,10),ext=rec.mimeType.includes('mp4')?'m4a':'webm';
-    $('srec').insertAdjacentHTML('afterbegin',`<div class="q"><div class="tag">Task ${num} · ${day}</div><audio controls src="${url}"></audio> <a download="task${num}-${day}.${ext}" href="${url}">Download</a></div>`)};
+    $('srec').insertAdjacentHTML('afterbegin',`<div class="q"><div class="tg">Task ${num} · ${day}</div><audio controls src="${url}"></audio> <a download="task${num}-${day}.${ext}" href="${url}">Download</a></div>`)};
   let i=0;
   const step=()=>{
     if(stopped)return;
-    if(i>=task.steps.length){finish();return}
+    if(i>=task.steps.length){finish(true);return}
     const [name,secs,q]=task.steps[i++];
     const run=()=>{if(stopped)return;
       if(name!=='Prepare'){if(rec.state==='inactive')rec.start();else if(rec.state==='paused')rec.resume()}
@@ -1046,10 +181,8 @@ function count(){const n=($('wtext').value.trim().match(/\S+/g)||[]).length,t=$(
   $('wcount').textContent=`${n} words · target ${lo}–${max}`+(n&&n<min?` · under ${min}: the task scores 0`:n>cap?` · over ${cap}: only the first ${max} words are marked`:'')}
 $('wtype').onchange=crit;$('wcrit').onchange=total;$('wtext').oninput=count;crit();
 
-/* parent report */
-$('pm').value=new Date().toLocaleString('en-GB',{month:'long',year:'numeric'});
-if(new URLSearchParams(location.search).get('s')==='1')fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{const a=d.analysis;
-  $('pg').value=a.strengths.map(x=>'• '+x).join('\n');$('pb').value=a.focus.map(x=>'• '+x[0]).join('\n');$('pn').value=a.focus.map(x=>'• '+x[1]).join('\n')}).catch(()=>{});
-</script>
-</body>
-</html>
+$('wsave').onclick=()=>{const s=[...$('wcrit').querySelectorAll('select')],words=($('wtext').value.trim().match(/\S+/g)||[]).length;
+  if(!words){$('wsaved').textContent='Paste your text first.';return}
+  const max=s.reduce((a,x)=>a+ +x.dataset.m,0),got=+s[0].value===0||words<($('wtype').value==='37'?90:180)?0:s.reduce((a,x)=>a+ +x.value,0);
+  state.writing=state.writing.concat({d:today(),t:$('wtype').value,got,max,words}).slice(-60);save();$('wsaved').textContent=`Saved: ${got} of ${max}.`};
+</script></body></html>
