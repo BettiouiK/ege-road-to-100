@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Targeted practice · EGE 2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
+<link rel="stylesheet" href="app.css">
+</head><body><main class="narrow">
+<div class="top"><nav><a href="./">My progress</a><a href="practice.html">Practice room</a></nav><span class="chip" id="me"></span></div>
+<div class="card" style="margin-top:14px"><h2 id="title"></h2><p class="sub" id="tip"></p>
+<p><b id="count"></b></p><div id="q"></div>
+<div class="row"><button class="go" id="check">Check</button><button id="next" hidden>Next set</button><span id="s" role="status"></span></div>
+<p class="sub">An item is learned when you get it right on two different days. A mistake starts it again.</p></div>
+</main>
+<script src="config.js"></script><script src="app.js"></script><script src="bank.js"></script><script src="extras.js"></script><script src="drills.js"></script>
+<script type="module">
+const who=store.get('who',''),key=new URLSearchParams(location.search).get('d'),D=DRILLS[key];
+if(!who||!D){location.replace('./');await new Promise(()=>{})}
+const S=await loadStudent(who).catch(()=>null);
+if(!S){location.replace('./');await new Promise(()=>{})}
+$('me').textContent=S.name;$('title').textContent=D.title;$('tip').textContent=D.tip;
+const state=Object.assign(newState(),S.state||{});state.drill=state.drill||{};const mem=state.drill[key]=state.drill[key]||{};
+const items=drillItems(key),audio=D.kind==='ls'||D.kind==='mc';
+let set=[];
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/won't/g,'will not').replace(/can't|cannot/g,'can not').replace(/n't/g,' not').replace(/'ll/g,' will').replace(/'ve/g,' have').replace(/'m\b/g,' am').replace(/'re/g,' are').replace(/\s+/g,' ').trim();
+function count(){$('count').textContent=`${drillLearned(state,key)} of ${Math.min(D.goal,items.length)} learned`}
+function pick(){
+  count();$('s').textContent='';$('next').hidden=true;$('check').hidden=false;
+  if(drillLearned(state,key)>=Math.min(D.goal,items.length)){$('q').innerHTML='<p class="ok">Cleared. This one is not a weak spot any more.</p>';$('check').hidden=true;return}
+  /* missed before, then started, then new; nothing twice in one day */
+  const due=items.filter(x=>{const m=mem[x.id];return !m||(m[0]<2&&m[1]!==today())}),rank=x=>{const m=mem[x.id];return !m?2:m[0]?1:0};
+  set=shuffle(due).sort((a,b)=>rank(a)-rank(b)).slice(0,D.kind==='gap'?8:3);
+  if(!set.length){$('q').innerHTML='<p class="sub">Done for today. Come back tomorrow: a right answer counts fully only after a second day.</p>';$('check').hidden=true;return}
+  $('q').innerHTML=set.map((x,i)=>{
+    if(D.kind==='gap'){let h=esc(x.s).replace(/\[([^\]]+)\]/,(_,a)=>`<input data-a="${a}" aria-label="answer ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`)
+      .replace(/\{([^}]+)\}/,(_,o)=>{const p=o.split('/'),r=p.find(v=>v.endsWith('*')).slice(0,-1);return `<select data-a="${r}" aria-label="answer ${i+1}"><option value=""></option>${p.map(v=>v.replace('*','')).sort().map(v=>`<option>${v}</option>`).join('')}</select>`});
+      return `<div class="q"><div class="tg">${i+1}</div>${h}<div class="fb"></div></div>`}
+    return `<div class="q"><div class="tg">${i+1}</div>${audio?`<button class="play" data-c="${x.clip}">▶ Play</button> <span class="left">2 plays left</span>`:`<p class="task">${esc(x.text)}</p>`}${x.q?`<p>${esc(x.q)}</p>`:''}
+      <br><select data-a="${esc(x.opts[0])}" aria-label="answer ${i+1}"><option value="">Choose…</option>${shuffle(x.opts).map(o=>`<option>${esc(o)}</option>`).join('')}</select><div class="fb"></div></div>`}).join('');
+}
+const player=new Audio();
+$('q').onclick=e=>{const b=e.target.closest('.play');if(!b)return;const used=+(b.dataset.used||0);if(used>=2)return;b.dataset.used=used+1;
+  const i=+b.dataset.c,left=1-used;b.nextElementSibling.textContent=left+(left===1?' play left':' plays left');
+  player.pause();player.src=`audio/ls${i+1}.mp3`;player.playbackRate=i>10?.86:1;player.defaultPlaybackRate=player.playbackRate;
+  player.play().catch(()=>{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(LISTEN[i].s);u.lang='en-GB';speechSynthesis.speak(u)}});
+  if(used===1)b.disabled=true};
+$('check').onclick=async()=>{
+  const fields=[...$('q').querySelectorAll('[data-a]')];
+  if(!fields.length||fields.some(f=>!f.value.trim())){$('s').textContent='Answer every question first.';return}
+  let good=0;const day=today();
+  fields.forEach((f,i)=>{const x=set[i],ans=D.kind==='gap'?f.dataset.a.split('|'):[f.dataset.a],ok=ans.some(a=>norm(a)===norm(f.value)),m=mem[x.id]||[0,''];
+    good+=ok;mem[x.id]=[ok?(m[1]===day?m[0]:m[0]+1):0,day];f.disabled=true;
+    f.closest('.q').querySelector('.fb').innerHTML=(ok?'<span class="ok">Correct.</span>':`<span class="no">Answer: ${esc(ans[0])}</span>`)+(audio?`<p class="sub">${esc(LISTEN[x.clip].s)}</p>`:'')});
+  const d=state.log[day]||(state.log[day]={}),v=d[D.type]||[0,0];d[D.type]=[v[0]+good,v[1]+fields.length];
+  $('check').hidden=true;$('next').hidden=false;count();
+  const ok=await saveState(who,state);$('s').textContent=`${good} of ${fields.length}`+(ok?'':' · saved on this device only')};
+$('next').onclick=()=>{pick();scrollTo(0,0)};
+pick();
+</script></body></html>
