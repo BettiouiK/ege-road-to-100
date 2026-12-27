@@ -92,3 +92,8 @@ a.practise{margin-top:12px;padding:10px 18px;border-radius:99px}.learned{display
 @media(max-width:640px){table.etab,table.etab tbody{display:block}.etab tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .etab tr:first-child{display:none}.etab td{display:block;border:0;padding:0}.etab td:nth-child(1){grid-area:1/1}.etab td:nth-child(4){grid-area:1/2/span 2;text-align:right}
 .etab td:nth-child(2){grid-area:2/1;opacity:.65}.etab td:nth-child(3){grid-area:3/1/auto/-1}}
+
+body.embed .top{display:none}
+body.embed main{padding:0;margin:0;max-width:none}
+button[aria-pressed="true"]#t-prog,button[aria-pressed="true"]#t-tools{background:var(--ink,#fff);color:var(--bg)}
+body.embed{background:transparent;min-height:0}

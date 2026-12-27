@@ -45,6 +45,7 @@
 const qs=new URLSearchParams(location.search),as=clean(qs.get('as'));
 $('lf').onsubmit=async e=>{e.preventDefault();const v=clean($('lg').value);if(!v)return;$('lm').textContent='Opening…';
  try{const s=await loadStudent(v);if(!s)return $('lm').textContent='No such login. Check it with your teacher.';store.set('who',v);location.href=location.pathname}catch(x){$('lm').textContent='Cannot connect. Try again in a minute.'}};
+if(qs.get('embed'))document.body.classList.add('embed');
 const parent=clean(qs.get('p')),token=qs.get('t')||'';
 const who=as||parent||store.get('who','');
 let S=null,work=[];if(who){try{if(parent){const x=await api('parent',{login:parent,token});

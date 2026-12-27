@@ -13,9 +13,11 @@
 <div class="card login" id="gate" hidden><form id="gf"><label for="key">Teacher key</label><p class="sub">The first time, make one up: 8 characters or more.</p><input id="key" type="password" autocomplete="current-password"><button class="go">Open</button></form></div>
 <div id="page" hidden>
  <div class="card" style="overflow-x:auto;margin-top:14px"><table id="tb"></table></div>
- <div class="card" style="margin-top:14px"><b>Add a student</b><div class="row"><input id="a-name" placeholder="Name"><input id="a-login" placeholder="Login you will give"><button class="go" id="a-add">Add</button><button id="csv">Download the table (CSV)</button></div><small>A login is 2–30 letters or digits. Add a number so that it is hard to guess, for example masha47.</small></div>
  <div id="det" hidden>
   <h2 id="d-name"></h2><p class="sub"><a id="d-open" target="_blank" rel="opener">Open this student's page →</a></p>
+  <div class="row" style="margin:0 0 14px"><button id="t-prog" aria-pressed="true">Progress</button><button id="t-tools" aria-pressed="false">Marking and results</button></div>
+  <div id="d-prog"><iframe id="d-frame" title="Student progress" style="width:100%;border:0;display:block;height:900px"></iframe></div>
+  <div id="d-tools" hidden>
   <div class="row" style="margin:0 0 14px"><button id="d-parent">Copy the family link</button><input id="d-link" class="f" readonly hidden></div>
   <div class="card" style="margin-bottom:14px"><b style="color:var(--Speaking)">Work to mark</b><div id="d-work"></div></div>
   <div id="d-week"></div>
@@ -30,7 +32,9 @@
   <div class="card" style="margin-top:14px"><b>Lesson result</b><div class="row"><select id="l-n" style="max-width:100%"></select><select id="l-s"><option>Completed</option><option>In progress</option><option>To revisit</option><option>Ahead</option></select><input id="l-c" type="number" min="0" placeholder="Correct" style="width:110px"><input id="l-w" type="number" min="0" placeholder="Mistakes" style="width:110px"><input id="l-note" placeholder="Teacher's note"><button id="l-save">Save</button></div>
    <b>Mock exam or test</b><div class="row"><input id="m-name" placeholder="Name"><input id="m-date" type="date"><input id="m-L" type="number" min="0" max="12" placeholder="List /12" style="width:100px"><input id="m-R" type="number" min="0" max="12" placeholder="Read /12" style="width:100px"><input id="m-G" type="number" min="0" max="18" placeholder="G&amp;V /18" style="width:100px"><input id="m-W" type="number" min="0" max="20" placeholder="Writ /20" style="width:100px"><input id="m-S" type="number" min="0" max="20" placeholder="Speak /20" style="width:110px"><button id="m-add">Add</button></div></div>
   <div class="card" style="margin-top:14px"><b>Monthly report for the family</b><label for="pm">Month</label><input class="f" id="pm"><label for="pg">What has grown</label><textarea id="pg" rows="4"></textarea><label for="pb">What is holding points back</label><textarea id="pb" rows="4"></textarea><label for="pn">What we do next month</label><textarea id="pn" rows="4"></textarea><div class="row"><button class="go" id="print">Print or save the report</button></div></div>
+   </div>
  </div>
+ <div class="card" style="margin-top:14px"><b>Add a student</b><div class="row"><input id="a-name" placeholder="Name"><input id="a-login" placeholder="Login you will give"><button class="go" id="a-add">Add</button><button id="csv">Download the table (CSV)</button></div><small>A login is 2–30 letters or digits. Add a number so that it is hard to guess, for example masha47.</small></div>
 </div>
 </main>
 <script src="config.js"></script><script src="app.js"></script><script src="bank.js"></script>
@@ -45,7 +49,7 @@ async function load(){
  else{const all=store.get('students',{});list=await Promise.all([...new Set(['student1',...Object.keys(all)])].map(localStudent))}
  work=(await api('work',{key})).work||[];
  const course=await getJSON('course.json');list.forEach(s=>s.profile=s.profile||structuredClone(course));
- $('gate').hidden=true;$('page').hidden=false;table();if(sel)detail(sel);return true}
+ $('gate').hidden=true;$('page').hidden=false;table();if(sel||list.length)detail(sel||list[0].login);return true}
 async function put(s){
  if(CFG.API){const r=await api('put',{key,login:s.login,name:s.name,profile:s.profile});if(r.error)throw new Error(r.error)}
  else{const all=store.get('students',{});all[s.login]={name:s.name,profile:s.profile};store.set('students',all)}}
@@ -54,11 +58,11 @@ const rows=()=>list.map(s=>{const p=practiceStats(s.state,mine(s.login)),w=weake
 const HEAD=['Student','Login','Last practice','Streak','Days','Tasks','Verbs','Word form.','Word choice','Weakest'];
 function inbox(){const n=work.filter(w=>!w.reviewed);$('inbox').hidden=!n.length;
  $('inbox').innerHTML=`<b>${n.length} waiting for your mark:</b> `+[...new Set(n.map(w=>w.login))].map(l=>`<button data-l="${esc(l)}">${esc(list.find(s=>s.login===l)?.name||l)}</button>`).join(' ')}
-$('inbox').onclick=e=>{const b=e.target.closest('button');if(b){detail(b.dataset.l);$('det').scrollIntoView({behavior:'smooth'})}};
+$('inbox').onclick=e=>{const b=e.target.closest('button');if(b){detail(b.dataset.l);tab(false);$('det').scrollIntoView({behavior:'smooth'})}};
 function table(){inbox();$('tb').innerHTML='<tr>'+HEAD.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows().map(r=>`<tr class="st" data-l="${esc(r.s.login)}" tabindex="0">${r.cells.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}
 function detail(login){
  const s=list.find(x=>x.login===login);if(!s)return;sel=login;const p=practiceStats(s.state,mine(login)),D=s.profile,st=s.state||newState();
- $('det').hidden=false;$('d-name').textContent=s.name;$('d-open').href='./?as='+encodeURIComponent(login);
+ $('det').hidden=false;$('d-name').textContent=s.name;$('d-frame').src='./?embed=1&as='+encodeURIComponent(login);$('d-open').href='./?as='+encodeURIComponent(login);
  weekBox(s);workBox(login);$('d-link').hidden=true;
  $('d-types').innerHTML=TYPES.map(([k,n,task,col])=>{const o=p.types[k],[tt,tc]=trendTag(o);return `<div class="card"><b style="color:${col}">${n}</b><div class="num" style="color:${col}">${k==='sp'?o.n:o.n?pct(o.c,o.n)+'%':'–'}</div><small>${k==='sp'?'timed attempts':o.c+' of '+o.n+' · task '+task}</small>${k==='sp'?'':`<br><span class="tag" style="color:${tc}">${tt}</span>`}</div>`}).join('');
  const miss=Object.entries(st.mem||{}).filter(([h,m])=>m[2]&&texts.has(h)).sort((a,b)=>b[1][2]-a[1][2]).slice(0,8);
@@ -72,6 +76,10 @@ function detail(login){
  $('pg').value=[...(a?.strengths||[]),`Practised on ${p.days} day(s), ${p.answered} tasks answered.`].map(x=>'• '+x).join('\n');
  $('pb').value=[...(a?.focus||[]).map(x=>x[0]),...(w?[`${w[0]}: ${w[1]}% in practice`]:[])].map(x=>'• '+x).join('\n');
  $('pn').value=(a?.focus||[]).map(x=>'• '+x[1]).join('\n')}
+const tab=t=>{$('d-prog').hidden=!t;$('d-tools').hidden=t;$('t-prog').setAttribute('aria-pressed',t);$('t-tools').setAttribute('aria-pressed',!t);if(t)fit()};
+$('t-prog').onclick=()=>tab(true);$('t-tools').onclick=()=>tab(false);
+function fit(){const f=$('d-frame'),m=f.contentDocument?.querySelector('main');if(m&&m.offsetHeight)f.style.height=m.offsetHeight+20+'px'}
+$('d-frame').onload=()=>{const m=$('d-frame').contentDocument.querySelector('main');new ResizeObserver(fit).observe(m);fit()};
 const cur=()=>list.find(x=>x.login===sel);
 function weekBox(s){const w=weekPlan(s.profile,s.state,mine(s.login));$('d-week').innerHTML=weekHTML(w);
  const own=s.profile.task?.week===monday()?s.profile.task:null;
