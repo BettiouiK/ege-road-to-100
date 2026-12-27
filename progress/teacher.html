@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head><body><main>
 <div class="top"><nav><a class="on" href="teacher.html">Teacher view</a><a href="./">Student page</a></nav><span id="msg" role="status"></span></div>
 <h1 style="font-size:clamp(28px,5vw,46px)">Your <span>students</span></h1>
@@ -40,7 +40,7 @@
  <div class="card" style="margin-top:14px"><b>Add a student</b><div class="row"><input id="a-name" placeholder="Name"><input id="a-login" placeholder="Login you will give"><button class="go" id="a-add">Add</button><button id="csv">Download the table (CSV)</button></div><small>A login is 2–30 letters or digits. Add a number so that it is hard to guess, for example masha47.</small></div>
 </div>
 </main>
-<script src="config.js?v=4"></script><script src="app.js?v=4"></script><script src="bank.js?v=4"></script>
+<script src="config.js?v=5"></script><script src="app.js?v=5"></script><script src="bank.js?v=5"></script>
 <script type="module">
 let list=[],work=[],sel=null,key=sessionStorage.getItem('tkey')||'';
 const texts=new Map(WARM.concat(DAILY).map(q=>[hash(q[1]),q[1]]));

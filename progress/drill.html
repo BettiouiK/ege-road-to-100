@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head><body><main class="narrow">
 <div class="top"><nav><a href="./">My progress</a><a href="practice.html">Practice room</a></nav><span class="chip" id="me"></span></div>
 <div class="card" style="margin-top:14px"><h2 id="title"></h2><p class="sub" id="tip"></p>
@@ -14,7 +14,7 @@
 <div class="row"><button class="go" id="check">Check</button><button id="next" hidden>Next set</button><span id="s" role="status"></span></div>
 <p class="sub">An item is learned when you get it right on two different days. A mistake starts it again.</p></div>
 </main>
-<script src="config.js?v=4"></script><script src="app.js?v=4"></script><script src="bank.js?v=4"></script><script src="extras.js?v=4"></script><script src="drills.js?v=4"></script>
+<script src="config.js?v=5"></script><script src="app.js?v=5"></script><script src="bank.js?v=5"></script><script src="extras.js?v=5"></script><script src="drills.js?v=5"></script>
 <script type="module">
 const qs=new URLSearchParams(location.search),as=clean(qs.get('as')),who=as||store.get('who',''),key=qs.get('d'),D=DRILLS[key];
 if(!who||!D){location.replace('./');await new Promise(()=>{})}

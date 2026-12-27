@@ -108,3 +108,11 @@ function weekPlan(profile,state,work=[]){
 }
 const weekHTML=p=>{const due=new Date(monday());due.setDate(due.getDate()+6);
   return `<div class="card week"><b>This week · until ${due.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</b>${p.complete?' <span class="tag" style="color:var(--Test)">✓ Done</span>':''}${p.note?`<p>${esc(p.note)}</p>`:''}<ul>${p.rows.map(r=>`<li><span>${r.done>=r.need?'✓':'○'} ${esc(r.label)}</span><span>${r.done} / ${r.need}</span><u><i style="width:${Math.round(100*r.done/r.need)}%"></i></u></li>`).join('')}</ul></div>`};
+
+// Every password box gets a Show button, to catch typos.
+for(const i of document.querySelectorAll('input[type=password]')){
+  const b=document.createElement('button');b.type='button';b.className='eye';b.textContent='Show';b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show';b.setAttribute('aria-pressed',show);b.hidden=false};
+  if(i.hidden)b.hidden=true;i.insertAdjacentElement('afterend',b);
+  new MutationObserver(()=>b.hidden=i.hidden).observe(i,{attributes:true,attributeFilter:['hidden']});
+}
