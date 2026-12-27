@@ -1,8 +1,16 @@
 /** Road to EGE 2027: storage for students, results and the teacher view.
- *  New Google Sheet > Extensions > Apps Script > paste this file > change TEACHER_KEY >
- *  Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone) >
+ *  New Google Sheet > Extensions > Apps Script > paste this file > Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone) >
  *  put the web app URL into config.js. */
-const TEACHER_KEY = 'change-me';
+// The first key typed in the teacher view (8 characters or more) becomes the teacher key.
+// To reset it: Project settings > Script properties > delete TEACHER_KEY.
+function keyOk_(key) {
+  const store = PropertiesService.getScriptProperties();
+  const saved = store.getProperty('TEACHER_KEY');
+  if (saved) return key === saved;
+  if (String(key || '').length < 8) return false;
+  store.setProperty('TEACHER_KEY', String(key));
+  return true;
+}
 const HEAD = ['login', 'name', 'created', 'profile', 'state'];
 const WORK = ['id', 'login', 'date', 'type', 'task', 'text', 'self', 'file', 'mime', 'score', 'max', 'comment', 'reviewed'];
 function work_() {
@@ -68,7 +76,7 @@ function doPost(e) {
       if (!s || !s.profile || !s.profile.share || s.profile.share !== q.token) return json_({ error: 'link' });
       return json_({ student: s, work: forStudent(login).map(w => Object.assign(w, { text: '' })) });
     }
-    if (q.key !== TEACHER_KEY || TEACHER_KEY === 'change-me') return json_({ error: 'key' });
+    if (!keyOk_(q.key)) return json_({ error: 'key' });
     if (q.action === 'work') return json_({ work: workList_().map(w => public_(Object.assign(w, { d: w.date }))) });
     if (q.action === 'audio') {
       const w = workList_().filter(x => x.id === q.id)[0];
