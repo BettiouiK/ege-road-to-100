@@ -16,11 +16,12 @@
 </main>
 <script src="config.js"></script><script src="app.js"></script><script src="bank.js"></script><script src="extras.js"></script><script src="drills.js"></script>
 <script type="module">
-const who=store.get('who',''),key=new URLSearchParams(location.search).get('d'),D=DRILLS[key];
+const qs=new URLSearchParams(location.search),as=clean(qs.get('as')),who=as||store.get('who',''),key=qs.get('d'),D=DRILLS[key];
 if(!who||!D){location.replace('./');await new Promise(()=>{})}
-const S=await loadStudent(who).catch(()=>null);
+let S=null;try{if(as&&CFG.API){const r=await api('list',{key:sessionStorage.getItem('tkey')||''});S=(r.students||[]).find(x=>x.login===as)||null}else S=await loadStudent(who)}catch(e){}
 if(!S){location.replace('./');await new Promise(()=>{})}
-$('me').textContent=S.name;$('title').textContent=D.title;$('tip').textContent=D.tip;
+$('me').textContent=S.name;
+if(as){const n=document.querySelector('nav');n.innerHTML='<a href="teacher.html">Teacher view</a>';n.parentNode.insertAdjacentHTML('afterend','<p class="sub">Teacher preview. Your answers are not saved for the student.</p>')}$('title').textContent=D.title;$('tip').textContent=D.tip;
 const state=Object.assign(newState(),S.state||{});state.drill=state.drill||{};const mem=state.drill[key]=state.drill[key]||{};
 const items=drillItems(key),audio=D.kind==='ls'||D.kind==='mc';
 let set=[];
@@ -56,7 +57,7 @@ $('check').onclick=async()=>{
     f.closest('.q').querySelector('.fb').innerHTML=(ok?'<span class="ok">Correct.</span>':`<span class="no">Answer: ${esc(ans[0])}</span>`)+(audio?`<p class="sub">${esc(LISTEN[x.clip].s)}</p>`:'')});
   const d=state.log[day]||(state.log[day]={}),v=d[D.type]||[0,0];d[D.type]=[v[0]+good,v[1]+fields.length];
   $('check').hidden=true;$('next').hidden=false;count();
-  const ok=await saveState(who,state);$('s').textContent=`${good} of ${fields.length}`+(ok?'':' · saved on this device only')};
+  const ok=as?true:await saveState(who,state);$('s').textContent=`${good} of ${fields.length}`+(ok?'':' · saved on this device only')};
 $('next').onclick=()=>{pick();scrollTo(0,0)};
 pick();
 </script></body></html>
