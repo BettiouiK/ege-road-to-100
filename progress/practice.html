@@ -225,7 +225,7 @@ function lr(k,bank){
     const say=()=>{if(!window.speechSynthesis){box.querySelector('.left').textContent='This browser cannot play the audio.';return}
       speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.s);u.lang='en-GB';u.rate=.95;u.onend=u.onerror=end;speechSynthesis.speak(u)};
     au.onended=end;
-    btn.onclick=()=>{if(plays<1)return;plays--;btn.disabled=true;box.querySelector('.left').textContent=plays+(plays===1?' play left':' plays left');au.currentTime=0;au.play().catch(say)}}
+    btn.onclick=()=>{if(plays<1)return;plays--;btn.disabled=true;box.querySelector('.left').textContent=plays+(plays===1?' play left':' plays left');au.currentTime=0;au.playbackRate=i>10?.86:1;au.play().catch(say)}}
   box.querySelector('.check').onclick=e=>{const els=[...box.querySelectorAll('select')],note=e.target.nextElementSibling;
     if(els.some(f=>!f.value)){note.textContent='Answer all three first.';return}
     let good=0;els.forEach(f=>{const ok=f.value===f.dataset.a;good+=ok;f.disabled=true;f.insertAdjacentHTML('afterend',ok?' <span class="ok">✓</span>':` <span class="no">${{T:'True',F:'False',N:'Not stated'}[f.dataset.a]}</span>`)});
