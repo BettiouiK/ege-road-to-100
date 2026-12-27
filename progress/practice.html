@@ -60,7 +60,7 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-top:1px soli
 
 <section id="daily" hidden>
 <div class="card"><h2>Today's 10 minutes</h2>
-<p class="sub">Word formation, verb forms and word choice. Small and often.</p>
+<p class="sub">Word formation, verb forms and word choice. A new set every day. <b id="today"></b></p>
 <div id="daily-q"></div>
 <div class="row noprint"><button class="go" data-check="daily">Check</button><button data-new="daily">Another set</button><span id="daily-s" role="status"></span></div></div>
 </section>
@@ -172,18 +172,115 @@ const DAILY=[
 ["Word choice","We had a great {view*/sight/look} from the window.",""],
 ["Word choice","He gave me a {piece*/part/item} of advice.",""],
 ["Word choice","Please {remind*/remember/recall} me to buy milk.",""],
-["Word choice","The {journey*/travel/way} to the coast took five hours.",""]
+["Word choice","The {journey*/travel/way} to the coast took five hours.",""],
+["Word formation", "The team celebrated their [victory]. (WIN)", ""],
+["Word formation", "She is a very [creative] designer. (CREATE)", ""],
+["Word formation", "There was a [noticeable] change in his behaviour. (NOTICE)", ""],
+["Word formation", "We were amazed by the [beauty] of the mountains. (BEAUTIFUL)", ""],
+["Word formation", "He made a quick [decision]. (DECIDE)", ""],
+["Word formation", "The museum has a large [collection] of coins. (COLLECT)", ""],
+["Word formation", "It is [dangerous] to swim here. (DANGER)", ""],
+["Word formation", "The doctor gave me some useful [advice]. (ADVISE)", ""],
+["Word formation", "[Luckily], nobody was hurt. (LUCK)", ""],
+["Word formation", "Her [performance] was excellent. (PERFORM)", ""],
+["Word formation", "The exam was [surprisingly] easy. (SURPRISE)", ""],
+["Word formation", "Online learning is very [convenient] for many people. (CONVENIENCE)", ""],
+["Word formation", "He is [responsible] for the school website. (RESPONSIBILITY)", ""],
+["Word formation", "Regular exercise improves your [strength]. (STRONG)", ""],
+["Word formation", "The hotel staff were friendly and [helpful]. (HELP)", ""],
+["Word formation", "[Pollution] is a serious problem in big cities. (POLLUTE)", ""],
+["Word formation", "They received an [invitation] to the party. (INVITE)", ""],
+["Word formation", "Teenagers want more [independence]. (INDEPENDENT)", ""],
+["Word formation", "The story sounds [unbelievable]. (BELIEVE)", ""],
+["Word formation", "We had a [wonderful] holiday. (WONDER)", ""],
+["Word formation", "The [government] has announced a new plan. (GOVERN)", ""],
+["Word formation", "She spoke very [politely] to the old man. (POLITE)", ""],
+["Word formation", "His [knowledge] of history is impressive. (KNOW)", ""],
+["Word formation", "This method is more [effective] than the old one. (EFFECT)", ""],
+["Word formation", "The [arrival] of the train was delayed. (ARRIVE)", ""],
+["Word formation", "Don't be so [impatient]; wait your turn. (PATIENT)", ""],
+["Word formation", "The city centre has many [historical] buildings. (HISTORY)", ""],
+["Word formation", "Their [friendship] began at school. (FRIEND)", ""],
+["Word formation", "We need a [solution] to this problem. (SOLVE)", ""],
+["Word formation", "The child watched with great [curiosity]. (CURIOUS)", ""],
+["Verb forms", "She [has lived|has been living] in Kazan since 2020. (LIVE)", ""],
+["Verb forms", "When we arrived, the film [had already started]. (ALREADY / START)", ""],
+["Verb forms", "This time tomorrow I [will be flying|'ll be flying] to Sochi. (FLY)", ""],
+["Verb forms", "The letter [was sent] yesterday. (SEND)", ""],
+["Verb forms", "He is the [best] player in our team. (GOOD)", ""],
+["Verb forms", "My sister is [taller] than me now. (TALL)", ""],
+["Verb forms", "These [women] work at our school. (WOMAN)", ""],
+["Verb forms", "I wish I [had] more free time. (HAVE)", ""],
+["Verb forms", "If I had studied harder, I [would have passed] the test. (PASS)", ""],
+["Verb forms", "The new school [is being built] at the moment. (BUILD)", ""],
+["Verb forms", "Brush your [teeth] twice a day. (TOOTH)", ""],
+["Verb forms", "He lives on the [third] floor. (THREE)", ""],
+["Verb forms", "She said she [would help] me the next day. (HELP)", ""],
+["Verb forms", "English [is spoken] all over the world. (SPEAK)", ""],
+["Verb forms", "By next June we [will have finished] the course. (FINISH)", ""],
+["Verb forms", "It was the [worst] day of the week. (BAD)", ""],
+["Verb forms", "Listen! Somebody [is playing|'s playing] the violin. (PLAY)", ""],
+["Verb forms", "I [saw] that film last weekend. (SEE)", ""],
+["Verb forms", "The keys [have been found]; here they are. (FIND)", ""],
+["Verb forms", "If you heat ice, it [melts]. (MELT)", ""],
+["Verb forms", "We [were having] dinner when he called. (HAVE)", ""],
+["Verb forms", "This book is [more interesting] than that one. (INTERESTING)", ""],
+["Verb forms", "They [have never been] to Japan. (NEVER / BE)", ""],
+["Verb forms", "The window [was broken] by the storm. (BREAK)", ""],
+["Verb forms", "The [mice] ran under the table. (MOUSE)", ""],
+["Verb forms", "Please give [them] these tickets; they are waiting. (THEY)", ""],
+["Verb forms", "Is this bag [yours]? I have mine. (YOU)", ""],
+["Verb forms", "She taught [herself] to cook. (SHE)", ""],
+["Verb forms", "[Fewer] people read paper newspapers today. (FEW)", ""],
+["Verb forms", "He [doesn't like|does not like] getting up early. (NOT LIKE)", ""],
+["Word choice", "I can't {afford*/allow/effort} a new laptop.", ""],
+["Word choice", "She {made*/did/took} a mistake in the date.", ""],
+["Word choice", "He {does*/makes/takes} his homework after dinner.", ""],
+["Word choice", "Could you {tell*/say/speak} me the way to the station?", ""],
+["Word choice", "What did she {say*/tell/talk} about the trip?", ""],
+["Word choice", "This jacket really {suits*/fits/matches} you: the colour is perfect.", ""],
+["Word choice", "The shoes don't {fit*/suit/match} me; they are too small.", ""],
+["Word choice", "We {spent*/passed/wasted} a lovely weekend in the country.", ""],
+["Word choice", "He {earns*/wins/gains} a good salary.", ""],
+["Word choice", "Our team {won*/earned/beat} the match.", ""],
+["Word choice", "They {beat*/won/gained} the other team easily.", ""],
+["Word choice", "She {borrowed*/lent/loaned} a book from the library.", ""],
+["Word choice", "The {damage*/harm/injury} to the building was serious.", ""],
+["Word choice", "The footballer has a knee {injury*/damage/harm}.", ""],
+["Word choice", "I'm looking forward to {hearing*/hear/listen} from you.", ""],
+["Word choice", "He {apologised*/excused/sorry} for being late.", ""],
+["Word choice", "The teacher {explained*/described/told} the rule to us.", ""],
+["Word choice", "There is not much {room*/place/space of} for a sofa here.", ""],
+["Word choice", "It's {typical*/usual/ordinary} of him to forget.", ""],
+["Word choice", "She has a part-time {job*/work/profession}.", ""],
+["Word choice", "The {scenery*/scene/view of} in the Altai is breathtaking.", ""],
+["Word choice", "I {suggested*/offered/proposed me} going by train.", ""],
+["Word choice", "He {offered*/suggested/advised} to carry my suitcase.", ""],
+["Word choice", "The film was so {boring*/bored/bore} that we left.", ""],
+["Word choice", "I was {interested*/interesting/interest} in the lecture.", ""],
+["Word choice", "We {reached*/arrived/got} the village at noon.", ""],
+["Word choice", "Exercise has a good {effect*/affect/influence in} on health.", ""],
+["Word choice", "He didn't {mention*/remind/notice to} the price.", ""],
+["Word choice", "Please {raise*/rise/arise} your hand.", ""],
+["Word choice", "The sun {rises*/raises/grows} in the east.", ""]
 ];
 
 const own=()=>store.get('pr-own',[]);
 const bank=n=>n==='warm'?WARM.concat(own().map(s=>["Your mistakes",s,""])):DAILY;
-const sets={};
+const sets={},skip={warm:0,daily:0};
+const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const seeded=(a,seed)=>{let x=seed%2147483646+1;const r=()=>(x=x*48271%2147483647)/2147483647;a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function pick(n){
-  const mem=store.get('pr-mem',{}),now=Date.now(),size=n==='warm'?8:12;
-  const all=bank(n).map(q=>({q,m:mem[q[1]]}));
-  const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  const due=mix(all.filter(x=>x.m&&x.m.due<=now&&x.m.box<3)),fresh=mix(all.filter(x=>!x.m)),later=all.filter(x=>x.m&&x.m.due>now).sort((a,b)=>a.m.due-b.m.due);
-  sets[n]=due.concat(fresh,later).slice(0,size).map(x=>x.q);
+  if(n==='daily'){
+    /* the whole bank goes round once before anything repeats */
+    const size=10,per=Math.floor(DAILY.length/size),k=dayNo()+skip.daily,round=seeded(DAILY,Math.floor(k/per)+7);
+    sets[n]=round.slice((k%per)*size,(k%per)*size+size);
+  }else{
+    const mem=store.get('pr-mem',{}),now=Date.now();
+    const all=seeded(bank(n),dayNo()*31+skip.warm).map(q=>({q,m:mem[q[1]]}));
+    const due=all.filter(x=>x.m&&x.m.due<=now&&x.m.box<3),fresh=all.filter(x=>!x.m),later=all.filter(x=>x.m&&x.m.due>now).sort((a,b)=>a.m.due-b.m.due);
+    sets[n]=due.concat(fresh,later).slice(0,8).map(x=>x.q);
+  }
   render(n);
 }
 function render(n){
@@ -207,12 +304,13 @@ function check(n){
   store.set('pr-mem',mem);$(n+'-s').textContent=`${good} of ${els.length}`;
 }
 document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>check(b.dataset.check));
-document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>pick(b.dataset.new));
+document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{skip[b.dataset.new]++;pick(b.dataset.new)});
 $('addown').onclick=()=>{const v=$('own').value.trim();if(!/\[[^\]]+\]/.test(v)){$('own-s').textContent='Put the answer in [square brackets].';return}
   store.set('pr-own',own().concat(v));$('own').value='';$('own-s').textContent='Added. It will appear in the next sets.'};
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==t)};
 pick('warm');pick('daily');
+$('today').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 
 /* speaking */
 const SP=[
