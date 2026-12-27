@@ -13,9 +13,11 @@
 <h1>Practice <span style="background:linear-gradient(90deg,#22d3ee,#8b6cff,#ff5ca8);-webkit-background-clip:text;background-clip:text;color:transparent">room</span></h1>
 <p class="sub" id="sync">Every answer here updates your progress page.</p>
 </header>
+<div id="week"></div>
 <nav id="tabs">
 <button data-t="warm" class="on">5-minute warm-up</button>
 <button data-t="daily">10 minutes a day</button>
+<button data-t="lr">Listening &amp; reading</button>
 <button data-t="speak">Speaking trainer</button>
 <button data-t="write">Writing check</button>
 </nav>
@@ -30,10 +32,13 @@
 
 <section id="daily" hidden>
 <div class="card"><h2>Today's 10 minutes</h2>
-<p class="sub">Word formation, verb forms and word choice. Every day: 5 new tasks and up to 5 from earlier days. New tasks left: <b id="left"></b>. <b id="today"></b></p>
+<p class="sub">Word formation, verb forms and word choice. Every day: 5 new tasks, more of your weak spot, and up to 5 from earlier days. New tasks left: <b id="left"></b>. <b id="today"></b></p>
 <div id="daily-q"></div>
 <div class="row noprint"><button class="go" data-check="daily">Check</button><button data-new="daily">Another set</button><span id="daily-s" role="status"></span></div></div>
 </section>
+
+<section id="lr" hidden><div class="card"><h2>Listening of the week</h2><p class="sub">Play it twice, as in the exam. Then decide: True, False or Not stated.</p><div id="ls-box"></div></div>
+<div class="card"><h2>Reading of the week</h2><div id="rd-box"></div></div></section>
 
 <section id="speak" hidden>
 <div class="card"><h2>Speaking under exam conditions</h2>
@@ -46,6 +51,7 @@
 <div class="tg" id="sphase">Ready</div><div class="clock" id="sclock">0:00</div>
 <div class="row"><button class="go" id="sstart">Start</button><button id="sstop" disabled>Stop the attempt</button></div>
 <div id="srec"></div></div>
+<div class="card"><h2>Sent to your teacher</h2><div id="sp-work"></div></div>
 </section>
 
 <section id="write" hidden>
@@ -57,11 +63,12 @@
 <table id="wcrit"></table>
 <p><b id="wsum"></b></p>
 <label for="wfix">Two or three changes for the rewrite</label><textarea id="wfix" rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
-<div class="row noprint"><button class="go" id="wsave">Save my score</button><button onclick="print()">Print or save as PDF</button><span id="wsaved" role="status"></span></div></div>
+<div class="row noprint"><button class="go" id="wsend">Send to my teacher</button><button id="wsave">Save without sending</button><button onclick="print()">Print or save as PDF</button><span id="wsaved" role="status"></span></div></div>
+<div class="card noprint"><h2>Sent to your teacher</h2><div id="w-work"></div></div>
 </section>
 
 </main>
-<script src="config.js"></script><script src="app.js"></script><script src="bank.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="bank.js"></script><script src="extras.js"></script>
 <script type="module">
 const who=store.get('who','');
 if(!who)location.replace('./');
@@ -69,7 +76,12 @@ const S=await loadStudent(who).catch(()=>null);
 if(!S){store.del('who');location.replace('./');await new Promise(()=>{})}
 $('me').textContent=S.name;
 const state=Object.assign(newState(),S.state||{});
-async function save(){const ok=await saveState(who,state);$('sync').textContent=ok?'Every answer here updates your progress page.':'No connection: saved on this device, it will be sent later.'}
+let work=[];
+const refresh=()=>{$('week').innerHTML=weekHTML(weekPlan(S.profile,state,work));
+  const list=f=>work.filter(f).slice().reverse().map(w=>`<div class="work"><b>${esc(NAME[w.type])}${w.task?' · task '+esc(w.task):''}</b> <small>${esc(w.d)}</small><br>${w.reviewed?`<span class="ok">${esc(w.score)} of ${esc(w.max)}</span>${w.comment?`<div class="fbk">${esc(w.comment)}</div>`:''}`:'<small>Waiting for your teacher.</small>'}</div>`).join('')||'<p class="sub">Nothing yet.</p>';
+  $('w-work').innerHTML=list(w=>w.type!=='sp');$('sp-work').innerHTML=list(w=>w.type==='sp')};
+const loadWork=async()=>{try{work=(await api('mywork',{login:who})).work||[]}catch(e){}refresh()};
+async function save(){refresh();const ok=await saveState(who,state);$('sync').textContent=ok?'Every answer here updates your progress page.':'No connection: saved on this device, it will be sent later.'}
 const bank=n=>n==='warm'?WARM.concat((S.profile.own||[]).map(s=>["Your mistakes",s,""])):DAILY;
 const K=q=>hash(q[1]);
 const typeOf=q=>q[0]==='Word formation'?'wf':q[1].includes('{')?'wc':'vf';
@@ -86,7 +98,9 @@ function pick(n){
     if(!day||day.date!==today()){
       /* 5 new tasks plus up to 5 that are due again, mistakes first */
       const due=DAILY.filter(q=>{const m=mem[K(q)];return m&&m[0]<3&&m[1]<=dayNo()}).sort((a,b)=>mem[K(a)][0]-mem[K(b)][0]||mem[K(a)][1]-mem[K(b)][1]).slice(0,5);
-      day=null;day={date:today(),ids:fresh().slice(0,5).concat(due).map(K)};
+      day=null;const pool=fresh(),f=focusType(S.profile,state,work);
+      const weak=f?pool.filter(q=>typeOf(q)===f).slice(0,3):[];
+      day={date:today(),ids:weak.concat(pool.filter(q=>!weak.includes(q))).slice(0,5).concat(due).map(K)};
       state.day=day;store.set('st:'+who,state);
     }
     sets[n]=(skip.daily?fresh().slice((skip.daily-1)*5,skip.daily*5):day.ids.map(k=>byKey.get(k)).filter(Boolean));
@@ -125,7 +139,7 @@ document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>check(b.datas
 document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{skip[b.dataset.new]++;pick(b.dataset.new)});
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==t)};
-pick('warm');pick('daily');
+pick('warm');
 $('today').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'});
 
 /* speaking */
@@ -153,7 +167,11 @@ $('sstart').onclick=async()=>{
   const chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:rec.mimeType});if(!blob.size)return;
     const url=URL.createObjectURL(blob),day=new Date().toISOString().slice(0,10),ext=rec.mimeType.includes('mp4')?'m4a':'webm';
-    $('srec').insertAdjacentHTML('afterbegin',`<div class="q"><div class="tg">Task ${num} · ${day}</div><audio controls src="${url}"></audio> <a download="task${num}-${day}.${ext}" href="${url}">Download</a></div>`)};
+    $('srec').insertAdjacentHTML('afterbegin',`<div class="q"><div class="tg">Task ${num} · ${day}</div><audio controls src="${url}"></audio> <a download="task${num}-${day}.${ext}" href="${url}">Download</a> <button class="go send">Send to my teacher</button> <span role="status"></span></div>`);
+      const box=$('srec').firstElementChild,btn=box.querySelector('.send'),note=box.querySelector('[role=status]');
+      btn.onclick=()=>{btn.disabled=true;note.textContent='Sending…';const fr=new FileReader();fr.onload=async()=>{
+        try{const x=await api('submit',{login:who,type:'sp',task:String(num),text:'',mime:blob.type,audio:fr.result.split(',')[1]});if(x.error)throw 0;note.textContent='Sent.';loadWork()}
+        catch(e){note.textContent='Not sent. Download the file and try again later.';btn.disabled=false}};fr.readAsDataURL(blob)}};
   let i=0;
   const step=()=>{
     if(stopped)return;
@@ -181,8 +199,38 @@ function count(){const n=($('wtext').value.trim().match(/\S+/g)||[]).length,t=$(
   $('wcount').textContent=`${n} words · target ${lo}–${max}`+(n&&n<min?` · under ${min}: the task scores 0`:n>cap?` · over ${cap}: only the first ${max} words are marked`:'')}
 $('wtype').onchange=crit;$('wcrit').onchange=total;$('wtext').oninput=count;crit();
 
-$('wsave').onclick=()=>{const s=[...$('wcrit').querySelectorAll('select')],words=($('wtext').value.trim().match(/\S+/g)||[]).length;
-  if(!words){$('wsaved').textContent='Paste your text first.';return}
-  const max=s.reduce((a,x)=>a+ +x.dataset.m,0),got=+s[0].value===0||words<($('wtype').value==='37'?90:180)?0:s.reduce((a,x)=>a+ +x.value,0);
-  state.writing=state.writing.concat({d:today(),t:$('wtype').value,got,max,words}).slice(-60);save();$('wsaved').textContent=`Saved: ${got} of ${max}.`};
+const scored=()=>{const s=[...$('wcrit').querySelectorAll('select')],words=($('wtext').value.trim().match(/\S+/g)||[]).length,t=$('wtype').value;
+  const max=s.reduce((a,x)=>a+ +x.dataset.m,0),got=+s[0].value===0||words<(t==='37'?90:180)?0:s.reduce((a,x)=>a+ +x.value,0);return {t,got,max,words}};
+const keep=(x,id)=>{state.writing=state.writing.concat({d:today(),...x,id}).slice(-60);save()};
+$('wsave').onclick=()=>{const x=scored();if(!x.words){$('wsaved').textContent='Paste your text first.';return}
+  keep(x,'self'+Date.now().toString(36));$('wsaved').textContent=`Saved: ${x.got} of ${x.max}.`};
+$('wsend').onclick=async()=>{const x=scored(),text=$('wtext').value.trim();if(!x.words){$('wsaved').textContent='Paste your text first.';return}
+  $('wsend').disabled=true;$('wsaved').textContent='Sending…';
+  try{const a=await api('submit',{login:who,type:'w'+x.t,task:'',text:text.slice(0,20000),self:`${x.got} of ${x.max}`});if(a.error)throw 0;keep(x,a.id);$('wsaved').textContent='Sent to your teacher.';await loadWork()}
+  catch(e){$('wsaved').textContent='Not sent. Check the connection and try again.'}$('wsend').disabled=false};
+
+/* weekly listening and reading: one new pair opens every Monday */
+function lr(k,bank){
+  state.done=state.done||{};
+  const open=Math.min(bank.length,weekNo()+1);let i=0;while(i<open&&state.done[k+i])i++;
+  const box=$(k+'-box');
+  if(i>=open){box.innerHTML=`<p class="sub">All done. ${open<bank.length?'The next one opens on Monday.':'You have finished the whole set.'}</p>`;return}
+  const x=bank[i];
+  box.innerHTML=`<b>${esc(x.t)}</b> <small>· ${i+1} of ${bank.length}</small>${k==='ls'?`<div class="row"><button class="go play">▶ Play</button><span class="left">2 plays left</span></div><audio preload="auto" src="audio/ls${i+1}.mp3"></audio>`:`<p class="task">${esc(x.s)}</p>`}
+   ${x.q.map(([s,a],n)=>`<div class="q">${n+1}. ${esc(s)}<br><select data-a="${a}" aria-label="statement ${n+1}"><option value=""></option><option value="T">True</option><option value="F">False</option><option value="N">Not stated</option></select></div>`).join('')}
+   <div class="row"><button class="go check">Check</button><span role="status"></span></div>`;
+  if(k==='ls'){let plays=2;const btn=box.querySelector('.play'),au=box.querySelector('audio');
+    const end=()=>{btn.disabled=plays<1};
+    /* a studio recording if there is one, otherwise the voice built into the browser */
+    const say=()=>{if(!window.speechSynthesis){box.querySelector('.left').textContent='This browser cannot play the audio.';return}
+      speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x.s);u.lang='en-GB';u.rate=.95;u.onend=u.onerror=end;speechSynthesis.speak(u)};
+    au.onended=end;
+    btn.onclick=()=>{if(plays<1)return;plays--;btn.disabled=true;box.querySelector('.left').textContent=plays+(plays===1?' play left':' plays left');au.currentTime=0;au.play().catch(say)}}
+  box.querySelector('.check').onclick=e=>{const els=[...box.querySelectorAll('select')],note=e.target.nextElementSibling;
+    if(els.some(f=>!f.value)){note.textContent='Answer all three first.';return}
+    let good=0;els.forEach(f=>{const ok=f.value===f.dataset.a;good+=ok;f.disabled=true;f.insertAdjacentHTML('afterend',ok?' <span class="ok">✓</span>':` <span class="no">${{T:'True',F:'False',N:'Not stated'}[f.dataset.a]}</span>`)});
+    e.target.disabled=true;note.textContent=`${good} of 3`;if(k==='ls')box.insertAdjacentHTML('beforeend',`<p class="sub task">${esc(x.s)}</p>`);
+    state.done[k+i]=good;log(k,good,3);save()};
+}
+await loadWork();pick('daily');lr('ls',LISTEN);lr('rd',READ);
 </script></body></html>

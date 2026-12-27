@@ -4,6 +4,24 @@
  *  put the web app URL into config.js. */
 const TEACHER_KEY = 'change-me';
 const HEAD = ['login', 'name', 'created', 'profile', 'state'];
+const WORK = ['id', 'login', 'date', 'type', 'task', 'text', 'self', 'file', 'mime', 'score', 'max', 'comment', 'reviewed'];
+function work_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('work');
+  if (!sh) { sh = ss.insertSheet('work'); sh.appendRow(WORK); sh.setFrozenRows(1); sh.getRange('A:M').setNumberFormat('@'); }
+  return sh;
+}
+function workList_() {
+  return work_().getDataRange().getValues().slice(1).map(r => {
+    const o = {}; WORK.forEach((k, i) => o[k] = String(r[i])); return o;
+  });
+}
+function folder_() {
+  const it = DriveApp.getFoldersByName('EGE speaking recordings');
+  return it.hasNext() ? it.next() : DriveApp.createFolder('EGE speaking recordings');
+}
+const safe_ = s => String(s || '').replace(/^[=+@-]/, ' $&');
+const public_ = w => { const o = Object.assign({}, w); delete o.file; return o; };
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName('students');
@@ -29,7 +47,41 @@ function doPost(e) {
       sh.getRange(at + 1, 5).setValue(v);
       return json_({ ok: 1 });
     }
+    if (q.action === 'submit') {
+      if (at < 0) return json_({ error: 'unknown' });
+      if (['w37', 'w38', 'sp'].indexOf(q.type) < 0) return json_({ error: 'type' });
+      const today = Utilities.formatDate(new Date(), 'Europe/Moscow', 'yyyy-MM-dd');
+      if (workList_().filter(w => w.login === login && w.date === today).length >= 20) return json_({ error: 'limit' });
+      const id = Utilities.getUuid();
+      let file = '';
+      if (q.audio) {
+        if (q.audio.length > 8000000) return json_({ error: 'too long' });
+        file = folder_().createFile(Utilities.newBlob(Utilities.base64Decode(q.audio), q.mime, login + '-' + today + '-task' + q.task)).getId();
+      }
+      work_().appendRow([id, login, today, q.type, safe_(q.task), safe_(String(q.text || '').slice(0, 20000)), safe_(q.self), file, safe_(q.mime), '', '', '', '']);
+      return json_({ ok: 1, id: id });
+    }
+    const forStudent = who => workList_().filter(w => w.login === who).map(w => public_(Object.assign(w, { d: w.date })));
+    if (q.action === 'mywork') return json_({ work: at < 0 ? [] : forStudent(login) });
+    if (q.action === 'parent') {
+      const s = at < 0 ? null : student(rows[at]);
+      if (!s || !s.profile || !s.profile.share || s.profile.share !== q.token) return json_({ error: 'link' });
+      return json_({ student: s, work: forStudent(login).map(w => Object.assign(w, { text: '' })) });
+    }
     if (q.key !== TEACHER_KEY || TEACHER_KEY === 'change-me') return json_({ error: 'key' });
+    if (q.action === 'work') return json_({ work: workList_().map(w => public_(Object.assign(w, { d: w.date }))) });
+    if (q.action === 'audio') {
+      const w = workList_().filter(x => x.id === q.id)[0];
+      return json_(w && w.file ? { audio: Utilities.base64Encode(DriveApp.getFileById(w.file).getBlob().getBytes()) } : { error: 'unknown' });
+    }
+    if (q.action === 'review') {
+      const sh2 = work_(), all = sh2.getDataRange().getValues();
+      for (let i = 1; i < all.length; i++) if (String(all[i][0]) === q.id) {
+        sh2.getRange(i + 1, 10, 1, 4).setValues([[Number(q.score), Number(q.max), safe_(String(q.comment || '').slice(0, 3000)), Utilities.formatDate(new Date(), 'Europe/Moscow', 'yyyy-MM-dd')]]);
+        return json_({ ok: 1 });
+      }
+      return json_({ error: 'unknown' });
+    }
     if (q.action === 'list') return json_({ students: rows.slice(1).map(student) });
     if (q.action === 'put') {
       if (!/^[a-z0-9а-яё._-]{2,30}$/.test(login)) return json_({ error: 'login' });

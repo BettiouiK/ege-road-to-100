@@ -85,3 +85,5 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-top:1px s
 .note{border-color:var(--Speaking);margin-bottom:14px}.st{cursor:pointer}.st:hover td{background:#ffffff0c}
 [hidden]{display:none!important}
 @media print{body{background:#fff;color:#000}body:before{display:none}.top,#tabs,.noprint,header{display:none!important}.card{background:none;border:0}textarea{border:0;color:#000;background:#fff}}
+.week ul{list-style:none;margin-top:10px}.week li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}.week li u{flex-basis:100%;height:5px;border-radius:5px;background:var(--line)}.week li i{display:block;height:5px;border-radius:5px;background:linear-gradient(90deg,#22d3ee,#8b6cff,#ff5ca8)}
+.fbk{white-space:pre-wrap;border-left:3px solid var(--Grammar);padding-left:10px;margin-top:6px}.work{padding:12px 0;border-top:1px solid var(--line)}.work .txt{white-space:pre-wrap;max-height:260px;overflow:auto;background:var(--bg);border-radius:10px;padding:10px;margin:8px 0}audio{width:100%;margin:8px 0}

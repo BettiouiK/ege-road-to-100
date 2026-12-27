@@ -8,13 +8,20 @@
 </head><body><main>
 <div class="top"><nav><a class="on" href="teacher.html">Teacher view</a><a href="./">Student page</a></nav><span id="msg" role="status"></span></div>
 <h1 style="font-size:clamp(28px,5vw,46px)">Your <span>students</span></h1>
+<div class="card note" id="inbox" hidden></div>
 <div class="card note" id="local" hidden><b>Class storage is not connected yet.</b> This page shows only what was saved in this browser. Once the storage is connected, results from every student's phone appear here.</div>
 <div class="card login" id="gate" hidden><form id="gf"><label for="key">Teacher key</label><input id="key" type="password" autocomplete="current-password"><button class="go">Open</button></form></div>
 <div id="page" hidden>
  <div class="card" style="overflow-x:auto;margin-top:14px"><table id="tb"></table></div>
  <div class="card" style="margin-top:14px"><b>Add a student</b><div class="row"><input id="a-name" placeholder="Name"><input id="a-login" placeholder="Login you will give"><button class="go" id="a-add">Add</button><button id="csv">Download the table (CSV)</button></div><small>A login is 2–30 letters or digits. Add a number so that it is hard to guess, for example masha47.</small></div>
  <div id="det" hidden>
-  <h2 id="d-name"></h2><p class="sub"><a id="d-open" target="_blank">Open this student's page →</a></p>
+  <h2 id="d-name"></h2><p class="sub"><a id="d-open" target="_blank" rel="opener">Open this student's page →</a></p>
+  <div class="row" style="margin:0 0 14px"><button id="d-parent">Copy the family link</button><input id="d-link" class="f" readonly hidden></div>
+  <div class="card" style="margin-bottom:14px"><b style="color:var(--Speaking)">Work to mark</b><div id="d-work"></div></div>
+  <div id="d-week"></div>
+  <div class="card" style="margin:14px 0"><b>Your own assignment for this week</b><p class="sub">Without it the site builds one from the weak spots. Zero means not included.</p>
+   <div class="row"><label>Daily tasks <input id="g-all" type="number" min="0" style="width:90px"></label><label>Extra on one type <input id="g-focus" type="number" min="0" style="width:90px"></label><label>Type <select id="g-type"><option value="">—</option><option value="vf">Verb forms</option><option value="wf">Word formation</option><option value="wc">Word choice</option></select></label><label>Listening <input id="g-ls" type="number" min="0" max="3" style="width:80px"></label><label>Reading <input id="g-rd" type="number" min="0" max="3" style="width:80px"></label><label>Email <input id="g-w37" type="number" min="0" max="3" style="width:80px"></label><label>Report <input id="g-w38" type="number" min="0" max="3" style="width:80px"></label><label>Speaking <input id="g-sp" type="number" min="0" max="8" style="width:80px"></label></div>
+   <input class="f" id="g-note" placeholder="A note to the student" style="margin-top:8px"><div class="row"><button class="go" id="g-save">Set for this week</button><button id="g-auto">Back to automatic</button></div></div>
   <div class="types" id="d-types"></div>
   <div class="an" style="margin-top:14px">
    <div class="card"><b style="color:var(--Speaking)">Most missed in practice</b><ul id="d-miss"></ul><small>Writing self-checks</small><ul id="d-wr"></ul></div>
@@ -28,7 +35,7 @@
 </main>
 <script src="config.js"></script><script src="app.js"></script><script src="bank.js"></script>
 <script type="module">
-let list=[],sel=null,key=sessionStorage.getItem('tkey')||'';
+let list=[],work=[],sel=null,key=sessionStorage.getItem('tkey')||'';
 const texts=new Map(WARM.concat(DAILY).map(q=>[hash(q[1]),q[1]]));
 const show=q=>q.replace(/\[([^\]|]+)[^\]]*\]/,'«$1»').replace(/\{([^}]+)\}/,(_,o)=>'«'+o.split('/').find(x=>x.endsWith('*')).slice(0,-1)+'»');
 const say=t=>{$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',5000)};
@@ -36,17 +43,23 @@ async function load(){
  if(CFG.API){const r=await api('list',{key});if(r.error)return false;list=r.students;
   if(!list.some(s=>s.login==='student1')){const profile=await getJSON('data.json');const x=await api('put',{key,login:'student1',name:'Student 1',profile});if(!x.error)list.unshift({login:'student1',name:'Student 1',profile,state:null})}}
  else{const all=store.get('students',{});list=await Promise.all([...new Set(['student1',...Object.keys(all)])].map(localStudent))}
+ work=(await api('work',{key})).work||[];
  const course=await getJSON('course.json');list.forEach(s=>s.profile=s.profile||structuredClone(course));
  $('gate').hidden=true;$('page').hidden=false;table();if(sel)detail(sel);return true}
 async function put(s){
  if(CFG.API){const r=await api('put',{key,login:s.login,name:s.name,profile:s.profile});if(r.error)throw new Error(r.error)}
  else{const all=store.get('students',{});all[s.login]={name:s.name,profile:s.profile};store.set('students',all)}}
-const rows=()=>list.map(s=>{const p=practiceStats(s.state),w=weakest(p);return {s,p,w,cells:[s.name,s.login,p.last||'–',p.streak,p.days,p.answered,...['vf','wf','wc'].map(k=>{const t=p.types[k];return t.n?pct(t.c,t.n)+'%':'–'}),w?`${w[0]} ${w[1]}%`:'–']}});
+const mine=l=>work.filter(w=>w.login===l);
+const rows=()=>list.map(s=>{const p=practiceStats(s.state,mine(s.login)),w=weakest(p);return {s,p,w,cells:[s.name,s.login,p.last||'–',p.streak,p.days,p.answered,...['vf','wf','wc'].map(k=>{const t=p.types[k];return t.n?pct(t.c,t.n)+'%':'–'}),w?`${w[0]} ${w[1]}%`:'–']}});
 const HEAD=['Student','Login','Last practice','Streak','Days','Tasks','Verbs','Word form.','Word choice','Weakest'];
-function table(){$('tb').innerHTML='<tr>'+HEAD.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows().map(r=>`<tr class="st" data-l="${esc(r.s.login)}" tabindex="0">${r.cells.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}
+function inbox(){const n=work.filter(w=>!w.reviewed);$('inbox').hidden=!n.length;
+ $('inbox').innerHTML=`<b>${n.length} waiting for your mark:</b> `+[...new Set(n.map(w=>w.login))].map(l=>`<button data-l="${esc(l)}">${esc(list.find(s=>s.login===l)?.name||l)}</button>`).join(' ')}
+$('inbox').onclick=e=>{const b=e.target.closest('button');if(b){detail(b.dataset.l);$('det').scrollIntoView({behavior:'smooth'})}};
+function table(){inbox();$('tb').innerHTML='<tr>'+HEAD.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows().map(r=>`<tr class="st" data-l="${esc(r.s.login)}" tabindex="0">${r.cells.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}
 function detail(login){
- const s=list.find(x=>x.login===login);if(!s)return;sel=login;const p=practiceStats(s.state),D=s.profile,st=s.state||newState();
+ const s=list.find(x=>x.login===login);if(!s)return;sel=login;const p=practiceStats(s.state,mine(login)),D=s.profile,st=s.state||newState();
  $('det').hidden=false;$('d-name').textContent=s.name;$('d-open').href='./?as='+encodeURIComponent(login);
+ weekBox(s);workBox(login);$('d-link').hidden=true;
  $('d-types').innerHTML=TYPES.map(([k,n,task,col])=>{const o=p.types[k],[tt,tc]=trendTag(o);return `<div class="card"><b style="color:${col}">${n}</b><div class="num" style="color:${col}">${k==='sp'?o.n:o.n?pct(o.c,o.n)+'%':'–'}</div><small>${k==='sp'?'timed attempts':o.c+' of '+o.n+' · task '+task}</small>${k==='sp'?'':`<br><span class="tag" style="color:${tc}">${tt}</span>`}</div>`}).join('');
  const miss=Object.entries(st.mem||{}).filter(([h,m])=>m[2]&&texts.has(h)).sort((a,b)=>b[1][2]-a[1][2]).slice(0,8);
  $('d-miss').innerHTML=miss.map(([h,m])=>`<li>${esc(show(texts.get(h)))} <small>· missed ${m[2]}×</small></li>`).join('')||'<li><small>Nothing yet.</small></li>';
@@ -60,6 +73,25 @@ function detail(login){
  $('pb').value=[...(a?.focus||[]).map(x=>x[0]),...(w?[`${w[0]}: ${w[1]}% in practice`]:[])].map(x=>'• '+x).join('\n');
  $('pn').value=(a?.focus||[]).map(x=>'• '+x[1]).join('\n')}
 const cur=()=>list.find(x=>x.login===sel);
+function weekBox(s){const w=weekPlan(s.profile,s.state,mine(s.login));$('d-week').innerHTML=weekHTML(w);
+ const own=s.profile.task?.week===monday()?s.profile.task:null;
+ for(const [k] of GOALS)$('g-'+k).value=own?own.goals[k]||0:w.rows.find(r=>r.k===k)?.need||0;
+ $('g-type').value=w.focus||'';$('g-note').value=own?.note||''}
+function workBox(login){const all=mine(login).slice().sort((a,b)=>(!!a.reviewed-!!b.reviewed)||b.d.localeCompare(a.d)).slice(0,12);
+ $('d-work').innerHTML=all.map(w=>{const max=w.type==='sp'?MAX['sp'+w.task]:MAX[w.type];return `<div class="work" data-id="${esc(w.id)}"><b>${esc(NAME[w.type])}${w.task?' · task '+esc(w.task):''}</b> <small>${esc(w.d)}${w.self?' · own score '+esc(w.self):''}${w.reviewed?' · marked':' · new'}</small>
+  ${w.type==='sp'?`<div class="row"><button class="hear">▶ Load the recording</button></div><div class="au"></div>`:`<div class="txt">${esc(w.text)}</div>`}
+  <div class="row"><input class="sc" type="number" min="0" max="${max}" value="${esc(w.score??'')}" style="width:90px" aria-label="Score"> of ${max}</div><textarea class="cm" rows="3" placeholder="Comment: two or three things to change" style="margin-top:8px">${esc(w.comment||'')}</textarea><div class="row"><button class="go mark" data-max="${max}">Send the mark</button></div></div>`}).join('')||'<p class="sub">Nothing sent yet.</p>'}
+$('d-work').onclick=async e=>{const box=e.target.closest('.work');if(!box)return;const id=box.dataset.id,w=work.find(x=>x.id===id);
+ if(e.target.matches('.hear')){e.target.disabled=true;try{const r=await api('audio',{key,id});if(!r.audio)throw 0;
+   const bytes=Uint8Array.from(atob(r.audio),c=>c.charCodeAt(0));box.querySelector('.au').innerHTML=`<audio controls src="${URL.createObjectURL(new Blob([bytes],{type:w.mime}))}"></audio>`}catch(x){e.target.disabled=false;say('The recording did not load.')}}
+ if(e.target.matches('.mark')){const max=+e.target.dataset.max,v=box.querySelector('.sc').value;if(v===''||+v<0||+v>max)return say(`Give a score from 0 to ${max}.`);
+   const mark={score:+v,max,comment:box.querySelector('.cm').value.trim()};
+   try{const r=await api('review',{key,id,...mark});if(r.error)throw 0;Object.assign(w,mark,{reviewed:today()});say('The mark is sent.');detail(sel);table()}catch(x){say('Not sent. Try again.')}}};
+$('g-save').onclick=()=>change(D=>{D.task={week:monday(),goals:Object.fromEntries(GOALS.map(([k])=>[k,Math.max(0,+$('g-'+k).value||0)])),focus:$('g-type').value,note:$('g-note').value.trim()};if(!D.task.focus)D.task.goals.focus=0});
+$('g-auto').onclick=()=>change(D=>{delete D.task});
+$('d-parent').onclick=async()=>{const s=cur();if(!s.profile.share){await change(D=>{D.share=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(36).padStart(2,'0')).join('')});if(!s.profile.share)return}
+ const url=new URL('./',location.href);url.search=`?p=${encodeURIComponent(s.login)}&t=${s.profile.share}`;$('d-link').value=url.href;$('d-link').hidden=false;
+ try{await navigator.clipboard.writeText(url.href);say('Family link copied.')}catch(e){$('d-link').select()}};
 function pick(){const x=cur().profile.lessons.find(l=>l.n==$('l-n').value);$('l-s').value=x.s;$('l-c').value=x.c||'';$('l-w').value=x.w||'';$('l-note').value=x.note||''}
 $('l-n').onchange=pick;
 async function change(fn){const s=cur(),before=structuredClone(s.profile);fn(s.profile);s.profile.updated=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});

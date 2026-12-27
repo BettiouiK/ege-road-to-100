@@ -17,6 +17,7 @@
   <div class="chips" id="chips"></div></div>
  <div id="big"></div>
 </section>
+<div id="week" style="margin-top:26px"></div><div id="feedback"></div>
 <h2>Practice by task type</h2><p class="sub">Updates each time you practise. The trend compares the last two weeks with the two before.</p><div class="types" id="types"></div>
 <h2>Skill strength</h2><p class="sub">Share of correct answers among everything answered so far.</p>
 <div class="skills" id="skills"></div>
@@ -44,12 +45,21 @@
 const qs=new URLSearchParams(location.search),as=clean(qs.get('as'));
 $('lf').onsubmit=async e=>{e.preventDefault();const v=clean($('lg').value);if(!v)return;$('lm').textContent='Opening…';
  try{const s=await loadStudent(v);if(!s)return $('lm').textContent='No such login. Check it with your teacher.';store.set('who',v);location.href=location.pathname}catch(x){$('lm').textContent='Cannot connect. Try again in a minute.'}};
-const who=as||store.get('who','');
-let S=null;if(who){try{if(as&&CFG.API){const r=await api('list',{key:sessionStorage.getItem('tkey')||''});S=(r.students||[]).find(x=>x.login===as)||null;if(S&&!S.profile)S.profile=await getJSON('course.json')}else S=await loadStudent(who)}catch(e){}}
-if(!S){$('login').hidden=false}else{$('page').hidden=false;render(S)}
+const parent=clean(qs.get('p')),token=qs.get('t')||'';
+const who=as||parent||store.get('who','');
+let S=null,work=[];if(who){try{if(parent){const x=await api('parent',{login:parent,token});
+  if(!x.error){S=x.student;work=x.work||[];if(!S.profile)S.profile=await getJSON('course.json')}
+  else if(!CFG.API){const y=await loadStudent(parent);if(y&&y.profile.share===token){S=y;work=(await api('mywork',{login:parent})).work}}}
+ else if(as&&CFG.API){const r=await api('list',{key:sessionStorage.getItem('tkey')||''});S=(r.students||[]).find(x=>x.login===as)||null;if(S&&!S.profile)S.profile=await getJSON('course.json')}else S=await loadStudent(who);
+ if(S&&!parent){if(as){const r=await api('work',{key:sessionStorage.getItem('tkey')||''});work=(r.work||[]).filter(w=>w.login===as)}else work=(await api('mywork',{login:who})).work||[]}}catch(e){}}
+if(!S){$('login').hidden=false;if(parent)$('lm').textContent='This family link does not work any more. Ask the teacher for a new one.'}else{$('page').hidden=false;render(S)}
 $('out2').onclick=()=>{store.del('who');location.href=location.pathname};
 function render(S){
-const D=S.profile,PS=practiceStats(S.state);
+const D=S.profile,PS=practiceStats(S.state,work),WP=weekPlan(S.profile,S.state,work);
+if(parent){$('topr').parentNode.hidden=true;$('out2').hidden=true}
+$('week').innerHTML=weekHTML(WP);
+const fb=work.filter(w=>w.reviewed).slice(-5).reverse();
+$('feedback').innerHTML=fb.length?`<h2>From your teacher</h2><div class="card">${fb.map(w=>`<div class="work"><b>${esc(NAME[w.type])}${w.task?' · task '+esc(w.task):''}</b> <small>${esc(w.d)}</small> <span class="ok">${esc(w.score)} of ${esc(w.max)}</span>${w.comment?`<div class="fbk">${esc(w.comment)}</div>`:''}</div>`).join('')}</div>`:'';
 if(as){$('topr').hidden=true;$('out2').hidden=true}
 const L=D.lessons;
 const key=f=>f.startsWith('Grammar &')?'GV':f;
@@ -61,9 +71,9 @@ function ring(p,c,inner,w=12){const r=50-w/2,C=2*Math.PI*r;return `<div class="r
 const hero=done.length?[done.length/L.length,done.length,`of ${L.length} lessons<br>completed`]:[Math.min(1,PS.days/100),PS.days,'days of<br>practice'];
 $('big').innerHTML=ring(hero[0],'url(#g)',`<div class="num" style="font-size:62px">${hero[1]}</div><small>${hero[2]}</small>`,9);
 $('big').querySelector('svg').insertAdjacentHTML('afterbegin','<defs><linearGradient id="g"><stop stop-color="#22d3ee"/><stop offset=".5" stop-color="#8b6cff"/><stop offset="1" stop-color="#ff5ca8"/></linearGradient></defs>');
-$('chips').innerHTML=(now?`<span class="chip">You are here: <b>L${now.n} · ${esc(now.t)}</b></span>`:'')+(acc(L)!==null?`<span class="chip">Lesson accuracy: <b>${acc(L)}%</b></span>`:'')+`<span class="chip">Practice streak: <b>${PS.streak} ${PS.streak===1?'day':'days'}</b></span><span class="chip">Tasks practised: <b>${PS.answered}</b></span>`;
+$('chips').innerHTML=`<span class="chip">Exam in <b>${daysLeft()} days</b></span>`+(now?`<span class="chip">You are here: <b>L${now.n} · ${esc(now.t)}</b></span>`:'')+(acc(L)!==null?`<span class="chip">Lesson accuracy: <b>${acc(L)}%</b></span>`:'')+`<span class="chip">Practice streak: <b>${PS.streak} ${PS.streak===1?'day':'days'}</b></span><span class="chip">Tasks practised: <b>${PS.answered}</b></span>`;
 $('types').innerHTML=TYPES.map(([k,n,task,col])=>{const o=PS.types[k];
- if(k==='sp')return `<div class="card"><b style="color:${col}">${n}</b><br><small>Task${task.includes('–')?'s':''} ${task}</small><div class="num" style="color:${col}">${o.times?o.n:0}</div><small>timed attempts</small></div>`;
+ if(k==='sp')return `<div class="card"><b style="color:${col}">${n}</b><br><small>Tasks ${task}</small><div class="num" style="color:${col}">${PS.spoken[1]?pct(...PS.spoken)+'%':o.n}</div><small>${PS.spoken[1]?'teacher’s mark · ':''}${o.n} timed attempts</small></div>`;
  const [tt,tc]=trendTag(o),p=pct(o.c,o.n);
  return `<div class="card"><b style="color:${col}">${n}</b><br><small>Task${task.includes('–')?'s':''} ${task}</small><div class="num" style="color:${col}">${p===null?'–':p+'%'}</div><small>${k[0]==='w'&&k.length===3?`${o.times} checked`:`${o.c} correct of ${o.n}`}</small><div class="bars" style="height:80px">${o.weeks.map(([c,m])=>`<div>${m?pct(c,m):''}<i style="background:${col}" data-h="${m?Math.max(6,pct(c,m)*.55):2}"></i></div>`).join('')}</div><span class="tag" style="color:${tc}">${tt}</span></div>`}).join('');
 // lesson results plus practice answers
@@ -100,6 +110,7 @@ $('foot').textContent=(D.updated?'Lesson data updated '+D.updated+'. ':'')+'Figu
 const SC=[0,2,3,4,5,7,8,9,10,11,13,14,15,16,18,19,20,21,22,24,25,26,27,28,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51,52,53,54,55,56,57,58,60,61,62,63,64,65,66,67,68,69,70,71,73,74,75,76,77,78,79,80,81,82,84,86,88,90,92,94,96,98,100];
 const A=D.analysis;if(A){$('analysis').innerHTML=`<h2>Why this score, and what to work on</h2><p class="sub">${esc(A.summary)}</p><div class="card" style="overflow-x:auto;margin-bottom:14px"><b>Exam tasks, first attempt</b><table class="ex"><tr><th>Task</th><th>Skill</th><th>Result</th><th></th></tr>${(A.exam||[]).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="v v-${esc(r[3]).replace(' ','')}">${esc(r[3])}</span></td></tr>`).join('')}</table></div><div class="an"><div class="card"><b style="color:var(--Grammar)">What already works</b><ul>${A.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="card"><b style="color:var(--Speaking)">Work on next</b><ul>${A.focus.map(([h,d])=>`<li><b>${esc(h)}</b><br><small>${esc(d)}</small></li>`).join('')}</ul></div></div><h2>Repeated mistakes</h2><p class="sub">${esc(A.errorsNote)}</p><div class="err">${A.errors.map(e=>`<div class="card"><b>${esc(e.name)}</b><br><small>${esc(e.tip)}</small>${(e.where||[]).map(w=>`<div style="margin-top:8px">• ${esc(w)}</div>`).join('')}${e.ex.map(([w,r])=>`<div style="margin-top:8px"><s>${esc(w)}</s> → <b class="ok">${esc(r)}</b></div>`).join('')}</div>`).join('')}</div>`}
 const fd={wr:60,sp:60,gp:10,nerve:8,...D.forecast};
+if(PS.spoken[1])fd.sp=pct(...PS.spoken);
 const wv=['w37','w38'].reduce((a,k)=>[a[0]+PS.types[k].c,a[1]+PS.types[k].n],[0,0]);if(wv[1])fd.wr=pct(...wv);
 const missing=skills.filter(x=>!(x[1]+x[2])).map(x=>x[0]);
 $('fsub').textContent=(D.mocks.length?'Move the sliders to try scenarios.':'Preliminary: there is no full mock exam yet. Move the sliders to try scenarios.')+(missing.length?' No data yet for '+missing.join(', ')+': 60% is assumed there.':'');$('wr').value=fd.wr;$('sp').value=fd.sp;$('gp').value=fd.gp;
