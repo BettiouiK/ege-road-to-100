@@ -1099,6 +1099,7 @@
    30,
    33,
    36,
+   "M2",
    38,
    40,
    43,
@@ -1110,7 +1111,7 @@
    60,
    78,
    80,
-   "M2"
+   "M3"
   ],
   "mock": {
    "M1": [
@@ -1119,7 +1120,12 @@
     "First real score for all five parts; the plan is re-checked after it"
    ],
    "M2": [
-    "Mock exam 2 · final rehearsal",
+    "Mock exam 2 · mid-course check",
+    "Full exam · tasks 1–42",
+    "March: compare with mock 1 and re-plan"
+   ],
+   "M3": [
+    "Mock exam 3 · final rehearsal",
     "Full exam",
     "Late May: timing and nerves"
    ]
