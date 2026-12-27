@@ -207,7 +207,7 @@ const LISTEN=[
 "T"
 ],
 [
-"The speaker repairs the neighbour's balcony.",
+"The speaker gives the neighbour nothing in return.",
 "F"
 ],
 [
@@ -229,7 +229,7 @@ const LISTEN=[
 "T"
 ],
 [
-"The speaker's ankle is broken.",
+"The speaker's ankle still hurts.",
 "N"
 ]
 ]
