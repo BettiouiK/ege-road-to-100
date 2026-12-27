@@ -14,6 +14,7 @@ const MAX={w37:6,w38:14,sp1:1,sp2:4,sp3:5,sp4:10};
 const newState=()=>({mem:{},day:null,log:{},writing:[],upd:0});
 async function api(action,body){
   if(!CFG.API)return localApi(action,body);
+  if(['login','save','submit','mywork'].includes(action)&&!body.password)body={...body,token:store.get('tok:'+body.login,'')};
   const r=await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...body})});
   if(!r.ok)throw new Error('server');return r.json();
 }
@@ -38,12 +39,14 @@ async function localStudent(login){
   const profile=s?.profile||await getJSON(login==='student1'?'data.json':'course.json');
   return {login,name:s?.name||'Student 1',profile,state:store.get('st:'+login,null)};
 }
-async function loadStudent(login){
+async function loadStudent(login,password){
+  loadStudent.error='';
   if(!CFG.API)return localStudent(login);
   const cached=store.get('cache:'+login,null),mine=store.get('st:'+login,null);
   let s;
-  try{s=await api('login',{login})}catch(e){if(cached)return {...cached,state:mine,offline:true};throw e}
-  if(s.error)return null;
+  try{s=await api('login',{login,password})}catch(e){if(cached)return {...cached,state:mine,offline:true};throw e}
+  if(s.error){loadStudent.error=s.error;return null}
+  if(s.token){store.set('tok:'+login,s.token);delete s.token}
   if(!s.profile)s.profile=await getJSON('course.json');
   store.set('cache:'+login,{login:s.login,name:s.name,profile:s.profile});
   if(mine&&(!s.state||mine.upd>s.state.upd)){s.state=mine;api('save',{login,state:mine}).catch(()=>{})}

@@ -6,10 +6,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=4">
 </head><body><main>
 <div class="card login" id="login" hidden><h1 style="font-size:36px">Road to<br><span>EGE 2027</span></h1><p class="sub" style="margin-top:12px">Type the login your teacher gave you.</p>
-<form id="lf"><input id="lg" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Login"><button class="go">Open my page</button></form><p id="lm" role="status"></p><p><a href="teacher.html">Teacher view</a></p></div>
+<form id="lf"><input id="lg" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Login" placeholder="Login"><input id="pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" style="margin-top:8px" hidden><button class="go">Open my page</button></form><p id="lm" role="status"></p><p><a href="teacher.html">Teacher view</a></p></div>
 <div id="page" hidden>
 <div class="top"><nav><a class="on" href="./">My progress</a><a id="topr" href="practice.html">Practice room</a></nav><button id="out2">Log out</button></div>
 <section class="hero">
@@ -18,33 +18,46 @@
  <div id="big"></div>
 </section>
 <div id="week" style="margin-top:26px"></div><div id="feedback"></div>
+<div id="analysis"></div>
+<details class="fold"><summary>My results by task type</summary>
 <h2>Practice by task type</h2><p class="sub">Updates each time you practise. The trend compares the last two weeks with the two before.</p><div class="types" id="types"></div>
 <h2>Skill strength</h2><p class="sub">Share of correct answers among everything answered so far.</p>
 <div class="skills" id="skills"></div>
-<div id="lessonsonly"><h2>Accuracy, lesson by lesson</h2><p class="sub">Dashed line is the working target for lesson exercises.</p>
-<div class="pills" id="pills"></div><div class="card scroll"><svg class="chart" id="chart" viewBox="0 0 900 300" role="img" aria-label="Accuracy by lesson"></svg></div>
-<h2>Is it going up?</h2><p class="sub">Each bar is one course block, grouped by the lesson’s exam focus. Under 5 points of change is normal variation.</p>
-<div class="trends" id="trends"></div>
-</div><h2>Score forecast</h2><p class="sub" id="fsub"></p>
+</details>
+<details class="fold"><summary>Score forecast</summary>
+<h2>Score forecast</h2><p class="sub" id="fsub"></p>
 <div class="fc"><div class="card"><div class="big3" id="out"></div><p id="need" style="margin-top:18px"></p><p><small>Test scores out of 100, official 2026 scale (2027 is not published yet). Listening, Reading, Grammar &amp; Vocabulary come from practice answers. Writing and Speaking are assumptions until they are assessed. The nerves and format adjustments are estimates, not measured values. Not a promise of a result.</small></p></div>
 <div class="card"><label>Writing level (assumed)<span></span><input type="range" id="wr" max="100" value="60"></label>
 <label>Speaking level (assumed)<span></span><input type="range" id="sp" max="100" value="60"></label>
 <label>Practice → exam format gap<span></span><input type="range" id="gp" max="30" value="10"></label>
 <label>Exam nerves<span></span></label><div class="pills" id="nerves"><button data-v="3" aria-pressed="false">Calm −3%</button><button data-v="8" aria-pressed="true">Typical −8%</button><button data-v="15" aria-pressed="false">High −15%</button></div></div></div>
 
-<div id="analysis"></div>
+</details>
+<details class="fold"><summary>Lesson by lesson</summary>
+<div id="lessonsonly"><h2>Accuracy, lesson by lesson</h2><p class="sub">Dashed line is the working target for lesson exercises.</p>
+<div class="pills" id="pills"></div><div class="card scroll"><svg class="chart" id="chart" viewBox="0 0 900 300" role="img" aria-label="Accuracy by lesson"></svg></div>
+<h2>Is it going up?</h2><p class="sub">Each bar is one course block, grouped by the lesson’s exam focus. Under 5 points of change is normal variation.</p>
+<div class="trends" id="trends"></div>
+</div></details>
+<details class="fold"><summary>Plan to June</summary>
 <div id="plan"></div>
+</details>
+<details class="fold"><summary>Lessons and route</summary>
 <h2>Next stops</h2><p class="sub">The five lessons coming up.</p><div class="next" id="next"></div>
 <h2>The route</h2><p class="sub">Tap any stop. Filled: completed. White: you are here. Dashed pink: to revisit.</p>
 <div class="pills" id="legend"></div><div class="card" id="route"></div>
 <div class="card" id="detail" aria-live="polite"></div>
+</details>
+<details class="fold"><summary>About the exam and mock scores</summary>
 <h2>The destination: 82 primary points</h2><p class="sub">How the exam is built.</p><div class="exam" id="exam"></div><div class="card" id="mocks"></div>
+</details>
 <footer id="foot"></footer></div></main>
-<script src="config.js?v=3"></script><script src="app.js?v=3"></script><script src="bank.js?v=3"></script><script src="extras.js?v=3"></script><script src="drills.js?v=3"></script>
+<script src="config.js?v=4"></script><script src="app.js?v=4"></script><script src="bank.js?v=4"></script><script src="extras.js?v=4"></script><script src="drills.js?v=4"></script>
 <script type="module">
 const qs=new URLSearchParams(location.search),as=clean(qs.get('as'));
+$('pw').hidden=!CFG.API;
 $('lf').onsubmit=async e=>{e.preventDefault();const v=clean($('lg').value);if(!v)return;$('lm').textContent='Opening…';
- try{const s=await loadStudent(v);if(!s)return $('lm').textContent='No such login. Check it with your teacher.';store.set('who',v);location.href=location.pathname}catch(x){$('lm').textContent='Cannot connect. Try again in a minute.'}};
+ try{const s=await loadStudent(v,$('pw').value);if(!s)return $('lm').textContent=loadStudent.error==='wait'?'Too many tries. Wait 10 minutes.':'Wrong login or password. Check them with your teacher.';store.set('who',v);location.href=location.pathname}catch(x){$('lm').textContent='Cannot connect. Try again in a minute.'}};
 if(qs.get('embed'))document.body.classList.add('embed');
 const parent=clean(qs.get('p')),token=qs.get('t')||'';
 const who=as||parent||store.get('who','');
@@ -54,7 +67,7 @@ let S=null,work=[];if(who){try{if(parent){const x=await api('parent',{login:pare
  else if(as&&CFG.API){const r=await api('list',{key:sessionStorage.getItem('tkey')||''});S=(r.students||[]).find(x=>x.login===as)||null;if(S&&!S.profile)S.profile=await getJSON('course.json')}else S=await loadStudent(who);
  if(S&&!parent){if(as){const r=await api('work',{key:sessionStorage.getItem('tkey')||''});work=(r.work||[]).filter(w=>w.login===as)}else work=(await api('mywork',{login:who})).work||[]}}catch(e){}}
 if(!S){$('login').hidden=false;if(parent)$('lm').textContent='This family link does not work any more. Ask the teacher for a new one.'}else{$('page').hidden=false;render(S)}
-$('out2').onclick=()=>{store.del('who');location.href=location.pathname};
+$('out2').onclick=()=>{store.del('tok:'+who);store.del('who');location.href=location.pathname};
 function render(S){
 const D=S.profile,PS=practiceStats(S.state,work),WP=weekPlan(S.profile,S.state,work);
 if(parent){$('topr').parentNode.hidden=true;$('out2').hidden=true}
@@ -115,7 +128,7 @@ function drillBtn(name,label,status){const k=drillFor(name),cls=status?'v v-'+st
  if(!k||!own)return status?`<span class="${cls}">${esc(label)}</span>`:'';
  const done=drillLearned(st,k),goal=DRILLS[k].goal,text=done>=goal?'Cleared':label;
  return `<a class="${cls} drill" href="drill.html?d=${k}${preview}" target="_top">${esc(text)}${status?' ›':''}</a><small class="learned">${done} of ${goal} learned</small>`}
-const A=D.analysis;if(A){$('analysis').innerHTML=`<h2>Why this score, and what to work on</h2><p class="sub">${esc(A.summary)}</p><div class="card" style="overflow-x:auto;margin-bottom:14px"><b>Exam tasks, first attempt</b><table class="ex etab"><tr><th>Task</th><th>Skill</th><th>Result</th><th></th></tr>${(A.exam||[]).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${/Work on|Watch/.test(r[3])?drillBtn(r[0],r[3],r[3]):`<span class="v v-${esc(r[3]).replace(' ','')}">${esc(r[3])}</span>`}</td></tr>`).join('')}</table></div><div class="an"><div class="card"><b style="color:var(--Grammar)">What already works</b><ul>${A.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="card"><b style="color:var(--Speaking)">Work on next</b><ul>${A.focus.map(([h,d])=>`<li><b>${esc(h)}</b><br><small>${esc(d)}</small></li>`).join('')}</ul></div></div><h2>Repeated mistakes</h2><p class="sub">${esc(A.errorsNote)}</p><div class="err">${A.errors.map(e=>`<div class="card"><b>${esc(e.name)}</b><br><small>${esc(e.tip)}</small>${(e.where||[]).map(w=>`<div style="margin-top:8px">• ${esc(w)}</div>`).join('')}${e.ex.map(([w,r])=>`<div style="margin-top:8px"><s>${esc(w)}</s> → <b class="ok">${esc(r)}</b></div>`).join('')}<div>${drillBtn(e.name,'Practise this')}</div></div>`).join('')}</div>`}
+const A=D.analysis;if(A){$('analysis').innerHTML=`<h2>Why this score, and what to work on</h2><p class="sub">${esc(A.summary)}</p><div class="card" style="overflow-x:auto;margin-bottom:14px"><b>Exam tasks, first attempt</b><table class="ex etab"><tr><th>Task</th><th>Skill</th><th>Result</th><th></th></tr>${(A.exam||[]).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${/Work on|Watch/.test(r[3])?drillBtn(r[0],r[3],r[3]):`<span class="v v-${esc(r[3]).replace(' ','')}">${esc(r[3])}</span>`}</td></tr>`).join('')}</table></div><details class="fold"><summary>What works and what to focus on</summary><div class="an"><div class="card"><b style="color:var(--Grammar)">What already works</b><ul>${A.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="card"><b style="color:var(--Speaking)">Work on next</b><ul>${A.focus.map(([h,d])=>`<li><b>${esc(h)}</b><br><small>${esc(d)}</small></li>`).join('')}</ul></div></div></details><h2>Repeated mistakes</h2><p class="sub">${esc(A.errorsNote)}</p><div class="err">${A.errors.map(e=>`<div class="card"><b>${esc(e.name)}</b><br><small>${esc(e.tip)}</small>${(e.where||[]).map(w=>`<div style="margin-top:8px">• ${esc(w)}</div>`).join('')}${e.ex.map(([w,r])=>`<div style="margin-top:8px"><s>${esc(w)}</s> → <b class="ok">${esc(r)}</b></div>`).join('')}<div>${drillBtn(e.name,'Practise this')}</div></div>`).join('')}</div>`}
 const fd={wr:60,sp:60,gp:10,nerve:8,...D.forecast};
 if(PS.spoken[1])fd.sp=pct(...PS.spoken);
 const wv=['w37','w38'].reduce((a,k)=>[a[0]+PS.types[k].c,a[1]+PS.types[k].n],[0,0]);if(wv[1])fd.wr=pct(...wv);

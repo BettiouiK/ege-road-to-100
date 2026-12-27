@@ -11,7 +11,11 @@ function keyOk_(key) {
   store.setProperty('TEACHER_KEY', String(key));
   return true;
 }
-const HEAD = ['login', 'name', 'created', 'profile', 'state'];
+const HEAD = ['login', 'name', 'created', 'profile', 'state', 'pass'];
+const LOGIN_RE = /^[a-z0-9а-яё._-]{2,30}$/;
+// Passwords are stored only as "salt:hash". The hash is also the sign-in token the student's device keeps.
+function hash_(salt, pw) { return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + pw, Utilities.Charset.UTF_8)); }
+function signedIn_(row, q) { const p = String(row[5] || '').split(':'); return p.length === 2 && q.token === p[1]; }
 const WORK = ['id', 'login', 'date', 'type', 'task', 'text', 'self', 'file', 'mime', 'score', 'max', 'comment', 'reviewed'];
 function work_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -47,16 +51,27 @@ function doPost(e) {
     let at = -1;
     for (let i = 1; i < rows.length; i++) if (String(rows[i][0]) === login) at = i;
     const student = r => ({ login: String(r[0]), name: String(r[1]), profile: parse_(r[3]), state: parse_(r[4]) });
-    if (q.action === 'login') return json_(at < 0 ? { error: 'unknown' } : student(rows[at]));
+    if (q.action === 'login') {
+      const cache = CacheService.getScriptCache(), k = 'f:' + login, fails = Number(cache.get(k) || 0);
+      const p = at < 0 ? [] : String(rows[at][5] || '').split(':');
+      let ok = at >= 0 && signedIn_(rows[at], q);
+      if (!ok && q.password) {
+        if (fails >= 10) return json_({ error: 'wait' });
+        ok = p.length === 2 && hash_(p[0], String(q.password)) === p[1];
+        if (!ok) cache.put(k, String(fails + 1), 600);
+      }
+      if (!ok) return json_({ error: 'password' });
+      return json_(Object.assign(student(rows[at]), { token: p[1] }));
+    }
     if (q.action === 'save') {
-      if (at < 0) return json_({ error: 'unknown' });
+      if (at < 0 || !signedIn_(rows[at], q)) return json_({ error: 'password' });
       const v = JSON.stringify(q.state);
       if (v.length > 49000) return json_({ error: 'too long' });
       sh.getRange(at + 1, 5).setValue(v);
       return json_({ ok: 1 });
     }
     if (q.action === 'submit') {
-      if (at < 0) return json_({ error: 'unknown' });
+      if (at < 0 || !signedIn_(rows[at], q)) return json_({ error: 'password' });
       if (['w37', 'w38', 'sp'].indexOf(q.type) < 0) return json_({ error: 'type' });
       const today = Utilities.formatDate(new Date(), 'Europe/Moscow', 'yyyy-MM-dd');
       if (workList_().filter(w => w.login === login && w.date === today).length >= 20) return json_({ error: 'limit' });
@@ -70,7 +85,7 @@ function doPost(e) {
       return json_({ ok: 1, id: id });
     }
     const forStudent = who => workList_().filter(w => w.login === who).map(w => public_(Object.assign(w, { d: w.date })));
-    if (q.action === 'mywork') return json_({ work: at < 0 ? [] : forStudent(login) });
+    if (q.action === 'mywork') return json_({ work: at < 0 || !signedIn_(rows[at], q) ? [] : forStudent(login) });
     if (q.action === 'parent') {
       const s = at < 0 ? null : student(rows[at]);
       if (!s || !s.profile || !s.profile.share || s.profile.share !== q.token) return json_({ error: 'link' });
@@ -90,12 +105,28 @@ function doPost(e) {
       }
       return json_({ error: 'unknown' });
     }
-    if (q.action === 'list') return json_({ students: rows.slice(1).map(student) });
+    if (q.action === 'list') return json_({ students: rows.slice(1).map(r => Object.assign(student(r), { hasPassword: !!r[5] })) });
+    if (q.action === 'access') {
+      if (at < 0) return json_({ error: 'unknown' });
+      const to = String(q.newLogin || login).trim().toLowerCase(), pw = String(q.password || '');
+      if (!LOGIN_RE.test(to)) return json_({ error: 'login' });
+      if (to !== login && rows.some((r, i) => i && String(r[0]) === to)) return json_({ error: 'taken' });
+      if (pw && pw.length < 6) return json_({ error: 'short' });
+      sh.getRange(1, 6).setValue('pass');
+      if (q.name) sh.getRange(at + 1, 2).setValue(String(q.name).replace(/^[=+@-]+/, ''));
+      if (pw) { const salt = Utilities.getUuid(); sh.getRange(at + 1, 6).setValue(salt + ':' + hash_(salt, pw)); CacheService.getScriptCache().remove('f:' + to); }
+      if (to !== login) {
+        sh.getRange(at + 1, 1).setValue("'" + to);
+        const ws = work_(), all = ws.getDataRange().getValues();
+        for (let i = 1; i < all.length; i++) if (String(all[i][1]) === login) ws.getRange(i + 1, 2).setValue(to);
+      }
+      return json_({ ok: 1, login: to });
+    }
     if (q.action === 'put') {
-      if (!/^[a-z0-9а-яё._-]{2,30}$/.test(login)) return json_({ error: 'login' });
+      if (!LOGIN_RE.test(login)) return json_({ error: 'login' });
       const name = String(q.name || login).replace(/^[=+@-]+/, ''), prof = JSON.stringify(q.profile);
       if (prof.length > 49000) return json_({ error: 'too long' });
-      if (at < 0) sh.appendRow(["'" + login, name, new Date().toISOString(), prof, '']);
+      if (at < 0) sh.appendRow(["'" + login, name, new Date().toISOString(), prof, '', '']);
       else { sh.getRange(at + 1, 2).setValue(name); sh.getRange(at + 1, 4).setValue(prof); }
       return json_({ ok: 1 });
     }
