@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/800.css">
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=7">
 </head><body><main>
 <div class="card login" id="login" hidden><h1 style="font-size:36px">Road to<br><span>EGE 2027</span></h1><p class="sub" style="margin-top:12px">Type the login your teacher gave you.</p>
 <form id="lf"><input id="lg" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="Login" placeholder="Login"><input id="pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" style="margin-top:8px" hidden><button class="go">Open my page</button></form><p id="lm" role="status"></p><p><a href="teacher.html">Teacher view</a></p></div>
@@ -17,7 +17,7 @@
   <div class="chips" id="chips"></div></div>
  <div id="big"></div>
 </section>
-<div id="week" style="margin-top:26px"></div><div id="feedback"></div>
+<div id="debt" style="margin-top:26px"></div><div id="week" style="margin-top:26px"></div><div id="feedback"></div>
 <div id="analysis"></div>
 <details class="fold"><summary>My results by task type</summary>
 <h2>Practice by task type</h2><p class="sub">Updates each time you practise. The trend compares the last two weeks with the two before.</p><div class="types" id="types"></div>
@@ -52,7 +52,7 @@
 <h2>The destination: 82 primary points</h2><p class="sub">How the exam is built.</p><div class="exam" id="exam"></div><div class="card" id="mocks"></div>
 </details>
 <footer id="foot"></footer></div></main>
-<script src="config.js?v=5"></script><script src="app.js?v=5"></script><script src="bank.js?v=5"></script><script src="extras.js?v=5"></script><script src="drills.js?v=5"></script>
+<script src="config.js?v=7"></script><script src="app.js?v=7"></script><script src="bank.js?v=7"></script><script src="extras.js?v=7"></script><script src="drills.js?v=7"></script>
 <script type="module">
 const qs=new URLSearchParams(location.search),as=clean(qs.get('as'));
 $('pw').hidden=!CFG.API;
@@ -72,6 +72,7 @@ function render(S){
 const D=S.profile,PS=practiceStats(S.state,work),WP=weekPlan(S.profile,S.state,work);
 if(parent){$('topr').parentNode.hidden=true;$('out2').hidden=true}
 $('week').innerHTML=weekHTML(WP);
+$('debt').innerHTML=hwHTML(D.lessons,PS.answered);
 const fb=work.filter(w=>w.reviewed).slice(-5).reverse();
 $('feedback').innerHTML=fb.length?`<h2>From your teacher</h2><div class="card">${fb.map(w=>`<div class="work"><b>${esc(NAME[w.type])}${w.task?' · task '+esc(w.task):''}</b> <small>${esc(w.d)}</small> <span class="ok">${esc(w.score)} of ${esc(w.max)}</span>${w.comment?`<div class="fbk">${esc(w.comment)}</div>`:''}</div>`).join('')}</div>`:'';
 if(as){$('topr').hidden=true;$('out2').hidden=true}
@@ -114,7 +115,7 @@ $('plan').innerHTML=`<h2>The plan to June</h2><p class="sub">${esc(P.note)}</p><
 $('next').innerHTML=queue.slice(0,5).map(x=>`<div class="card" style="--c:${color(x.f)}"><div class="num">${num(x)}</div><b>${esc(x.t)}</b><br><small>${esc(x.f)} · ${esc(x.task)}</small></div>`).join('');
 $('legend').innerHTML=['Listening','Reading','Grammar & Vocabulary','Writing','Speaking','Revision','Test'].map(f=>`<span class="tag" style="color:${color(f)}">● ${f}</span>`).join('');
 const cls={'Completed':'done','In progress':'now','To revisit':'revisit','Ahead':'ahead'};
-$('route').innerHTML=[...new Set(L.map(x=>x.b))].map(b=>`<div class="block"><small>Block ${b}</small>${L.filter(x=>x.b===b).map(x=>`<div class="stop ${cls[x.s]} ${x.s==='Ahead'&&x.p==='skip'?'skipped':''}" style="--c:${color(x.f)}"><button class="dot" data-n="${x.n}" aria-label="Lesson ${x.n}: ${x.t}, ${x.s}">${x.n}</button><em>${x.s==='In progress'?'HERE':x.c+x.w>0?acc([x])+'%':x.p==='skip'?'skip':x.p==='home'?'home':''}</em></div>`).join('')}</div>`).join('');
+$('route').innerHTML=[...new Set(L.map(x=>x.b))].map(b=>`<div class="block"><small>Block ${b}</small>${L.filter(x=>x.b===b).map(x=>`<div class="stop ${cls[x.s]} ${x.s==='Completed'&&/^(Not|Started)/.test(x.hw||'')?'nohw':''} ${x.s==='Ahead'&&x.p==='skip'?'skipped':''}" style="--c:${color(x.f)}"><button class="dot" data-n="${x.n}" aria-label="Lesson ${x.n}: ${x.t}, ${x.s}">${x.n}</button><em>${x.s==='In progress'?'HERE':x.c+x.w>0?acc([x])+'%':x.p==='skip'?'skip':x.p==='home'?'home':''}${x.s==='Completed'&&/^(Not|Started)/.test(x.hw||'')?'<br>no HW':''}</em></div>`).join('')}</div>`).join('');
 function show(n){const x=L.find(l=>l.n===n);document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('sel',+d.dataset.n===n));
  $('detail').innerHTML=`<span class="tag" style="color:${color(x.f)}">${x.f} · ${x.task}</span> <span class="tag">${x.s}</span><div style="font-weight:800;font-size:18px;margin-top:6px">L${x.n} · ${x.t}</div><small>${x.g}${x.c+x.w>0?`<br>In the lesson: ${x.c} correct, ${x.w} mistakes (${acc([x])}%)`:''}${x.hw?`<br>Homework: ${x.hw}`:''}${x.p?`<br>Plan: ${({lesson:'in the lesson',home:'homework only',skip:'can be skipped'})[x.p]}. ${esc(x.why)}`:''}${x.note?`<br>Teacher: ${esc(x.note)}`:''}</small>`}
 $('route').onclick=e=>{const b=e.target.closest('.dot');if(b){show(+b.dataset.n);$('detail').scrollIntoView({block:'nearest',behavior:'smooth'})}};show((now||L[0]).n);

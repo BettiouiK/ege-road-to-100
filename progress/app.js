@@ -60,6 +60,10 @@ function saveState(login,state){
 }
 // Practice results per task type: all time, last 14 days, 14 days before, and by week.
 // A teacher's mark replaces the student's own score for the same piece of writing.
+function hwStats(lessons){const due=lessons.filter(x=>x.hw&&x.s==='Completed'),missed=due.filter(x=>/^(Not|Started)/.test(x.hw));return {due:due.length,missed}}
+function hwHTML(lessons,answered){const {due,missed}=hwStats(lessons);if(!due)return '';
+  if(!missed.length)return `<div class="card debt ok-hw"><b>Homework: all ${due} done.</b> Keep it that way.</div>`;
+  return `<div class="card debt"><div class="debt-n">${missed.length}</div><div><b>homework ${missed.length===1?'task is':'tasks are'} not done · ${due-missed.length} of ${due} handed in</b><p>Your exam score is built between lessons. Every homework you skip is practice you will not have in June. ${daysLeft()} days left.</p><div class="debt-list">${missed.map(x=>`<span>L${x.n} · ${esc(x.t)}${/^Started/.test(x.hw)?' (started)':''}</span>`).join('')}</div>${answered?'':'<p><b>Practice on this site: 0 tasks so far.</b></p>'}<p>Start with the latest one, on Edvibe, and send it for review.</p></div></div>`}
 function practiceStats(state,work=[]){
   const st=state||newState(),now=new Date(),age=d=>Math.round((new Date(today(now))-new Date(d))/864e5);
   const out=Object.fromEntries(TYPES.map(([k])=>[k,{c:0,n:0,now:[0,0],before:[0,0],weeks:[...Array(6)].map(()=>[0,0]),times:0}]));
